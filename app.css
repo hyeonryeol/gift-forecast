@@ -118,3 +118,4 @@ dialog::backdrop{background:rgba(20,36,58,.6)}
 .making{padding:40px 0;text-align:center}
 .acts .main{padding:0 10px}
 .copy{display:block;width:100%;margin-top:8px;padding:10px;border:2px solid var(--line);border-radius:8px;background:#fff;font-size:14px}
+.topics button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}

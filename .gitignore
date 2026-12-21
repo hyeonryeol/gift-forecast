@@ -3,3 +3,5 @@ cache/
 *.key
 .env
 __pycache__/
+api키.txt
+*api*key*

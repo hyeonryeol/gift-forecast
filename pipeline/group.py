@@ -16,7 +16,7 @@ import unicodedata
 COMMON_WORDS = {
     "프리미엄", "고급", "선물", "선물용", "호텔", "국내", "수제", "명품", "유기농", "클래식", "전통",
     "프랑스", "이탈리아", "칠레", "스페인", "미국", "일본", "벨기에", "스위스", "독일", "호주", "뉴질랜드",
-    "the", "new", "뉴", "더", "올", "미니", "대용량", "세트", "기프트", "스페셜", "한정", "홀리데이", "시즌",
+    "샤또", "샤토", "도멘", "클로", "the", "new", "뉴", "더", "올", "미니", "대용량", "세트", "기프트", "스페셜", "한정", "홀리데이", "시즌",
 }
 HANGUL = re.compile(r"[가-힣]")
 
@@ -43,9 +43,13 @@ def first_word(name):
     return norm(words[0]) if words else ""
 
 
+BRAND_KINDS = ("brand", "company", "maker", "manufacturer", "label", "house", "브랜드", "회사", "제조")
+
+
 def is_brand(detail):
-    kind = (detail or {}).get("type") or ""
-    return "brand" in kind.lower() or "브랜드" in kind
+    """제품이 아니라 만든 곳(브랜드·회사)인가. GenRank는 「chocolate company」처럼 회사로 적기도 한다."""
+    kind = ((detail or {}).get("type") or "").lower()
+    return any(k in kind for k in BRAND_KINDS) and "product" not in kind
 
 
 def looks_like_brand(name):
@@ -54,10 +58,19 @@ def looks_like_brand(name):
     return 1 <= len(base) <= 2 and not re.search(r"\d", name)
 
 
-def display_name(name, aliases=()):
-    """화면에 보일 이름: 한글 표기가 있으면 가장 짧은 한글 표기."""
-    korean = [a for a in (name, *aliases) if HANGUL.search(a) and "(" not in a]
-    return min(korean, key=len) if korean else name
+def display_name(name, aliases=(), members=()):
+    """화면에 보일 이름. 한글 표기 가운데 묶인 이름들이 가장 많이 그 말로 시작하는 것 (같으면 짧은 것).
+
+    가장 짧은 표기만 고르면 GenRank 다른 표기에 섞인 잘못된 표기(예: 불가리 → 불조)가 뽑힌다.
+    """
+    korean = list(dict.fromkeys(a.strip() for a in (name, *aliases) if HANGUL.search(a) and "(" not in a))
+    if not korean:
+        return name
+    keys = [norm(m) for m in (name, *members)]
+    score = lambda a: sum(k.startswith(norm(a)) for k in keys)
+    best = max(korean, key=lambda a: (score(a), a == name, -len(a)))
+    # 묶인 이름 어디에도 안 쓰인 한글 표기뿐이면 믿기 어려우니 원래 이름을 쓴다 (예: OST → 오스트합)
+    return best if score(best) or HANGUL.search(name) else name
 
 
 class _Union:
@@ -126,7 +139,7 @@ def build_groups(entities, details):
     for root, ids in groups.items():
         brand = next((i for i in ids if i in brands), None)
         if brand:
-            label = display_name(names[brand], (details.get(brand) or {}).get("aliases") or ())
+            label = display_name(names[brand], (details.get(brand) or {}).get("aliases") or (), [names[i] for i in ids])
         elif len(ids) > 1:
             label = re.sub(r"\(.*?\)", " ", names[ids[0]]).split()[0]
         else:

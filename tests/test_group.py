@@ -27,6 +27,13 @@ class GroupTest(unittest.TestCase):
         self.assertEqual(len(groups), 1)
         self.assertEqual(next(iter(groups.values()))["name"], "고디바")
 
+    def test_company_counts_as_brand(self):
+        es = entities("Godiva", "고디바 클래식 골드 12개입", "고디바 프레스티지")
+        details = {"e0": {"type": "chocolate company", "aliases": ["고디바"]},
+                   "e2": {"type": "chocolate product", "aliases": ["고디바 프레스티지"]}}
+        groups = build_groups(es, details)
+        self.assertEqual(len(groups), 1)
+
     def test_first_word_groups_products_without_brand(self):
         es = entities("테리파머 10장 세트", "테리파머 170g 호텔수건", "프리미엄 호텔 수건", "프리미엄 티 세트")
         groups = build_groups(es, {})
@@ -42,6 +49,16 @@ class GroupTest(unittest.TestCase):
             {"model_id": "c", "status": "failed", "entities": [{"id": "e0"}]},
         ]}
         self.assertEqual(recommenders(result, group), {"a"})
+
+    def test_display_name_prefers_alias_shared_by_members(self):
+        es = entities("Bvlgari", "불가리 세르펜티")
+        details = {"e0": {"type": "jewelry brand", "aliases": ["불조", "불가리", "BVLGARI"]}}
+        groups = build_groups(es, details)
+        self.assertEqual(next(iter(groups.values()))["name"], "불가리")
+
+    def test_chateau_is_not_a_brand(self):
+        groups = build_groups(entities("샤또 딸보", "샤또 샤스 스플린"), {})
+        self.assertEqual(len(groups), 2)
 
     def test_norm(self):
         self.assertEqual(norm("L'Occitane (록시땅)"), "loccitane록시땅")

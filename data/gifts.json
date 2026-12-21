@@ -1492,8 +1492,9 @@
      "also_called": [],
      "match": [
       "animatedseries",
-      "animated제트스트림",
+      "animated시리즈",
       "gabbysdollhouse",
+      "개비의dollhouse",
       "개비의매직하우스"
      ],
      "by": [
@@ -2082,7 +2083,7 @@
      "match": [
       "byredo",
       "latulipe",
-      "la라튤립",
+      "la튈립",
       "라튈립",
       "바이레도",
       "바이레도라튈립",
@@ -3263,6 +3264,8 @@
       "lindt",
       "lindtlindor",
       "lindtsprngli",
+      "lindt린도르",
+      "lindt슈프룽글리",
       "리도르",
       "린도",
       "린도르",
@@ -3273,7 +3276,6 @@
       "린도르트러플",
       "린도어",
       "린트",
-      "린트lindor",
       "린트린도르",
       "린트린도르어쏘티드",
       "린트린도어",
@@ -3544,19 +3546,37 @@
    ],
    "gifts": [
     {
-     "name": "갤럭시",
+     "name": "삼성",
      "also_called": [
+      "Samsung Galaxy Buds 4 Pro",
+      "Samsung Galaxy SmartTag2",
+      "Samsung Galaxy Watch series",
+      "Samsung Galaxy Watch9",
       "갤럭시 버즈 3 FE",
-      "갤럭시 버즈 계열",
-      "갤럭시 버즈4 (오픈형)",
-      "갤럭시 버즈4 시리즈"
+      "갤럭시 버즈 계열"
      ],
      "match": [
-      "갤럭시",
+      "samsunggalaxybuds4pro",
+      "samsunggalaxysmarttag2",
+      "samsunggalaxywatch9",
+      "samsunggalaxywatchseries",
       "갤럭시버즈3fe",
       "갤럭시버즈4",
       "갤럭시버즈4시리즈",
-      "갤럭시버즈계열"
+      "갤럭시버즈계열",
+      "갤럭시북5프로360",
+      "갤럭시워치744mm",
+      "갤럭시워치8클래식",
+      "갤럭시워치울트라",
+      "갤럭시탭s10fe",
+      "삼성",
+      "삼성갤럭시buds4pro",
+      "삼성갤럭시smarttag2",
+      "삼성갤럭시watch9",
+      "삼성갤럭시워치시리즈",
+      "삼성오디세이g5",
+      "삼성전자65인치led4kuhdtvlh65behhlgfxkr",
+      "삼성전자삼성포터블외장ssdt9파우치포함"
      ],
      "by": [
       "anthropic/claude-haiku-5.5",
@@ -3572,20 +3592,26 @@
       "serpapi/naver-ai-mode"
      ],
      "reasons": {
-      "실용적": [
+      "건강": [
        {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "상대방의 스마트폰 기종(아이폰/갤럭시)에 맞춰 선물하면 실용성 만점입니다"
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "운동과 건강 관리에 관심이 있다면 갤럭시워치7 44mm도 후보입니다"
        },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "만 원 안팎 | 갤럭시 버즈3 FE, 샤오미 스마트밴드 11 | 노이즈 캔슬링 기능이나 운동/수면 기록 관리가 가능함 | 갤럭시 사용자, 운동/건강 관리에 관심 있는 분"
+       }
+      ],
+      "실용적": [
        {
         "ai": "openai/gpt-6-luna",
         "quote": "만 원대｜갤럭시 버즈3 FE — 갤럭시 사용자에게 실용적인 무선이어폰 선물."
        }
       ],
-      "건강": [
+      "포장": [
        {
-        "ai": "serpapi/naver-ai-overview",
-        "quote": "만 원 안팎 | 갤럭시 버즈3 FE, 샤오미 스마트밴드 11 | 노이즈 캔슬링 기능이나 운동/수면 기록 관리가 가능함 | 갤럭시 사용자, 운동/건강 관리에 관심 있는 분"
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "SM-L500 삼성 갤럭시 워치8 클래식 수면측정 운동 스마트워치 강화유리 2매 패키지"
        }
       ]
      }
@@ -3640,49 +3666,21 @@
      "reasons": {
       "실용적": [
        {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "운동을 좋아하거나 건강 관리에 관심이 많은 분, 알림을 놓치지 않아야 하는 직장인에게 좋습니다. 매일 착용하는 아이템이라 선물했을 때 뿌듯함이 큽니다."
+       },
+       {
         "ai": "openai/gpt-6-luna",
         "quote": "만 원부터｜iPad — 영상 시청, 필기, 그림 그리기 등 활용도가 높은 큰 선물."
        }
+      ],
+      "건강": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "운동을 좋아하거나 건강 관리에 관심이 많은 분, 알림을 놓치지 않아야 하는 직장인에게 좋습니다. 매일 착용하는 아이템이라 선물했을 때 뿌듯함이 큽니다."
+       }
       ]
      }
-    },
-    {
-     "name": "삼성",
-     "also_called": [
-      "Samsung Galaxy Buds 4 Pro",
-      "Samsung Galaxy SmartTag2",
-      "Samsung Galaxy Watch series",
-      "Samsung Galaxy Watch9",
-      "삼성 오디세이 G5",
-      "삼성전자 65인치 LED 4K UHD TV LH65BEHHLGFXKR"
-     ],
-     "match": [
-      "samsunggalaxybuds4pro",
-      "samsunggalaxysmarttag2",
-      "samsunggalaxywatch9",
-      "samsunggalaxywatchseries",
-      "삼성",
-      "삼성갤럭시buds4pro",
-      "삼성갤럭시smarttag2",
-      "삼성갤럭시watch9",
-      "삼성갤럭시워치제트스트림",
-      "삼성오디세이g5",
-      "삼성전자65인치led4kuhdtvlh65behhlgfxkr",
-      "삼성전자삼성포터블외장ssdt9파우치포함"
-     ],
-     "by": [
-      "anthropic/claude-haiku-5.5",
-      "google/gemini-3.5-flash-lite",
-      "openai/gpt-6-luna",
-      "serpapi/naver-ai-mode"
-     ],
-     "before": [
-      "anthropic/claude-haiku-5.5",
-      "google/gemini-3.5-flash-lite",
-      "openai/gpt-6-luna",
-      "serpapi/naver-ai-mode"
-     ],
-     "reasons": {}
     },
     {
      "name": "소니",
@@ -3787,7 +3785,6 @@
       "anker",
       "ankersoundcoreaeroclip",
       "consumerelectronicsbrand",
-      "consumer전자brand",
       "안커",
       "안커soundcoreaeroclip",
       "앤커",
@@ -3928,66 +3925,6 @@
      ],
      "by": [
       "serpapi/naver-ai-overview"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "갤럭시북 5 프로 360",
-     "also_called": [],
-     "match": [
-      "갤럭시북5프로360"
-     ],
-     "by": [
-      "serpapi/naver-ai-mode"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "갤럭시워치 울트라",
-     "also_called": [],
-     "match": [
-      "갤럭시워치울트라"
-     ],
-     "by": [
-      "serpapi/naver-ai-mode"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "갤럭시워치7 44mm",
-     "also_called": [],
-     "match": [
-      "갤럭시워치744mm"
-     ],
-     "by": [
-      "serpapi/naver-ai-mode"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "갤럭시워치8 클래식",
-     "also_called": [],
-     "match": [
-      "갤럭시워치8클래식"
-     ],
-     "by": [
-      "serpapi/naver-ai-mode"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "갤럭시탭 S10 FE",
-     "also_called": [],
-     "match": [
-      "갤럭시탭s10fe"
-     ],
-     "by": [
-      "serpapi/naver-ai-mode"
      ],
      "before": [],
      "reasons": {}
@@ -4302,7 +4239,6 @@
      "also_called": [],
      "match": [
       "louisquatorze",
-      "루이quatorze",
       "루이까또즈"
      ],
      "by": [
@@ -4353,6 +4289,7 @@
      "also_called": [],
      "match": [
       "louisvuitton",
+      "louis비통",
       "lv",
       "루이비통"
      ],
@@ -4484,6 +4421,7 @@
       "chanel",
       "chaneljewelry",
       "샤넬",
+      "샤넬jewelry",
       "샤넬뷰티"
      ],
      "by": [
@@ -5379,7 +5317,6 @@
       "johnniewalkergreenlabel",
       "조니워커",
       "조니워커18년",
-      "조니워커greenlabel",
       "조니워커골드리저브",
       "조니워커그린",
       "조니워커그린라벨",
@@ -8353,6 +8290,7 @@
      "also_called": [],
      "match": [
       "louispoulsen",
+      "louis폴센",
       "루이스폴센",
       "루이폴센"
      ],
@@ -9023,13 +8961,13 @@
       "까르띠",
       "까르띠에",
       "까르띠에love",
-      "까르띠에까르띠에",
       "까르띠에러브",
       "까르띠에러브브레이슬릿",
       "러브",
       "러브링",
       "러브컬렉션",
-      "카르티에"
+      "카르티에",
+      "카르티에까르띠에"
      ],
      "by": [
       "google/gemini-3.5-flash-lite",
@@ -9085,8 +9023,7 @@
       "불가리",
       "불가리불가리",
       "불리",
-      "불조",
-      "뷰티brand"
+      "불조"
      ],
      "by": [
       "google/gemini-3.5-flash-lite",
@@ -9538,8 +9475,6 @@
       "uniball제트스트림",
       "unijetstream",
       "unijetstreamseries",
-      "uni제트스트림",
-      "uni제트스트림제트스트림",
       "미쓰비시유니볼제트스트림",
       "미쓰비시유니볼제트스트림프라임",
       "미쓰비시유니제트스트림",
@@ -9559,8 +9494,8 @@
       "제트스트림3색41멀티펜",
       "제트스트림3색펜",
       "제트스트림sxn15007mm",
-      "제트스트림uni",
       "제트스트림라이트터치",
+      "제트스트림유니",
       "제트스트림프라임",
       "제트스트림프라임3색다기능볼펜",
       "프라임"
@@ -10340,6 +10275,7 @@
       "smartthings",
       "smartthings기반홈캠센서류",
       "삼성",
+      "삼성electronics",
       "삼성전자"
      ],
      "by": [
@@ -10718,6 +10654,7 @@
      "also_called": [],
      "match": [
       "louisvuitton",
+      "louis비통",
       "lv",
       "루이비통"
      ],
@@ -10941,5 +10878,269 @@
     }
    ]
   }
- ]
+ ],
+ "words": {
+  "absorba": "압소바",
+  "acne": "아크네",
+  "aesop": "이솝",
+  "aestura": "에스트라",
+  "agabang": "아가방",
+  "ago": "아고",
+  "ahmad": "아마드",
+  "airpods": "에어팟",
+  "airtag": "에어태그",
+  "alhambra": "알함브라",
+  "allolugh": "알로앤루",
+  "alstar": "알스타",
+  "andr": "앙드레",
+  "anker": "안커",
+  "apple": "애플",
+  "ardbeg": "아드벡",
+  "arpels": "아펠",
+  "asop": "이솝",
+  "baby": "베이비",
+  "bakery": "베이커리",
+  "ballantines": "발렌타인",
+  "barolo": "바롤로",
+  "beanpole": "빈폴",
+  "bebedepino": "베베드피노",
+  "benebene": "베네베네",
+  "bluedog": "블루독",
+  "bmix": "비믹스",
+  "bobochoses": "보보쇼즈",
+  "boch": "보흐",
+  "bodyfriend": "바디프랜드",
+  "bonpoint": "봉쁘앙",
+  "bottega": "보테가",
+  "bouchard": "부샤드",
+  "braun": "브라운",
+  "bulgari": "불가리",
+  "burberry": "버버리",
+  "burch": "버치",
+  "bvlgari": "불가리",
+  "calicotton": "캘리코튼",
+  "cartier": "카르티에",
+  "caymus": "케이머스",
+  "chanel": "샤넬",
+  "characters": "캐릭터즈",
+  "chaumet": "쇼메",
+  "chiikawa": "치이카와",
+  "children": "키즈",
+  "chivas": "시바스",
+  "chocolate": "초콜릿",
+  "cleef": "클리프",
+  "clouet": "클루에",
+  "coach": "코치",
+  "coachcom": "코치",
+  "cocomelon": "코코멜론",
+  "collection": "컬렉션",
+  "coni": "코니",
+  "corelle": "코렐",
+  "cortado": "코르타도",
+  "costco": "코스트코",
+  "costcocom": "코스트코",
+  "coway": "코웨이",
+  "crowcanyon": "크로우캐년",
+  "daks": "닥스",
+  "dalmore": "달모어",
+  "decoview": "데코뷰",
+  "delonghi": "드롱기",
+  "didier": "디디에",
+  "dior": "디올",
+  "diptyque": "딥티크",
+  "discovery": "디스커버리",
+  "domori": "도모리",
+  "drg": "닥터지",
+  "dubot": "두보",
+  "duckhorn": "덕혼",
+  "duftdoft": "더프트앤도프트",
+  "duplo": "듀플로",
+  "dyson": "다이슨",
+  "eggboy": "에그보이",
+  "emotion": "이모션",
+  "este": "에스티",
+  "etoi": "에뜨와",
+  "ettoi": "에뜨와",
+  "expert": "엑스퍼트",
+  "fabercastell": "파버카스텔",
+  "fendi": "펜디",
+  "ferragamo": "페라가모",
+  "ferrero": "페레로",
+  "friends": "프렌즈",
+  "gabbys": "개비의",
+  "galaxy": "갤럭시",
+  "genshin": "젠신",
+  "glenfiddich": "글렌피딕",
+  "glenmorangie": "글렌모렌지",
+  "godiva": "고디바",
+  "goyard": "고야드",
+  "granhand": "그랑핸드",
+  "green": "그린",
+  "group": "그룹",
+  "gucci": "구찌",
+  "halli": "할리갈리",
+  "halligalli": "할리갈리",
+  "hanyul": "한율",
+  "hay": "헤이",
+  "hazzys": "헤지스",
+  "hemisphere": "헤미스피어",
+  "hera": "헤라",
+  "hermes": "에르메스",
+  "herms": "에르메스",
+  "hetras": "헤트라스",
+  "home": "홈",
+  "homme": "옴므",
+  "hutech": "휴테크",
+  "hyeres": "이에르",
+  "hyereslor": "이에르로르",
+  "hyres": "이에르",
+  "iittala": "이딸라",
+  "impact": "임팩트",
+  "innisfree": "이니스프리",
+  "iope": "아이오페",
+  "ipad": "아이패드",
+  "iphone": "아이폰",
+  "jameson": "제임슨",
+  "jespa": "제스파",
+  "jestina": "제이에스티나",
+  "jetstream": "제트스트림",
+  "johnnie": "조니",
+  "jotter": "조터",
+  "kakaotalk": "카카오톡",
+  "kavalan": "카발란",
+  "kaweco": "카베코",
+  "kids": "키즈",
+  "kirikiri": "키리키리",
+  "kolon": "코오롱",
+  "konny": "코니",
+  "kwangjuyo": "광주요",
+  "label": "라벨",
+  "labo": "라보",
+  "lamy": "라미",
+  "lauder": "로더",
+  "lego": "레고",
+  "lexon": "렉슨",
+  "lilysilk": "릴리실크",
+  "liminsys": "림인시스",
+  "lindor": "린도르",
+  "living": "리빙",
+  "lloyd": "로이드",
+  "loccitane": "록시땅",
+  "lofa": "로파",
+  "london": "런던",
+  "lor": "로르",
+  "loro": "로로",
+  "love": "러브",
+  "lunne": "룬느",
+  "macallan": "맥캘란",
+  "macbook": "맥북",
+  "malone": "말론",
+  "marcolini": "마르콜리니",
+  "maria": "마리아",
+  "marlmarl": "마를마를",
+  "marshall": "마샬",
+  "mei": "메이",
+  "meisee": "메이시",
+  "meisterstck": "마이스터스튁",
+  "melkin": "멜킨스포츠",
+  "minecraft": "마인크래프트",
+  "minkmu": "밍크뮤",
+  "minkmui": "밍크뮤",
+  "moimoln": "모이몰른",
+  "mollyne": "몰린",
+  "monkey": "몽키",
+  "montblanc": "몽블랑",
+  "muga": "무가",
+  "munbaeju": "문배주",
+  "nama": "나마",
+  "namdaemun": "남대문",
+  "nendoroid": "넨도로이드",
+  "neuhaus": "노이하우스",
+  "nintendo": "닌텐도",
+  "nohainmal": "노흐아인말",
+  "nonfiction": "논픽션",
+  "novella": "노벨라",
+  "nucare": "뉴케어",
+  "oban": "오반",
+  "odense": "오덴세",
+  "olod": "오로드",
+  "omron": "오므론",
+  "organicmom": "오가닉맘",
+  "osulloc": "오설록",
+  "ototo": "오토토",
+  "parker": "파커",
+  "piaf": "삐아프",
+  "piana": "피아나",
+  "pierre": "피에르",
+  "pilot": "파일럿",
+  "pokemon": "포켓몬스터",
+  "pokmon": "포켓몬스터",
+  "poulsen": "폴센",
+  "prada": "프라다",
+  "prime": "프라임",
+  "print": "프린트",
+  "regal": "리갈",
+  "rement": "리멘트",
+  "reserva": "레세르바",
+  "ritter": "리터",
+  "rocher": "로쉐",
+  "royal": "로얄",
+  "royce": "로이스",
+  "safari": "사파리",
+  "saint": "세인트",
+  "salute": "살루트",
+  "salvatore": "살바토레",
+  "samsung": "삼성",
+  "sanrio": "산리오",
+  "santa": "산타",
+  "seoul": "서울",
+  "series": "시리즈",
+  "shoulder": "숄더",
+  "skechers": "스케쳐스",
+  "sketchers": "스케쳐스",
+  "skybottle": "스카이보틀",
+  "solgar": "솔가",
+  "sonnet": "소네트",
+  "sony": "소니",
+  "splendor": "스플렌더",
+  "sport": "스포츠",
+  "sports": "스포츠",
+  "sprngli": "슈프룽글리",
+  "standard": "스탠다드",
+  "stonehenge": "스톤헨지",
+  "studio": "스튜디오",
+  "studios": "스튜디오",
+  "sulwhasoo": "설화수",
+  "swarovski": "스와로브스키",
+  "switch": "스위치",
+  "talbot": "딸보",
+  "talisker": "탈리스커",
+  "tamburins": "탬버린즈",
+  "tandy": "탠디",
+  "tavalon": "타바론",
+  "tea": "티",
+  "technic": "테크닉",
+  "thehistoryofwhoo": "더후",
+  "tiffany": "티파니",
+  "topten": "탑텐",
+  "toptenkids": "탑텐키즈",
+  "tory": "토리",
+  "trudon": "트루동",
+  "ttunu": "뚜누",
+  "tulipe": "튈립",
+  "tumi": "투미",
+  "uni": "유니",
+  "van": "반",
+  "veneta": "베네타",
+  "villa": "빌라",
+  "villeroy": "빌레로이",
+  "vinpol": "빈폴",
+  "vuitton": "비통",
+  "walker": "워커",
+  "watch": "워치",
+  "waterman": "워터맨",
+  "withorganic": "위드오가닉",
+  "zafferano": "자페라노",
+  "zara": "자라"
+ }
 }

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from .fetch import answered_entities, fetch
-from .group import answered, build_groups, is_place, recommenders
+from .group import answered, build_groups, english_words, is_place, recommenders
 from .mention import mentioned_by
 from .reasons import _keys
 from .reasons import extract
@@ -88,6 +88,8 @@ def build():
         "source": "GenRank.com",
         "models": MODEL_NAMES,
         "questions": [build_question(now[s], before[s], details) for s in now],
+        # 영어로 넣은 선물 이름을 한글로 읽어 찾도록 앱에 주는 낱말 사전 (GenRank 다른 표기에서 배운 것 + 손으로 넣은 것)
+        "words": english_words(),
     }
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

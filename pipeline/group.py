@@ -36,26 +36,57 @@ KO_SAME = [("글렌모랑지", "글렌모렌지"), ("맥켈란", "맥캘란"), (
 _LEARNED = {}
 
 
+# 영문 첫 글자로 시작할 수 있는 한글 첫 자음 (jewelry ↔ 뷰티, series ↔ 제트스트림 같은 엇갈린 짝을 거른다)
+SOUNDS = {
+    "a": "ㅇ", "e": "ㅇ", "i": "ㅇ", "o": "ㅇ", "u": "ㅇ", "y": "ㅇ", "w": "ㅇ", "h": "ㅎㅇ", "b": "ㅂㅃ",
+    "c": "ㅋㅅㅊㅆ", "d": "ㄷㄸㅈ", "f": "ㅍㅎ", "g": "ㄱㅈㄲ", "j": "ㅈㅉㅇ", "k": "ㅋㄱㄲ", "l": "ㄹㄴㅇ",
+    "m": "ㅁ", "n": "ㄴㅇ", "p": "ㅍㅃ", "q": "ㅋ", "r": "ㄹㄴㅇ", "s": "ㅅㅆ", "t": "ㅌㄸㅊ", "v": "ㅂ",
+    "x": "ㅈㅅㅇ", "z": "ㅈㅉ",
+}
+INITIALS = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
+
+
+def sounds_alike(en, ko):
+    if not en or not ko or not ("가" <= ko[0] <= "힣"):
+        return False
+    return INITIALS[(ord(ko[0]) - 0xAC00) // 588] in SOUNDS.get(en[0], "")
+
+
 def learn_words(details):
-    """GenRank 다른 표기 중 한글 표기와 영문 표기의 낱말 수가 같은 것끼리 낱말을 짝지어 EN_KO에 보탠다."""
+    """GenRank 다른 표기 중 낱말 수가 같은 한글 표기·영문 표기를 낱말끼리 짝지어 EN_KO에 보탠다.
+
+    「Jetstream series」와 「유니 제트스트림」처럼 순서가 엇갈린 표기도 있어서
+    한 엔티티 안에서는 다수결로 정하고(비기면 버림), 첫소리가 안 맞는 짝은 버리고,
+    엔티티 수로 세어 1등이 확실할 때만 배운다.
+    """
     from collections import Counter, defaultdict
-    seen = defaultdict(Counter)
+    votes = defaultdict(Counter)
     for d in details.values():
         names = [re.sub(r"\(.*?\)", " ", a) for a in [(d or {}).get("name") or "", *((d or {}).get("aliases") or ())]]
         ko = [a.split() for a in names if HANGUL.search(a) and not re.search(r"[A-Za-z]", a)]
         en = [a.split() for a in names if re.search(r"[A-Za-z]{2}", a) and not HANGUL.search(a)]
+        here = defaultdict(Counter)
         for k in ko:
             for e in en:
                 if len(k) == len(e):
                     for x, y in zip(e, k):
-                        x = re.sub(r"[^a-z0-9]", "", re.sub(r"['’]s$", "s", x.lower()))
-                        if len(x) >= 3 and re.search(r"[a-z]", x) and HANGUL.search(y):
-                            seen[x][norm(y)] += 1
+                        x, y = re.sub(r"[^a-z0-9]", "", re.sub(r"['’]s$", "s", x.lower())), norm(y)
+                        if len(x) >= 3 and re.search(r"[a-z]", x) and sounds_alike(x, y):
+                            here[x][y] += 1
+        for x, c in here.items():
+            top = c.most_common(2)
+            if len(top) == 1 or top[0][1] > top[1][1]:
+                votes[x][top[0][0]] += 1
     _LEARNED.clear()
-    for x, c in seen.items():
+    for x, c in votes.items():
         top = c.most_common(2)
         if x not in EN_KO and (len(top) == 1 or top[0][1] > top[1][1]):
             _LEARNED[x] = top[0][0]
+
+
+def english_words():
+    """앱에 줄 영한 낱말 사전 (build_groups가 낱말을 배운 뒤에 부른다)."""
+    return dict(sorted({**_LEARNED, **EN_KO, **NAME_KO}.items()))
 
 
 def korean_reading(text):
@@ -274,6 +305,23 @@ def build_groups(entities, details):
         }
         if len({union.find(j) for j in hosts}) == 1:
             union.join(next(iter(hosts)), i)
+            continue
+        # 제품 이름의 첫 단어가 브랜드 바로 뒤에 오는 이름이 한 브랜드에 둘 이상이면 그 브랜드의 제품 줄
+        # (「갤럭시 버즈4」: 삼성 묶음에 「Samsung Galaxy Watch9」 「Samsung Galaxy Buds 4 Pro」 → 삼성)
+        raw = (re.sub(r"\(.*?\)", " ", names[i]).split() or [""])[0]
+        word = spell(korean_reading(raw) or norm(raw))
+        if len(word) < 2 or word in COMMON_WORDS or word in GENERIC_NAMES or any(word.startswith(bk) for bk in brand_keys):
+            continue
+        # 붙여 쓴 이름(「갤럭시워치 울트라」)은 첫 단어의 앞부분(갤럭시, 세 글자 이상)으로도 맞춰 본다. 긴 것부터
+        for size in range(len(word), 2, -1):
+            line = word[:size]
+            lines = {}
+            for j in names:
+                if j != i and any(kj.startswith(bk + line) for kj in keys[j] for bk in brand_keys if kj.startswith(bk)):
+                    lines.setdefault(union.find(j), set()).add(j)
+            if len(lines) == 1 and len(next(iter(lines.values()))) >= 2:
+                union.join(next(iter(next(iter(lines.values())))), i)
+                break
 
     # 1-1. 종류와 상관없이 표기가 똑같은 이름끼리 (Jetstream의 다른 표기 「제트스트림」 = 「제트스트림」)
     exact = {}

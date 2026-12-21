@@ -1,6 +1,6 @@
 import unittest
 
-from pipeline.group import build_groups, norm, recommenders
+from pipeline.group import build_groups, korean_reading, learn_words, norm, recommenders
 
 
 def entities(*names):
@@ -133,6 +133,25 @@ class GroupTest(unittest.TestCase):
         groups = build_groups(entities("글렌모랑지 오리지널 10년", "글렌모렌지 오리지널 12년"), {})
         self.assertEqual(len(groups), 1)
         self.assertEqual(next(iter(groups.values()))["name"], "글렌모렌지 오리지널")
+
+    def test_product_line_joins_brand(self):
+        # 삼성 묶음에 「Samsung Galaxy …」가 둘 이상 → 「갤럭시 …」 제품 줄도 삼성
+        es = entities("삼성", "Samsung Galaxy Watch9", "Samsung Galaxy Buds 4 Pro", "갤럭시 버즈4", "갤럭시워치 울트라")
+        details = {"e0": {"type": "brand", "aliases": ["Samsung"]}}
+        self.assertEqual(len(build_groups(es, details)), 1)
+
+    def test_one_mention_is_not_a_product_line(self):
+        es = entities("디즈니", "디즈니 레고 세트", "레고 테크닉", "레고 프렌즈")
+        details = {"e0": {"type": "brand", "aliases": ["Disney"]}}
+        self.assertEqual(len(self.find(build_groups(es, details), "레고 테크닉")["ids"]), 2)
+
+    def test_learned_words_skip_crossed_pairs(self):
+        # 순서가 엇갈린 표기(「Jetstream series」 ↔ 「유니 제트스트림」)에서 series=제트스트림을 배우면 안 된다
+        details = {"e0": {"name": "Jetstream", "aliases": ["Jetstream series", "유니 제트스트림", "제트스트림 시리즈", "제트스트림"]},
+                   "e1": {"name": "Nintendo Switch", "aliases": ["닌텐도 스위치", "일반 스위치", "닌텐도 스위치 (기본형)"]}}
+        learn_words(details)
+        self.assertEqual(korean_reading("Nintendo Switch"), "닌텐도스위치")
+        self.assertNotIn("제트스트림", korean_reading("Galaxy Watch series"))
 
     def test_norm(self):
         self.assertEqual(norm("L'Occitane (록시땅)"), "loccitane록시땅")

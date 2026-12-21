@@ -116,9 +116,9 @@ const commonAnywhere = g => {
   return namesOf(g).some(n => COMMON_NAMES.has(n));
 };
 function similar(keep, topics, word) {
-  const seen = {}, near = guess(word || "").topics, w = norm(word || "");
-  // 입력과 같은 물건: 표기 하나가 입력 안에 통째로 들어 있거나, 입력이 표기의 앞부분이면 (「닌텐도 스위치」 ↔ Nintendo Switch의 다른 표기)
-  const same = a => namesOf(a).some(n => (n.length >= 3 && w.includes(n)) || (w.length >= 3 && n.startsWith(w)));
+  const seen = {}, near = guess(word || "").topics, ws = [norm(word || ""), norm(reading(word || ""))].filter(Boolean);
+  // 입력과 같은 물건: 표기 하나가 입력(또는 그 한글 읽기) 안에 통째로 들어 있거나, 입력이 표기의 앞부분이면
+  const same = a => namesOf(a).some(n => ws.some(w => (n.length >= 3 && w.includes(n)) || (w.length >= 3 && n.startsWith(w))));
   return GIFTS
     .filter(a => a.by.length <= RARE && (!topics.size || topics.has(a.q.slug)) && !commonAnywhere(a) && !same(a))
     .map(a => ({ a, kept: reasonsOf(a).filter(r => keep.has(r)) }))
@@ -132,7 +132,24 @@ function unknownGift(word) {
   return { name: word, unknown: true, by: [], before: [], reasons: {}, id: "?", q: { slug: "", topic: "", answered: AIS.map(a => a[0]), answered_before: [], gifts: [] } };
 }
 
+// 영어로 넣은 이름을 한글로 읽는다 (「Ballantine 21」 → 「발렌타인 21」). 사전은 GenRank 다른 표기에서 배운 것. 아는 낱말이 없으면 ""
+function reading(word) {
+  const W = (DATA && DATA.words) || {};
+  if (W[norm(word)]) return W[norm(word)];
+  let hit = false;
+  const out = String(word).replace(/(\d+)\s*years?\s*old/ig, "$1년").split(/\s+/).map(t => {
+    const k = t.toLowerCase().replace(/['’]s$/, "s").replace(/[^a-z0-9]/g, "");
+    const ko = k.length >= 3 && (W[k] || W[k + "s"] || W[k.replace(/s$/, "")]);
+    if (ko) hit = true;
+    return ko || t;
+  });
+  return hit ? out.join(" ") : "";
+}
 function search(word) {
+  const r = reading(word);
+  return findGift(word) || (r ? findGift(r) : null);
+}
+function findGift(word) {
   // 「려 (국순당 증류식 소주)」처럼 괄호 밖이 한 글자면 괄호 속까지 본다
   const w = norm(word).length >= 2 ? norm(word) : String(word).toLowerCase().replace(/[\s·.,'’&\-_/!()]/g, "");
   if (w.length < 1) return null;

@@ -1,0 +1,19 @@
+# 선물 질문 slug와 질문 (GenRank 제품 질문 중 「선물·답례·집들이」가 들어간 것, 2026-12-20 기준)
+baby-clothing-best-baby-gift	아기 옷 선물하기 좋은 브랜드 뭐 있어?
+baby-dolls-transactional-character-figure	선물용 캐릭터 피규어 세트 추천해 줘
+baby-toys-best-general-2	어린이날 선물로 인기 있는 장난감 추천해 줘
+beauty-bath-best-hand-cream	선물하기 좋은 핸드크림 추천해 줘
+beauty-best-general-4	부모님 선물용 화장품 브랜드 추천해 줘
+chocolates-gifting-ko	선물용으로 가장 좋은 초콜릿은?
+electronics-best-general	선물하기 좋은 전자기기 추천해 줘
+fashion-accessories-best-scarf-2	선물하기 좋은 실크 스카프 브랜드 추천해 줘
+food-makgeolli-best-general-4	명절 선물로 좋은 전통주 세트 추천해 줘
+food-spirits-best-gift	선물용으로 좋은 위스키 추천해 줘
+food-tea-best-gift-set	고급스러운 티 선물세트 추천해 줘
+food-wine-best-wine-gift	부모님 선물용 와인 추천해 줘
+health-best-general-4	부모님 건강 선물로 인기 많은 제품 추천해 줘
+home-bedding-transactional-towel	집들이 선물용 수건 세트 추천해 줘
+home-decor-transactional-objet-vase	집들이 선물용 인테리어 소품 브랜드 추천해 줘
+jewelry-pieces-make-gifts-ko	선물하기 좋은 주얼리는?
+pens-writing-instruments-make-gifts-ko	선물하기 좋은 펜과 필기구는?
+products-best-general-2	부모님 선물로 인기 있는 브랜드 추천해 줘

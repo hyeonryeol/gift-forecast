@@ -1,0 +1,5 @@
+# 받은 원본과 키는 저장소에 넣지 않는다 (GenRank 약관: 지수 재배포 금지)
+cache/
+*.key
+.env
+__pycache__/

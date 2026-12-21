@@ -1,0 +1,51 @@
+import unittest
+
+from pipeline.group import build_groups, norm, recommenders
+
+
+def entities(*names):
+    return [{"id": f"e{i}", "name": n} for i, n in enumerate(names)]
+
+
+class GroupTest(unittest.TestCase):
+    def find(self, groups, name):
+        return next(g for g in groups.values() if name in g["names"])
+
+    def test_product_joins_brand_by_alias(self):
+        es = entities("로시땅", "록시땅 시어 버터 핸드크림", "록시땅 엑스퍼트 핸드 크림", "아비노 스킨 릴리프 핸드크림")
+        details = {"e0": {"type": "brand", "aliases": ["록시땅", "L'Occitane"]}}
+        groups = build_groups(es, details)
+        loccitane = self.find(groups, "로시땅")
+        self.assertEqual(len(loccitane["ids"]), 3)
+        self.assertEqual(loccitane["name"], "로시땅")
+        self.assertEqual(len(self.find(groups, "아비노 스킨 릴리프 핸드크림")["ids"]), 1)
+
+    def test_brands_with_same_alias_merge(self):
+        es = entities("Godiva", "고디바", "고디바 클래식 골드 12개입")
+        details = {"e0": {"type": "chocolate brand", "aliases": ["고디바"]}, "e1": {"type": "brand", "aliases": []}}
+        groups = build_groups(es, details)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(next(iter(groups.values()))["name"], "고디바")
+
+    def test_first_word_groups_products_without_brand(self):
+        es = entities("테리파머 10장 세트", "테리파머 170g 호텔수건", "프리미엄 호텔 수건", "프리미엄 티 세트")
+        groups = build_groups(es, {})
+        self.assertEqual(len(self.find(groups, "테리파머 10장 세트")["ids"]), 2)
+        # 흔한 꾸밈말은 브랜드로 묶지 않는다
+        self.assertEqual(len(self.find(groups, "프리미엄 티 세트")["ids"]), 1)
+
+    def test_recommenders_skip_failed_answers(self):
+        group = {"ids": ["e0", "e1"]}
+        result = {"responses": [
+            {"model_id": "a", "status": "ok", "entities": [{"id": "e1"}]},
+            {"model_id": "b", "status": "ok", "entities": [{"id": "e9"}]},
+            {"model_id": "c", "status": "failed", "entities": [{"id": "e0"}]},
+        ]}
+        self.assertEqual(recommenders(result, group), {"a"})
+
+    def test_norm(self):
+        self.assertEqual(norm("L'Occitane (록시땅)"), "loccitane록시땅")
+
+
+if __name__ == "__main__":
+    unittest.main()

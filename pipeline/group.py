@@ -1,0 +1,149 @@
+"""AI 답변에 나온 이름을 브랜드 단위로 묶는다.
+
+같은 브랜드가 여러 이름으로 나뉘어 있다 (예: 「로시땅」, 「록시땅 시어 버터 핸드크림」, 「록시땅 엑스퍼트 핸드 크림」).
+나뉜 채로 세면 AI 6곳이 다 추천한 선물이 1~2곳으로 보이므로, 예보는 묶은 단위로 센다.
+
+규칙
+1. 브랜드(종류에 brand가 들어간 이름)끼리 다른 표기가 하나라도 같으면 한 브랜드
+2. 제품 이름이나 다른 표기가 브랜드 표기로 시작하면 그 브랜드
+3. 남은 것 가운데 첫 단어가 같은 이름이 둘 이상이면 그 단어로 묶음 (흔한 꾸밈말은 제외)
+4. 그래도 남으면 혼자 한 묶음
+"""
+import re
+import unicodedata
+
+# 첫 단어로 쓰여도 브랜드가 아닌 꾸밈말
+COMMON_WORDS = {
+    "프리미엄", "고급", "선물", "선물용", "호텔", "국내", "수제", "명품", "유기농", "클래식", "전통",
+    "프랑스", "이탈리아", "칠레", "스페인", "미국", "일본", "벨기에", "스위스", "독일", "호주", "뉴질랜드",
+    "the", "new", "뉴", "더", "올", "미니", "대용량", "세트", "기프트", "스페셜", "한정", "홀리데이", "시즌",
+}
+HANGUL = re.compile(r"[가-힣]")
+
+
+def norm(text):
+    """비교용 표기: 소문자, 기호·띄어쓰기 없음."""
+    text = unicodedata.normalize("NFKC", text).lower()
+    return re.sub(r"[^0-9a-z가-힣]", "", text)
+
+
+def variants(name, aliases=()):
+    """이름과 다른 표기에서 비교용 표기를 모두 뽑는다. 괄호 안 표기도 따로 쓴다."""
+    out = set()
+    for text in (name, *aliases):
+        for part in (re.sub(r"\(.*?\)", " ", text), *re.findall(r"\((.*?)\)", text)):
+            key = norm(part)
+            if len(key) >= 2:
+                out.add(key)
+    return out
+
+
+def first_word(name):
+    words = re.sub(r"\(.*?\)", " ", name).split()
+    return norm(words[0]) if words else ""
+
+
+def is_brand(detail):
+    kind = (detail or {}).get("type") or ""
+    return "brand" in kind.lower() or "브랜드" in kind
+
+
+def looks_like_brand(name):
+    """브랜드일 수 있는 짧은 이름. 이런 것만 자세한 정보를 받아 API 횟수를 아낀다."""
+    base = re.sub(r"\(.*?\)", " ", name).split()
+    return 1 <= len(base) <= 2 and not re.search(r"\d", name)
+
+
+def display_name(name, aliases=()):
+    """화면에 보일 이름: 한글 표기가 있으면 가장 짧은 한글 표기."""
+    korean = [a for a in (name, *aliases) if HANGUL.search(a) and "(" not in a]
+    return min(korean, key=len) if korean else name
+
+
+class _Union:
+    def __init__(self):
+        self.parent = {}
+
+    def find(self, x):
+        self.parent.setdefault(x, x)
+        while self.parent[x] != x:
+            self.parent[x] = self.parent[self.parent[x]]
+            x = self.parent[x]
+        return x
+
+    def join(self, a, b):
+        a, b = self.find(a), self.find(b)
+        if a != b:
+            self.parent[max(a, b)] = min(a, b)
+
+
+def build_groups(entities, details):
+    """entities: [{id, name}], details: {id: {type, aliases}} (없는 id는 이름만 씀).
+
+    돌려주는 값: {묶음 id: {"name": 화면 이름, "ids": [이름 id...], "names": [원래 이름...]}}
+    """
+    names = {e["id"]: e["name"] for e in entities}
+    union = _Union()
+    keys = {i: variants(n, (details.get(i) or {}).get("aliases") or ()) for i, n in names.items()}
+    brands = [i for i in names if is_brand(details.get(i))]
+
+    # 1. 표기가 겹치는 브랜드끼리
+    owner = {}
+    for b in brands:
+        for k in keys[b]:
+            if k in owner:
+                union.join(owner[k], b)
+            owner.setdefault(k, b)
+
+    # 2. 브랜드 표기로 시작하는 이름 (가장 긴 표기를 우선)
+    brand_keys = sorted(owner, key=len, reverse=True)
+    placed = set(brands)
+    for i in names:
+        if i in placed:
+            continue
+        for k in brand_keys:
+            if any(v.startswith(k) for v in keys[i]):
+                union.join(owner[k], i)
+                placed.add(i)
+                break
+
+    # 3. 첫 단어가 같은 나머지
+    by_word = {}
+    for i in names:
+        if i not in placed:
+            w = first_word(names[i])
+            if len(w) >= 2 and w not in COMMON_WORDS and not w.isdigit():
+                by_word.setdefault(w, []).append(i)
+    for members in by_word.values():
+        if len(members) >= 2:
+            for m in members[1:]:
+                union.join(members[0], m)
+
+    groups = {}
+    for i in names:
+        groups.setdefault(union.find(i), []).append(i)
+    out = {}
+    for root, ids in groups.items():
+        brand = next((i for i in ids if i in brands), None)
+        if brand:
+            label = display_name(names[brand], (details.get(brand) or {}).get("aliases") or ())
+        elif len(ids) > 1:
+            label = re.sub(r"\(.*?\)", " ", names[ids[0]]).split()[0]
+        else:
+            label = names[ids[0]]
+        out[root] = {"name": label, "ids": sorted(ids), "names": sorted(names[i] for i in ids)}
+    return out
+
+
+def recommenders(result, group):
+    """이 묶음을 답변에 넣은 AI(model_id) 집합. 답변이 실패한 AI는 세지 않는다."""
+    ids = set(group["ids"])
+    return {
+        r["model_id"]
+        for r in result.get("responses", [])
+        if r.get("status") == "ok" and any(e["id"] in ids for e in r.get("entities") or [])
+    }
+
+
+def answered(result):
+    return {r["model_id"] for r in result.get("responses", []) if r.get("status") == "ok"}

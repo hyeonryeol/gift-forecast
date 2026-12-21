@@ -31,6 +31,7 @@ def clean(text):
     """링크·굵게·각주·검색 결과에 섞인 표시를 걷어낸 문장."""
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"\(\s*\)", "", text)
+    text = re.sub(r"이 제품의 상세 페이지로 이동합니다\.?\s*:?", "", text)  # 검색 결과 화면에 섞인 안내 문구
     text = re.sub(r"\*\*|__|\[\d+(?:,\s*\d+)*\]|\[강조 표시 (?:시작|끝)\]|_[A-Za-z0-9_-]{12,}_\d*", "", text)
     text = re.sub(r"^[\s>*#\-•|0-9.]+", "", text)
     return re.sub(r"\s+", " ", text).strip(" |:-")

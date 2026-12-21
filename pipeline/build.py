@@ -22,6 +22,29 @@ MODEL_NAMES = {
 }
 
 
+# 화면에 보일 짧은 분야 이름 (검색어로도 쓴다)
+TOPICS = {
+    "baby-clothing-best-baby-gift": "아기 옷",
+    "baby-dolls-transactional-character-figure": "캐릭터 피규어",
+    "baby-toys-best-general-2": "어린이날 장난감",
+    "beauty-bath-best-hand-cream": "핸드크림",
+    "beauty-best-general-4": "부모님 화장품",
+    "chocolates-gifting-ko": "초콜릿",
+    "electronics-best-general": "전자기기",
+    "fashion-accessories-best-scarf-2": "실크 스카프",
+    "food-makgeolli-best-general-4": "전통주",
+    "food-spirits-best-gift": "위스키",
+    "food-tea-best-gift-set": "차 선물세트",
+    "food-wine-best-wine-gift": "와인",
+    "health-best-general-4": "부모님 건강",
+    "home-bedding-transactional-towel": "수건",
+    "home-decor-transactional-objet-vase": "인테리어 소품",
+    "jewelry-pieces-make-gifts-ko": "주얼리",
+    "pens-writing-instruments-make-gifts-ko": "펜",
+    "products-best-general-2": "부모님 선물",
+}
+
+
 def build_question(now, before, details):
     entities = answered_entities([now, before])
     groups = build_groups(entities, details)
@@ -45,6 +68,7 @@ def build_question(now, before, details):
     return {
         "slug": now["question"]["slug"],
         "question": now["question"]["text"],
+        "topic": TOPICS.get(now["question"]["slug"], ""),
         "answered": sorted(answered(now)),
         "answered_before": sorted(answered(before)),
         "gifts": gifts,

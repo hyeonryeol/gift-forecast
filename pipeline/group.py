@@ -41,6 +41,28 @@ def variants(name, aliases=()):
     return out
 
 
+# 브랜드 이름 뒤에 붙는 물건 이름 (송월타올 = 송월)
+GENERIC_TAIL = ("타올", "타월", "수건", "화장품", "초콜릿", "초콜렛", "코리아", "전자", "와인", "위스키", "주얼리")
+
+
+def stem(word):
+    for tail in GENERIC_TAIL:
+        if word.endswith(tail) and len(word) - len(tail) >= 2:
+            return word[: -len(tail)]
+    return word
+
+
+def common_words(names):
+    """묶인 이름들이 함께 시작하는 단어들 (「캐치! 티니핑」, 「캐치! 티니핑 피규어」 → 「캐치! 티니핑」)."""
+    split = [re.sub(r"\(.*?\)", " ", n).split() for n in names]
+    out = []
+    for words in zip(*split):
+        if len({norm(w) for w in words}) > 1:
+            break
+        out.append(words[0])
+    return " ".join(out) or split[0][0]
+
+
 def first_word(name):
     words = re.sub(r"\(.*?\)", " ", name).split()
     return norm(words[0]) if words else ""
@@ -147,15 +169,22 @@ def build_groups(entities, details):
             exact.setdefault(k, i)
 
     # 3. 첫 단어가 같은 나머지 (첫 단어가 다른 이름의 표기와 같으면 그 이름과도 묶음)
+    stems = {}
+    for i in brands:
+        for k in keys[i]:
+            if stem(k) != k:
+                stems.setdefault(stem(k), i)
     by_word = {}
     for i in names:
         if i not in placed:
-            w = first_word(names[i])
+            w = stem(first_word(names[i]))
             if len(w) >= 2 and w not in COMMON_WORDS and not w.isdigit():
                 by_word.setdefault(w, []).append(i)
     for word, members in by_word.items():
         if word in exact:
             members = [exact[word], *members]
+        elif word in stems:
+            members = [stems[word], *members]
         if len(members) >= 2:
             for m in members[1:]:
                 union.join(members[0], m)
@@ -169,7 +198,7 @@ def build_groups(entities, details):
         if brand:
             label = display_name(names[brand], (details.get(brand) or {}).get("aliases") or (), [names[i] for i in ids])
         elif len(ids) > 1:
-            label = re.sub(r"\(.*?\)", " ", names[ids[0]]).split()[0]
+            label = common_words([names[i] for i in ids])
         else:
             label = names[ids[0]]
         out[root] = {"name": label, "ids": sorted(ids), "names": sorted(names[i] for i in ids)}

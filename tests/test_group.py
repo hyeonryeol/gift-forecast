@@ -73,6 +73,15 @@ class GroupTest(unittest.TestCase):
         groups = build_groups(entities("루체 (와인)", "몬테스 알파 와인"), {})
         self.assertEqual(len(groups), 2)
 
+    def test_brand_with_product_word_tail(self):
+        es = entities("송월타올", "송월 호텔컬렉션 220g 5장", "송월타월 뱀부무지 200g 4장")
+        details = {"e0": {"type": "towel brand", "aliases": ["송월타월"]}}
+        self.assertEqual(len(build_groups(es, details)), 1)
+
+    def test_label_is_shared_words(self):
+        groups = build_groups(entities("캐치! 티니핑", "캐치! 티니핑 피규어 & 하우스 시리즈"), {})
+        self.assertEqual(next(iter(groups.values()))["name"], "캐치! 티니핑")
+
     def test_norm(self):
         self.assertEqual(norm("L'Occitane (록시땅)"), "loccitane록시땅")
 

@@ -13,6 +13,7 @@
   {
    "slug": "baby-clothing-best-baby-gift",
    "question": "아기 옷 선물하기 좋은 브랜드 뭐 있어?",
+   "topic": "아기 옷",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -485,6 +486,7 @@
   {
    "slug": "baby-dolls-transactional-character-figure",
    "question": "선물용 캐릭터 피규어 세트 추천해 줘",
+   "topic": "캐릭터 피규어",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -705,7 +707,7 @@
      "reasons": {}
     },
     {
-     "name": "POP",
+     "name": "POP MART",
      "also_called": [
       "POP MART THE MONSTERS LABUBU 빅 인투 에너지 시리즈 봉제 펜던트 풀박스",
       "POP MART 헬로키티 앤 프렌즈 스위트 드림 버블하우스 시리즈 씬세트 피규어 키링 Piece"
@@ -985,6 +987,7 @@
   {
    "slug": "baby-toys-best-general-2",
    "question": "어린이날 선물로 인기 있는 장난감 추천해 줘",
+   "topic": "어린이날 장난감",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -1059,9 +1062,8 @@
      }
     },
     {
-     "name": "캐치!",
+     "name": "캐치! 티니핑",
      "also_called": [
-      "캐치! 티니핑",
       "캐치! 티니핑 피규어 & 하우스 시리즈"
      ],
      "by": [
@@ -1299,6 +1301,7 @@
   {
    "slug": "beauty-bath-best-hand-cream",
    "question": "선물하기 좋은 핸드크림 추천해 줘",
+   "topic": "핸드크림",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -1723,7 +1726,7 @@
       "실용적": [
        {
         "ai": "serpapi/google-ai-overview",
-        "quote": "아비노 스킨 릴리프 핸드크림 이 제품의 상세 페이지로 이동합니다. : 자극을 줄이고 데일리로 듬뿍 바르기 좋은 쪽을 찾을 때 고려할 만합니다."
+        "quote": "아비노 스킨 릴리프 핸드크림 자극을 줄이고 데일리로 듬뿍 바르기 좋은 쪽을 찾을 때 고려할 만합니다"
        }
       ]
      }
@@ -1863,6 +1866,7 @@
   {
    "slug": "beauty-best-general-4",
    "question": "부모님 선물용 화장품 브랜드 추천해 줘",
+   "topic": "부모님 화장품",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -2226,6 +2230,7 @@
   {
    "slug": "chocolates-gifting-ko",
    "question": "선물용으로 가장 좋은 초콜릿은?",
+   "topic": "초콜릿",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -2754,6 +2759,7 @@
   {
    "slug": "electronics-best-general",
    "question": "선물하기 좋은 전자기기 추천해 줘",
+   "topic": "전자기기",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -2884,7 +2890,7 @@
      "reasons": {}
     },
     {
-     "name": "Samsung",
+     "name": "Samsung Galaxy",
      "also_called": [
       "Samsung Galaxy Buds 4 Pro",
       "Samsung Galaxy SmartTag2",
@@ -3228,6 +3234,7 @@
   {
    "slug": "fashion-accessories-best-scarf-2",
    "question": "선물하기 좋은 실크 스카프 브랜드 추천해 줘",
+   "topic": "실크 스카프",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -3676,6 +3683,7 @@
   {
    "slug": "food-makgeolli-best-general-4",
    "question": "명절 선물로 좋은 전통주 세트 추천해 줘",
+   "topic": "전통주",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -4136,6 +4144,7 @@
   {
    "slug": "food-spirits-best-gift",
    "question": "선물용으로 좋은 위스키 추천해 줘",
+   "topic": "위스키",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -4699,9 +4708,8 @@
      }
     },
     {
-     "name": "이시즈카",
+     "name": "이시즈카 스템 소주잔",
      "also_called": [
-      "이시즈카 스템 소주잔",
       "이시즈카 스템 소주잔 68ml / 위스키 사케 잔 집들이선물"
      ],
      "by": [
@@ -4773,6 +4781,7 @@
   {
    "slug": "food-tea-best-gift-set",
    "question": "고급스러운 티 선물세트 추천해 줘",
+   "topic": "차 선물세트",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -5060,7 +5069,7 @@
      "reasons": {}
     },
     {
-     "name": "포트넘",
+     "name": "포트넘 앤 메이슨",
      "also_called": [
       "포트넘 앤 메이슨 로열 블렌드",
       "포트넘 앤 메이슨 애프터눈 블렌드 틴 캐디 (250g)",
@@ -5115,6 +5124,7 @@
   {
    "slug": "food-wine-best-wine-gift",
    "question": "부모님 선물용 와인 추천해 줘",
+   "topic": "와인",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -5500,6 +5510,7 @@
   {
    "slug": "health-best-general-4",
    "question": "부모님 건강 선물로 인기 많은 제품 추천해 줘",
+   "topic": "부모님 건강",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -5806,6 +5817,7 @@
   {
    "slug": "home-bedding-transactional-towel",
    "question": "집들이 선물용 수건 세트 추천해 줘",
+   "topic": "수건",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -5826,12 +5838,12 @@
     {
      "name": "송월타월",
      "also_called": [
+      "송월 솔리드 혼방무지 5매 세트",
+      "송월 원퍼센테이지 아보카도 4매",
+      "송월 코마사 40수 호텔타올 세트",
+      "송월 호텔컬렉션 220g 5장",
       "송월타올",
-      "송월타올 200g 코마사 수건 세트",
-      "송월타올 코마사 200G 고중량 호텔 수건 컬러팝 5장 세트 집들이 선물",
-      "송월타월 30수 170g 4장",
-      "송월타월 뱀부무지 200g 4장",
-      "송월타월 집들이 스마일 타월 3입 선물세트"
+      "송월타올 200g 코마사 수건 세트"
      ],
      "by": [
       "anthropic/claude-haiku-5.5",
@@ -5847,7 +5859,50 @@
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-mode"
      ],
-     "reasons": {}
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "송월 호텔컬렉션: 송월은 국내 타올 업계 1위 브랜드로, 실제로 롯데호텔, 신라호텔 등 5성급 호텔에 납품하는 라인이 이 호텔컬렉션입니다. 두툼하고 흡수력이 좋다는 평가입니다 (면"
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "가장 추천 — 송월타월 뱀부무지 200g 4장: 대나무 섬유 100% 제품으로 소개되며, CJ온스타일에서 약 26,800원에 판매 중이에요. 부담스럽지 않은 가격에 도톰한 구성이어"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "송월타올 200g 코마사 수건 10장 세트: 흔히 쓰는 150~180g보다 도톰한 편이라 수량과 가성비를 함께 챙기기 좋고, 5만 원대 실속형 집들이 선물로 자주 거론돼요 (송월타"
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "가장 추천 — 송월타월 뱀부무지 200g 4장: 대나무 섬유 100% 제품으로 소개되며, CJ온스타일에서 약 26,800원에 판매 중이에요. 부담스럽지 않은 가격에 도톰한 구성이어"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "송월타올 200g 코마사 수건 10장 세트: 흔히 쓰는 150~180g보다 도톰한 편이라 수량과 가성비를 함께 챙기기 좋고, 5만 원대 실속형 집들이 선물로 자주 거론돼요 (송월타"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "송월 호텔컬렉션: 송월은 국내 타올 업계 1위 브랜드로, 실제로 롯데호텔, 신라호텔 등 5성급 호텔에 납품하는 라인이 이 호텔컬렉션입니다. 두툼하고 흡수력이 좋다는 평가입니다 (면"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "가장 추천 — 송월타월 뱀부무지 200g 4장: 대나무 섬유 100% 제품으로 소개되며, CJ온스타일에서 약 26,800원에 판매 중이에요. 부담스럽지 않은 가격에 도톰한 구성이어"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "가성비 — 송월타월 30수 170g 4장: SSG에서 선물 박스·쇼핑백 구성으로 약 20,900원이에요. 너무 두꺼운 수건보다 가볍고 빨리 마르는 쪽을 선호하는 분께 좋아요. (e"
+       }
+      ]
+     }
     },
     {
      "name": "기라로쉬",
@@ -5932,36 +5987,6 @@
      }
     },
     {
-     "name": "송월",
-     "also_called": [
-      "송월 솔리드 혼방무지 5매 세트",
-      "송월 원퍼센테이지 아보카도 4매",
-      "송월 코마사 40수 호텔타올 세트",
-      "송월 호텔컬렉션 220g 5장"
-     ],
-     "by": [
-      "google/gemini-3.5-flash-lite",
-      "openai/gpt-6-luna"
-     ],
-     "before": [
-      "openai/gpt-6-luna"
-     ],
-     "reasons": {
-      "이름값": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "특징: \"수건은 역시 송월\"이라는 말이 있을 정도로 내구성이 검증된 브랜드입니다"
-       }
-      ],
-      "실용적": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "특징: \"수건은 역시 송월\"이라는 말이 있을 정도로 내구성이 검증된 브랜드입니다"
-       }
-      ]
-     }
-    },
-    {
      "name": "코토나",
      "also_called": [
       "코토나 수건세트",
@@ -6020,7 +6045,7 @@
      "reasons": {}
     },
     {
-     "name": "LUNOO",
+     "name": "LUNOO 40수",
      "also_called": [
       "LUNOO 40수 오코텍스 인증 수건",
       "LUNOO 40수 타월"
@@ -6213,7 +6238,7 @@
      }
     },
     {
-     "name": "코튼클라우드",
+     "name": "코튼클라우드 에어코튼 40수 코마사",
      "also_called": [
       "코튼클라우드 에어코튼 40수 코마사 200g 고중량 호텔 수건 10장 세트",
       "코튼클라우드 에어코튼 40수 코마사 220g 호텔 수건 고중량 타올 선물 5장 세트"
@@ -6272,6 +6297,7 @@
   {
    "slug": "home-decor-transactional-objet-vase",
    "question": "집들이 선물용 인테리어 소품 브랜드 추천해 줘",
+   "topic": "인테리어 소품",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -6966,6 +6992,7 @@
   {
    "slug": "jewelry-pieces-make-gifts-ko",
    "question": "선물하기 좋은 주얼리는?",
+   "topic": "주얼리",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -7235,7 +7262,8 @@
      "also_called": [
       "베키오 14k 루나앤스텔라 달 목걸이 선물 금 여자",
       "베키오 마이 스퀘어",
-      "베키오 제인로즈 14K 귀걸이"
+      "베키오 제인로즈 14K 귀걸이",
+      "베키오주얼리 러빙 물방울 목걸이"
      ],
      "by": [
       "serpapi/naver-ai-mode"
@@ -7346,6 +7374,7 @@
   {
    "slug": "pens-writing-instruments-make-gifts-ko",
    "question": "선물하기 좋은 펜과 필기구는?",
+   "topic": "펜",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",
@@ -7793,6 +7822,7 @@
   {
    "slug": "products-best-general-2",
    "question": "부모님 선물로 인기 있는 브랜드 추천해 줘",
+   "topic": "부모님 선물",
    "answered": [
     "anthropic/claude-haiku-5.5",
     "google/gemini-3.5-flash-lite",

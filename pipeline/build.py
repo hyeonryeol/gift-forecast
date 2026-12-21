@@ -61,6 +61,8 @@ def build_question(now, before, details):
         gifts.append({
             "name": group["name"],
             "also_called": [n for n in group["names"] if n != group["name"]][:6],
+            # 같은 물건인지 맞춰 볼 비교용 표기 (GenRank 다른 표기 포함: Hermès ↔ 에르메스, Nintendo Switch ↔ 닌텐도 스위치)
+            "match": sorted(keys[gid]),
             "by": sorted(by),
             "before": sorted(recommenders(before, group) | mentioned_by(before, keys[gid])),
             "reasons": {

@@ -108,7 +108,8 @@ function guess(word) {
 }
 // 고른 분야(없으면 전부)에서 AI 1~2곳만 추천한 선물 중 남긴 이유를 가진 것. 한 분야가 목록을 다 차지하지 않게 분야마다 3개까지
 // 다른 분야에서 AI 3곳 이상이 추천한 이름(핸드크림의 록시땅, 스카프의 에르메스)은 분야를 넘어 찾을 땐 안 뻔한 선물로 치지 않는다
-const namesOf = g => [g.name, ...(g.also_called || [])].map(norm);
+// 이름·다른 이름·GenRank 다른 표기(Hermès ↔ 에르메스)를 비교용으로 모은다
+const namesOf = g => [...new Set([g.name, ...(g.also_called || []), ...(g.match || [])].flatMap(n => [norm(n), String(n).toLowerCase().replace(/[\s·.,'’&\-_/!()]/g, "")]))].filter(k => k.length >= 2);
 let COMMON_NAMES = null;
 const commonAnywhere = g => {
   if (!COMMON_NAMES) COMMON_NAMES = new Set(GIFTS.filter(x => x.by.length >= COMMON).flatMap(namesOf));
@@ -116,7 +117,8 @@ const commonAnywhere = g => {
 };
 function similar(keep, topics, word) {
   const seen = {}, near = guess(word || "").topics, w = norm(word || "");
-  const same = a => namesOf(a).some(n => n.length >= 2 && (w.includes(n) || n.includes(w)));
+  // 입력과 같은 물건: 표기 하나가 입력 안에 통째로 들어 있거나, 입력이 표기의 앞부분이면 (「닌텐도 스위치」 ↔ Nintendo Switch의 다른 표기)
+  const same = a => namesOf(a).some(n => (n.length >= 3 && w.includes(n)) || (w.length >= 3 && n.startsWith(w)));
   return GIFTS
     .filter(a => a.by.length <= RARE && (!topics.size || topics.has(a.q.slug)) && !commonAnywhere(a) && !same(a))
     .map(a => ({ a, kept: reasonsOf(a).filter(r => keep.has(r)) }))
@@ -131,9 +133,10 @@ function unknownGift(word) {
 }
 
 function search(word) {
-  const w = norm(word);
+  // 「려 (국순당 증류식 소주)」처럼 괄호 밖이 한 글자면 괄호 속까지 본다
+  const w = norm(word).length >= 2 ? norm(word) : String(word).toLowerCase().replace(/[\s·.,'’&\-_/!()]/g, "");
   if (w.length < 1) return null;
-  const keysOf = g => [g.name, ...g.also_called].map(norm).filter(k => k.length >= 2);
+  const keysOf = namesOf;
   const best = list => list.sort((x, y) => y.score - x.score || y.g.by.length - x.g.by.length)[0];
   // 1. 입력 안에 선물 이름이 들어 있으면 (「록시땅 핸드크림」 → 록시땅)
   const inside = GIFTS.flatMap(g => keysOf(g).filter(k => w.includes(k)).map(k => ({ g, score: k.length })));

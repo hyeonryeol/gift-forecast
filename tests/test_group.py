@@ -108,6 +108,32 @@ class GroupTest(unittest.TestCase):
         details = {"e0": {"type": "game console", "aliases": ["게임기"]}}
         self.assertEqual(len(build_groups(es, details)), 2)
 
+    def test_english_and_korean_names_of_same_thing(self):
+        # GenRank 다른 표기에서 배운 낱말 (Nintendo Switch = 닌텐도 스위치)
+        es = entities("Nintendo Switch", "닌텐도 스위치2", "Samsung Galaxy", "삼성", "삼성 갤럭시 워치")
+        details = {"e0": {"type": "gaming console", "aliases": ["닌텐도 스위치", "Switch"]},
+                   "e3": {"type": "brand", "aliases": ["Samsung"]}}
+        groups = build_groups(es, details)
+        self.assertEqual(len(self.find(groups, "Nintendo Switch")["ids"]), 2)
+        self.assertEqual(len(self.find(groups, "삼성")["ids"]), 3)
+
+    def test_english_name_with_age_joins_korean_brand(self):
+        groups = build_groups(entities("발렌타인 12년", "발렌타인 17년", "Ballantine's 21 Year Old"), {})
+        self.assertEqual(len(groups), 1)
+
+    def test_product_right_after_brand_joins_it(self):
+        es = entities("애플", "애플 에어팟 5", "에어팟", "디즈니 캐릭터 레고 세트", "레고")
+        details = {"e0": {"type": "brand", "aliases": ["Apple"]}, "e3": {"type": "brand", "aliases": []}}
+        groups = build_groups(es, details)
+        self.assertEqual(len(self.find(groups, "애플")["ids"]), 3)
+        # 브랜드 바로 뒤가 아니면 (디즈니 「캐릭터」 레고) 묶지 않는다
+        self.assertEqual(len(self.find(groups, "레고")["ids"]), 1)
+
+    def test_korean_spelling_variants(self):
+        groups = build_groups(entities("글렌모랑지 오리지널 10년", "글렌모렌지 오리지널 12년"), {})
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(next(iter(groups.values()))["name"], "글렌모렌지 오리지널")
+
     def test_norm(self):
         self.assertEqual(norm("L'Occitane (록시땅)"), "loccitane록시땅")
 

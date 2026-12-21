@@ -8,9 +8,9 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "gifts.json"
 # (질문 slug, 이름에 들어간 말, 이번 주 AI 수, 지난주 AI 수)
-# 록시땅 지난주: 본문에는 6곳이 썼지만 GenRank가 Claude 답변에서는 이름으로 뽑지 않아 GenRank 기준 5곳
+# 록시땅 지난주: GenRank는 Claude 답변에서 이름을 뽑지 않았지만 본문에 「록시땅: 올리브영 핸드크림 부문 1위」가 있어 6곳 (글 속 언급 보완)
 EXPECTED = [
-    ("beauty-bath-best-hand-cream", "록시땅", 6, 5),
+    ("beauty-bath-best-hand-cream", "록시땅", 6, 6),
     ("chocolates-gifting-ko", "페레로", 5, 4),
     ("chocolates-gifting-ko", "고디바", 5, 5),
     ("food-spirits-best-gift", "로얄", 4, 2),

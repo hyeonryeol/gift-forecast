@@ -27,6 +27,14 @@ def norm(text):
     return re.sub(r"[^0-9a-z가-힣]", "", text)
 
 
+# GenRank가 다른 표기로 붙여 두기도 하는 일반 명사 (닌텐도 스위치 = 「게임기」). 이름으로 쓰지 않는다
+GENERIC_NAMES = {
+    "게임기", "product", "제품", "상품", "브랜드", "선물", "선물세트", "세트", "스마트워치", "무선이어폰", "이어폰",
+    "핸드크림", "초콜릿", "위스키", "와인", "향수", "화장품", "스카프", "목걸이", "볼펜", "만년필", "피규어", "장난감",
+    "수건", "타월", "타올", "차", "티", "tea", "전통주", "소주", "막걸리", "영양제", "건강식품",
+}
+
+
 def variants(name, aliases=()):
     """이름과 다른 표기에서 비교용 표기를 모두 뽑는다. 괄호 안 표기도 따로 쓴다."""
     out = set()
@@ -36,7 +44,7 @@ def variants(name, aliases=()):
         for part in (re.sub(r"\(.*?\)", " ", text), *inside):
             key = norm(part)
             # 「0.5mm」「170g」처럼 숫자·단위뿐인 표기는 이름이 아니다
-            if len(re.sub(r"[0-9]", "", key)) >= 2 and not re.fullmatch(r"\d+[a-z]{0,3}", key):
+            if len(re.sub(r"[0-9]", "", key)) >= 2 and not re.fullmatch(r"\d+[a-z]{0,3}", key) and key not in GENERIC_NAMES:
                 out.add(key)
     return out
 
@@ -63,6 +71,26 @@ def common_words(names):
     return " ".join(out) or split[0][0]
 
 
+def shared_label(names):
+    """이름 없는 묶음의 화면 이름: 함께 시작하는 단어가 있으면 그것, 없으면 가장 많은 이름에 들어 있는 단어."""
+    firsts = {norm(first) for first in (re.sub(r"\(.*?\)", " ", n).split()[:1] or [""] for n in names) for first in first}
+    label = common_words(names)
+    if len(firsts) == 1 and norm(label) not in COMMON_WORDS:
+        return label
+    plain = [re.sub(r"\(.*?\)", " ", n).strip() for n in names]
+    pieces = {}
+    for n in plain:
+        words = n.split()
+        for w in [n, *words]:
+            k = norm(w)
+            if len(k) >= 2 and k not in COMMON_WORDS and not k.isdigit():
+                pieces.setdefault(k, w)
+    def covers(k):
+        return sum(any(norm(t).startswith(k) for t in [n, *n.split()]) for n in plain)
+    best = max(pieces, key=lambda k: (covers(k), k in {norm(n) for n in plain}, -len(k)))
+    return pieces[best].strip("'\"") if covers(best) > 1 else min(plain, key=len)
+
+
 def first_word(name):
     words = re.sub(r"\(.*?\)", " ", name).split()
     return norm(words[0]) if words else ""
@@ -74,12 +102,12 @@ PLACE_KINDS = ("store", "retailer", "mall", "market", "platform", "wholesale", "
 PLACE_NAMES = ("costco", "코스트코", "이마트", "홈플러스", "쿠팡", "올리브영", "다이소", "무신사", "29cm", "카카오톡선물하기", "네이버쇼핑")
 
 
-def is_place(detail):
-    """선물이 아니라 파는 곳(코스트코, 남대문시장 등)."""
+def is_place(detail, name=""):
+    """선물이 아니라 파는 곳(코스트코, 남대문시장, 카카오톡 선물하기 등). 정보가 없으면 이름으로만 본다."""
     detail = detail or {}
     kind = (detail.get("type") or "").lower()
-    names = [norm(n) for n in (detail.get("name") or "", *(detail.get("aliases") or ()))]
-    return any(k in kind for k in PLACE_KINDS) or any(n in PLACE_NAMES for n in names)
+    names = [norm(n) for n in (name, detail.get("name") or "", *(detail.get("aliases") or ()))]
+    return any(k in kind for k in PLACE_KINDS) or any(n in PLACE_NAMES for n in names if n)
 
 
 BRAND_KINDS = ("brand", "company", "maker", "manufacturer", "label", "house", "브랜드", "회사", "제조")
@@ -159,10 +187,22 @@ def build_groups(entities, details):
                 placed.add(i)
                 break
 
+    # 1-2. 다른 이름에 연도·용량만 붙은 이름 (「샤또 샤스 스플린 2023」 = 「샤또 샤스 스플린」, 「르웨이 LWAY」 = 「르웨이」)
+    plain = {i: norm(re.sub(r"\(.*?\)", " ", n)) for i, n in names.items()}
+    for i in names:
+        for j in names:
+            if i != j and len(plain[j]) >= 4 and plain[i] != plain[j] and plain[i].startswith(plain[j]):
+                rest = norm(names[i])[len(plain[j]):] if norm(names[i]).startswith(plain[j]) else ""
+                if re.fullmatch(r"(19|20)\d\d|\d+(ml|g|kg|l|년|개입|병|장|매|종)?|[a-z]+", rest):
+                    union.join(j, i)
+
     # 1-1. 종류와 상관없이 표기가 똑같은 이름끼리 (Jetstream의 다른 표기 「제트스트림」 = 「제트스트림」)
     exact = {}
     for i in names:
         for k in keys[i]:
+            # 「WCF」처럼 세 글자 이하 영문은 여러 작품에 걸친 시리즈 이름일 수 있어 같은 것으로 보지 않는다
+            if re.fullmatch(r"[a-z0-9]{1,3}", k):
+                continue
             if k in exact:
                 union.join(exact[k], i)
                 placed.update((i, exact[k]))
@@ -192,16 +232,50 @@ def build_groups(entities, details):
     groups = {}
     for i in names:
         groups.setdefault(union.find(i), []).append(i)
+
+    # 4. 다른 선물 이름이 단어째 들어간 이름 (「전주 이강주 2병 세트」 → 이강주, 「유니 제트스트림 퓨어몰트」 → 제트스트림)
+    def tokens(name):
+        return [norm(t) for t in re.sub(r"\(.*?\)", " ", name).split()]
+
+    def anchor_keys(ids):
+        ks = set()
+        for i in ids:
+            if i in brands:
+                ks |= keys[i]
+        if len(ids) > 1:
+            ks.add(stem(norm(common_words([names[i] for i in ids]))))
+        elif len(tokens(names[ids[0]])) == 1:  # 한 단어짜리 이름 (이강주, 청명주)
+            ks |= keys[ids[0]]
+        return {k for k in ks if len(k) >= 2 and k not in COMMON_WORDS and not k.isdigit()}
+
+    anchors = {root: anchor_keys(ids) for root, ids in groups.items()}
+    moves = []
+    for root, ids in groups.items():
+        if any(i in brands for i in ids):
+            continue
+        fits = [
+            other for other, ks in anchors.items()
+            if other != root and ks and all(any(t in ks or stem(t) in ks for t in tokens(names[i])) for i in ids)
+        ]
+        if len(fits) == 1:
+            moves.append((fits[0], root))
+    for target, root in moves:
+        union.join(target, root)
+    groups = {}
+    for i in names:
+        groups.setdefault(union.find(i), []).append(i)
+
     out = {}
     for root, ids in groups.items():
         brand = next((i for i in ids if i in brands), None)
         if brand:
             label = display_name(names[brand], (details.get(brand) or {}).get("aliases") or (), [names[i] for i in ids])
         elif len(ids) > 1:
-            label = common_words([names[i] for i in ids])
+            label = shared_label([names[i] for i in ids])
         else:
             label = names[ids[0]]
-        out[root] = {"name": label, "ids": sorted(ids), "names": sorted(names[i] for i in ids)}
+        out[root] = {"name": label, "ids": sorted(ids), "names": sorted(names[i] for i in ids),
+                     "id_names": {i: names[i] for i in ids}}
     return out
 
 

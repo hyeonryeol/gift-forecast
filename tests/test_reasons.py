@@ -3,8 +3,8 @@ import unittest
 from pipeline.reasons import clean, extract, reasons_in
 
 GROUPS = {
-    "a": {"name": "가나초코", "ids": ["a"], "names": ["가나초코"]},
-    "b": {"name": "다라크림", "ids": ["b"], "names": ["다라크림"]},
+    "a": {"name": "가나초코", "ids": ["a"], "names": ["가나초코"], "id_names": {"a": "가나초코"}},
+    "b": {"name": "다라크림", "ids": ["b"], "names": ["다라크림"], "id_names": {"b": "다라크림"}},
 }
 
 
@@ -51,7 +51,7 @@ class ReasonTest(unittest.TestCase):
         self.assertEqual(set(out["b"]), {"포장"})
 
     def test_words_inside_names_are_not_reasons(self):
-        groups = {"c": {"name": "종근당건강 락토핏", "ids": ["c"], "names": ["종근당건강 락토핏"]}}
+        groups = {"c": {"name": "종근당건강 락토핏", "ids": ["c"], "names": ["종근당건강 락토핏"], "id_names": {"c": "종근당건강 락토핏"}}}
         out = extract(result("- 종근당건강 락토핏: 하루 한 포"), groups, {})
         self.assertEqual(out, {})
 

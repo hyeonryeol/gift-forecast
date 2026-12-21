@@ -52,7 +52,7 @@ def _keys(groups, details):
     keys = {}
     for gid, g in groups.items():
         ks = set()
-        for i, name in zip(g["ids"], g["names"]):
+        for i, name in g["id_names"].items():  # ids와 names는 따로 정렬돼 있어 zip으로 짝지으면 엇갈린다
             ks |= variants(name, (details.get(i) or {}).get("aliases") or ())
         ks |= variants(g["name"])
         keys[gid] = {k for k in ks if len(k) >= 2}

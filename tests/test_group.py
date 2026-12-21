@@ -82,6 +82,32 @@ class GroupTest(unittest.TestCase):
         groups = build_groups(entities("캐치! 티니핑", "캐치! 티니핑 피규어 & 하우스 시리즈"), {})
         self.assertEqual(next(iter(groups.values()))["name"], "캐치! 티니핑")
 
+    def test_name_containing_other_gift_as_word(self):
+        es = entities("이강주", "전주 이강주 2병 세트", "한산소곡주 선물세트")
+        groups = build_groups(es, {})
+        merged = [g for g in groups.values() if len(g["ids"]) == 2]
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(sorted(merged[0]["names"]), ["이강주", "전주 이강주 2병 세트"])
+
+    def test_label_when_names_start_differently(self):
+        es = entities("이강주", "전주 이강주 2병 세트")
+        self.assertEqual(next(iter(build_groups(es, {}).values()))["name"], "이강주")
+        es = entities("솔송주", "프리미엄 솔송주 전용잔 패키지")
+        self.assertEqual(next(iter(build_groups(es, {}).values()))["name"], "솔송주")
+
+    def test_short_latin_series_name_does_not_merge(self):
+        es = entities("디즈니 월드 콜렉터블 피규어 (WCF)", "스튜디오 지브리 월드 콜렉터블 피규어 (WCF)")
+        self.assertEqual(len(build_groups(es, {})), 2)
+
+    def test_year_suffix_is_same_wine(self):
+        es = entities("샤또 샤스 스플린", "샤또 샤스 스플린 2023", "르웨이", "르웨이 LWAY")
+        self.assertEqual(len(build_groups(es, {})), 2)
+
+    def test_generic_alias_is_not_a_name(self):
+        es = entities("Nintendo Switch", "닌텐도 게임기 세트")
+        details = {"e0": {"type": "game console", "aliases": ["게임기"]}}
+        self.assertEqual(len(build_groups(es, details)), 2)
+
     def test_norm(self):
         self.assertEqual(norm("L'Occitane (록시땅)"), "loccitane록시땅")
 

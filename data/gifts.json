@@ -240,6 +240,16 @@
      "reasons": {}
     },
     {
+     "name": "빌리",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
      "name": "코니",
      "also_called": [],
      "by": [
@@ -361,15 +371,6 @@
      "before": [
       "google/gemini-3.5-flash-lite"
      ],
-     "reasons": {}
-    },
-    {
-     "name": "빌리",
-     "also_called": [],
-     "by": [
-      "serpapi/naver-ai-overview"
-     ],
-     "before": [],
      "reasons": {}
     },
     {
@@ -515,6 +516,8 @@
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
       "serpapi/naver-ai-overview"
      ],
      "before": [
@@ -535,8 +538,55 @@
      }
     },
     {
+     "name": "포켓몬",
+     "also_called": [
+      "잠자는 포켓몬 세트",
+      "킨더 × 포켓몬 캘린더",
+      "팔데아 포켓몬 피규어세트",
+      "포켓몬 2026 크리스마스 어드벤트 캘린더 피규어 25개입 홀리데이 선물 세트",
+      "포켓몬 케이크 피규어 세트",
+      "포켓몬 피카츄와 몬스터볼 (#72152)"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "디즈니",
+     "also_called": [
+      "디즈니 / 픽사 / 토이스토리 디럭스 피규어 세트",
+      "디즈니 공주 드레스 세트",
+      "디즈니 공주 옷 입히기 피규어 12 공주 24 드레스 세트",
+      "디즈니 스토어 프린세스 겨울왕국 캐릭터 피규어 세트",
+      "디즈니 스토어 프린세스 피규어 플레이 세트",
+      "디즈니 월드 콜렉터블 피규어 (WCF)"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
      "name": "짱구",
      "also_called": [
+      "움직이는 짱구 선물용 태엽 피규어",
       "짱구 (애니메이션 시리즈)",
       "짱구 동물탈 4종 세트",
       "짱구 아이언맨 슈퍼맨 배트맨 토르 피규어 랜덤 박스 6종 세트",
@@ -548,6 +598,7 @@
       "serpapi/naver-ai-mode"
      ],
      "before": [
+      "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-overview"
      ],
      "reasons": {
@@ -581,28 +632,6 @@
      "reasons": {}
     },
     {
-     "name": "포켓몬",
-     "also_called": [
-      "포켓몬 2026 크리스마스 어드벤트 캘린더 피규어 25개입 홀리데이 선물 세트",
-      "포켓몬 케이크 피규어 세트",
-      "포켓몬 피카츄와 몬스터볼 (#72152)",
-      "포켓몬스터 1세대 피규어 세트",
-      "포켓몬스터 몬콜레 (Moncolle)",
-      "포켓몬스터 몬콜레 피규어"
-     ],
-     "by": [
-      "anthropic/claude-haiku-5.5",
-      "google/gemini-3.5-flash-lite",
-      "serpapi/naver-ai-overview"
-     ],
-     "before": [
-      "anthropic/claude-haiku-5.5",
-      "google/gemini-3.5-flash-lite",
-      "serpapi/naver-ai-mode"
-     ],
-     "reasons": {}
-    },
-    {
      "name": "LEGO",
      "also_called": [
       "LEGO Pikachu and Poké Ball (#72152)",
@@ -617,22 +646,14 @@
      "reasons": {}
     },
     {
-     "name": "디즈니",
-     "also_called": [
-      "디즈니 / 픽사 / 토이스토리 디럭스 피규어 세트",
-      "디즈니 공주 드레스 세트",
-      "디즈니 공주 옷 입히기 피규어 12 공주 24 드레스 세트",
-      "디즈니 스토어 프린세스 겨울왕국 캐릭터 피규어 세트",
-      "디즈니 스토어 프린세스 피규어 플레이 세트",
-      "디즈니 캐릭터 레고 세트"
-     ],
+     "name": "마이멜로디",
+     "also_called": [],
      "by": [
-      "serpapi/google-ai-overview",
-      "serpapi/naver-ai-mode"
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
      ],
      "before": [
-      "google/gemini-3.5-flash-lite",
-      "openai/gpt-6-luna"
+      "google/gemini-3.5-flash-lite"
      ],
      "reasons": {}
     },
@@ -650,8 +671,21 @@
      "reasons": {}
     },
     {
+     "name": "시나모롤",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
      "name": "캐치티니핑",
      "also_called": [
+      "슈팅스타 캐치티니핑 약속의 티니핑 오로라핑 캐슬하우스",
       "캐치! 티니핑 (쥬얼스타)",
       "캐치티니핑 프린세스 다이아나핑 스페셜 캐리어 세트"
      ],
@@ -659,7 +693,21 @@
       "anthropic/claude-haiku-5.5",
       "serpapi/naver-ai-overview"
      ],
-     "before": [],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "쿠로미",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
      "reasons": {}
     },
     {
@@ -699,11 +747,15 @@
     },
     {
      "name": "Nendoroid",
-     "also_called": [],
+     "also_called": [
+      "굿스마일 넨도로이드 서프라이즈 세트"
+     ],
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
-     "before": [],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
      "reasons": {}
     },
     {
@@ -759,19 +811,6 @@
      "reasons": {}
     },
     {
-     "name": "디즈니",
-     "also_called": [
-      "디즈니 월드 콜렉터블 피규어 (WCF)",
-      "스튜디오 지브리 월드 콜렉터블 피규어 (WCF)",
-      "픽사 월드 콜렉터블 피규어 (WCF)"
-     ],
-     "by": [
-      "google/gemini-3.5-flash-lite"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
      "name": "라인프렌즈 차량용 11종",
      "also_called": [],
      "by": [
@@ -802,15 +841,6 @@
     },
     {
      "name": "리멘트",
-     "also_called": [],
-     "by": [
-      "google/gemini-3.5-flash-lite"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "마이멜로디",
      "also_called": [],
      "by": [
       "google/gemini-3.5-flash-lite"
@@ -879,30 +909,10 @@
      "reasons": {}
     },
     {
-     "name": "슈팅스타 캐치티니핑 약속의 티니핑 오로라핑 캐슬하우스",
-     "also_called": [],
-     "by": [
-      "anthropic/claude-haiku-5.5"
-     ],
-     "before": [
-      "anthropic/claude-haiku-5.5"
-     ],
-     "reasons": {}
-    },
-    {
-     "name": "시나모롤",
+     "name": "스튜디오 지브리 월드 콜렉터블 피규어 (WCF)",
      "also_called": [],
      "by": [
       "google/gemini-3.5-flash-lite"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "움직이는 짱구 선물용 태엽 피규어",
-     "also_called": [],
-     "by": [
-      "serpapi/naver-ai-mode"
      ],
      "before": [],
      "reasons": {}
@@ -947,7 +957,18 @@
      "reasons": {}
     },
     {
-     "name": "쿠로미",
+     "name": "티니핑 피규어 세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "폼폼푸린",
      "also_called": [],
      "by": [
       "google/gemini-3.5-flash-lite"
@@ -956,16 +977,7 @@
      "reasons": {}
     },
     {
-     "name": "팔데아 포켓몬 피규어세트",
-     "also_called": [],
-     "by": [
-      "openai/gpt-6-luna"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "폼폼푸린",
+     "name": "픽사 월드 콜렉터블 피규어 (WCF)",
      "also_called": [],
      "by": [
       "google/gemini-3.5-flash-lite"
@@ -1064,6 +1076,7 @@
     {
      "name": "캐치! 티니핑",
      "also_called": [
+      "쥬얼스타 캐치티니핑 시즌7 자석글자세트",
       "캐치! 티니핑 피규어 & 하우스 시리즈"
      ],
      "by": [
@@ -1073,7 +1086,8 @@
       "serpapi/naver-ai-overview"
      ],
      "before": [
-      "google/gemini-3.5-flash-lite"
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
      ],
      "reasons": {}
     },
@@ -1098,9 +1112,8 @@
      "reasons": {}
     },
     {
-     "name": "포켓몬",
+     "name": "포켓몬 카드",
      "also_called": [
-      "포켓몬 카드",
       "포켓몬카드 TCG 메가 확장팩 30주년 기념팩"
      ],
      "by": [
@@ -1110,6 +1123,19 @@
      "before": [
       "openai/gpt-6-luna",
       "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "프렌즈 (레고)",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
      ],
      "reasons": {}
     },
@@ -1261,15 +1287,6 @@
      "reasons": {}
     },
     {
-     "name": "프렌즈 (레고)",
-     "also_called": [],
-     "by": [
-      "google/gemini-3.5-flash-lite"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
      "name": "프린세스 캐치 티니핑 시크릿 자석 옷장",
      "also_called": [],
      "by": [
@@ -1338,6 +1355,7 @@
       "serpapi/naver-ai-overview"
      ],
      "before": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview",
@@ -1584,6 +1602,19 @@
      }
     },
     {
+     "name": "카모 (향)",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
      "name": "메디플라워",
      "also_called": [
       "메디플라워 더 시크릿가든 5종 + 쇼핑백",
@@ -1663,16 +1694,6 @@
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "카모 (향)",
-     "also_called": [],
-     "by": [
-      "google/gemini-3.5-flash-lite",
-      "serpapi/google-ai-overview"
      ],
      "before": [],
      "reasons": {}
@@ -1888,6 +1909,7 @@
      "name": "설화수",
      "also_called": [],
      "by": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview",
@@ -1895,6 +1917,7 @@
       "serpapi/naver-ai-overview"
      ],
      "before": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview",
@@ -1966,11 +1989,13 @@
      "name": "IOPE",
      "also_called": [],
      "by": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-overview"
      ],
      "before": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-mode",
       "serpapi/naver-ai-overview"
@@ -1980,6 +2005,56 @@
        {
         "ai": "google/gemini-3.5-flash-lite",
         "quote": "추천 제품: 슈퍼바이탈 라인 (영양감이 풍부하여 건조하고 탄력을 잃은 피부에 좋습니다.)"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Estée Lauder",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "장점: 호불호 없이 전 세계적으로 사랑받는 탄력·보습 케어 제품으로, 기존에 쓰시는 화장품과 함께 덧발라 쓰기에도 좋습니다."
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "장점: 호불호 없이 전 세계적으로 사랑받는 탄력·보습 케어 제품으로, 기존에 쓰시는 화장품과 함께 덧발라 쓰기에도 좋습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "SK-II",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "장점: 오랜 시간 동안 마니아층이 두터운 스테디셀러로, 피부 결이 매끄러워지는 효과를 좋아하시는 부모님께 좋습니다."
        }
       ]
      }
@@ -2016,32 +2091,6 @@
      "reasons": {}
     },
     {
-     "name": "Estée Lauder",
-     "also_called": [],
-     "by": [
-      "google/gemini-3.5-flash-lite",
-      "serpapi/google-ai-overview"
-     ],
-     "before": [
-      "google/gemini-3.5-flash-lite",
-      "serpapi/google-ai-overview"
-     ],
-     "reasons": {
-      "무난함": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "장점: 호불호 없이 전 세계적으로 사랑받는 탄력·보습 케어 제품으로, 기존에 쓰시는 화장품과 함께 덧발라 쓰기에도 좋습니다."
-       }
-      ],
-      "실용적": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "장점: 호불호 없이 전 세계적으로 사랑받는 탄력·보습 케어 제품으로, 기존에 쓰시는 화장품과 함께 덧발라 쓰기에도 좋습니다."
-       }
-      ]
-     }
-    },
-    {
      "name": "Hanyul",
      "also_called": [],
      "by": [
@@ -2049,7 +2098,8 @@
       "serpapi/google-ai-overview"
      ],
      "before": [
-      "google/gemini-3.5-flash-lite"
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
      ],
      "reasons": {
       "실용적": [
@@ -2062,26 +2112,6 @@
        {
         "ai": "google/gemini-3.5-flash-lite",
         "quote": "장점: 향이 과하지 않고 순하며, 가격대비 구성이 알차 실속형 선물로 좋습니다."
-       }
-      ]
-     }
-    },
-    {
-     "name": "SK-II",
-     "also_called": [],
-     "by": [
-      "google/gemini-3.5-flash-lite",
-      "serpapi/google-ai-overview"
-     ],
-     "before": [
-      "google/gemini-3.5-flash-lite",
-      "serpapi/google-ai-overview"
-     ],
-     "reasons": {
-      "이름값": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "장점: 오랜 시간 동안 마니아층이 두터운 스테디셀러로, 피부 결이 매끄러워지는 효과를 좋아하시는 부모님께 좋습니다."
        }
       ]
      }
@@ -2154,6 +2184,18 @@
       "serpapi/naver-ai-overview"
      ],
      "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "다나한",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
      "reasons": {}
     },
     {
@@ -2604,13 +2646,16 @@
      "name": "메르시",
      "also_called": [
       "메르시 (초콜릿 브랜드)",
-      "메르시 파이니스트 셀렉션"
+      "메르시 파이니스트 셀렉션",
+      "스톡 메르시 파이니스트 초콜릿 400g"
      ],
      "by": [
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-overview"
      ],
-     "before": [],
+     "before": [
+      "serpapi/google-ai-overview"
+     ],
      "reasons": {
       "부담 없는 가격": [
        {
@@ -2789,10 +2834,14 @@
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
+      "serpapi/naver-ai-mode",
       "serpapi/naver-ai-overview"
      ],
      "before": [
-      "anthropic/claude-haiku-5.5"
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-mode"
      ],
      "reasons": {
       "실용적": [
@@ -2827,6 +2876,7 @@
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
+      "serpapi/naver-ai-mode",
       "serpapi/naver-ai-overview"
      ],
      "before": [
@@ -2842,6 +2892,27 @@
        }
       ]
      }
+    },
+    {
+     "name": "삼성",
+     "also_called": [
+      "삼성 오디세이 G5",
+      "삼성전자 65인치 LED 4K UHD TV LH65BEHHLGFXKR",
+      "삼성전자 삼성 포터블 외장SSD T9 파우치 포함"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
     },
     {
      "name": "소니",
@@ -2909,6 +2980,38 @@
      "reasons": {}
     },
     {
+     "name": "Switch",
+     "also_called": [
+      "Nintendo Switch",
+      "Switch 2"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "집에서 여가를 즐기는 것을 좋아하는 친구나 연인, 또는 아이가 있는 가정에 선물하면 센스 만점 소리를 들을 수 있는 기기입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "에어팟",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
      "name": "Anker",
      "also_called": [
       "Anker Soundcore AeroClip"
@@ -2971,27 +3074,6 @@
        {
         "ai": "anthropic/claude-haiku-5.5",
         "quote": "패션을 중시하는 사람에게는 Motorola Razr 2026에 35개의 스와로브스키 크리스털을 더한 한정판이 눈길을 끕니다"
-       }
-      ]
-     }
-    },
-    {
-     "name": "Nintendo",
-     "also_called": [
-      "Nintendo Switch",
-      "Switch 2"
-     ],
-     "by": [
-      "google/gemini-3.5-flash-lite"
-     ],
-     "before": [
-      "anthropic/claude-haiku-5.5"
-     ],
-     "reasons": {
-      "특별함": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "집에서 여가를 즐기는 것을 좋아하는 친구나 연인, 또는 아이가 있는 가정에 선물하면 센스 만점 소리를 들을 수 있는 기기입니다."
        }
       ]
      }
@@ -3090,7 +3172,9 @@
      "by": [
       "serpapi/naver-ai-overview"
      ],
-     "before": [],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
      "reasons": {}
     },
     {
@@ -3121,22 +3205,6 @@
      "reasons": {}
     },
     {
-     "name": "삼성",
-     "also_called": [
-      "삼성 오디세이 G5",
-      "삼성전자 65인치 LED 4K UHD TV LH65BEHHLGFXKR",
-      "삼성전자 삼성 포터블 외장SSD T9 파우치 포함"
-     ],
-     "by": [
-      "serpapi/naver-ai-mode"
-     ],
-     "before": [
-      "google/gemini-3.5-flash-lite",
-      "serpapi/naver-ai-mode"
-     ],
-     "reasons": {}
-    },
-    {
      "name": "신지모루 65W GaN 멀티 충전기",
      "also_called": [],
      "by": [
@@ -3160,15 +3228,6 @@
        }
       ]
      }
-    },
-    {
-     "name": "에어팟",
-     "also_called": [],
-     "by": [
-      "google/gemini-3.5-flash-lite"
-     ],
-     "before": [],
-     "reasons": {}
     },
     {
      "name": "오디오테크니카",
@@ -3296,6 +3355,7 @@
      "name": "Hermès",
      "also_called": [],
      "by": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview",
@@ -3327,6 +3387,7 @@
      "name": "Burberry",
      "also_called": [],
      "by": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-mode"
@@ -3348,6 +3409,7 @@
      "name": "Dior",
      "also_called": [],
      "by": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-overview"
@@ -3372,6 +3434,7 @@
      "name": "루이까또즈",
      "also_called": [],
      "by": [
+      "anthropic/claude-haiku-5.5",
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-mode"
@@ -3393,41 +3456,10 @@
      }
     },
     {
-     "name": "헤지스",
-     "also_called": [],
-     "by": [
-      "anthropic/claude-haiku-5.5",
-      "google/gemini-3.5-flash-lite",
-      "openai/gpt-6-luna"
-     ],
-     "before": [
-      "google/gemini-3.5-flash-lite"
-     ],
-     "reasons": {
-      "무난함": [
-       {
-        "ai": "anthropic/claude-haiku-5.5",
-        "quote": "헤지스 쁘띠 사이즈나 정사각 스카프가 무난합니다"
-       }
-      ],
-      "포장": [
-       {
-        "ai": "openai/gpt-6-luna",
-        "quote": "헤지스의 실크 100% 트윌리 제품은 확인 당시 약 3만 원대였고, 선물 포장 옵션도 있어 부담 없는 선물로 괜찮아요"
-       }
-      ],
-      "부담 없는 가격": [
-       {
-        "ai": "openai/gpt-6-luna",
-        "quote": "헤지스의 실크 100% 트윌리 제품은 확인 당시 약 3만 원대였고, 선물 포장 옵션도 있어 부담 없는 선물로 괜찮아요"
-       }
-      ]
-     }
-    },
-    {
      "name": "Gucci",
      "also_called": [],
      "by": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview"
      ],
@@ -3442,6 +3474,7 @@
      "name": "루이 비통",
      "also_called": [],
      "by": [
+      "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-overview"
      ],
@@ -3456,6 +3489,7 @@
      "name": "생럭슈",
      "also_called": [],
      "by": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-overview"
      ],
@@ -3494,6 +3528,51 @@
        }
       ]
      }
+    },
+    {
+     "name": "헤지스",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "헤지스 쁘띠 사이즈나 정사각 스카프가 무난합니다"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "헤지스의 실크 100% 트윌리 제품은 확인 당시 약 3만 원대였고, 선물 포장 옵션도 있어 부담 없는 선물로 괜찮아요"
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "헤지스의 실크 100% 트윌리 제품은 확인 당시 약 3만 원대였고, 선물 포장 옵션도 있어 부담 없는 선물로 괜찮아요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "페라가모",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
     },
     {
      "name": "Chanel",
@@ -3658,18 +3737,6 @@
      "reasons": {}
     },
     {
-     "name": "페라가모",
-     "also_called": [],
-     "by": [
-      "google/gemini-3.5-flash-lite"
-     ],
-     "before": [
-      "anthropic/claude-haiku-5.5",
-      "openai/gpt-6-luna"
-     ],
-     "reasons": {}
-    },
-    {
      "name": "펜디",
      "also_called": [],
      "by": [
@@ -3701,6 +3768,66 @@
     "serpapi/naver-ai-overview"
    ],
    "gifts": [
+    {
+     "name": "안동소주",
+     "also_called": [
+      "민속주 안동소주 선물세트",
+      "박재서명인 '안동소주 부부탈 세트'",
+      "안동소주 특1호 세트",
+      "조옥화 명인 안동소주 특3호"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "안동소주 특3호 | 전통적인 느낌의 고급스러운 병과 포장을 중시할 때 | 45도 800ml 2병과 잔 2개 구성, 105,000원으로 확인됐어요"
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "증류주 (격식/고급) | 민속주 안동소주 선물세트 | 쌀과 누룩의 구수한 향이 중심이며 격식 있는 구성 | 8만 원대"
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 전통적인 안동소주나 국내산 농산물(고구마, 쌀 등)로 빚어 오크통이나 옹기에 장기간 숙성시킨 증류주는 위스키 애호가분들도 만족할 만한 깊은 풍미를 냅니다"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "안동소주 특3호 | 전통적인 느낌의 고급스러운 병과 포장을 중시할 때 | 45도 800ml 2병과 잔 2개 구성, 105,000원으로 확인됐어요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "이강주",
+     "also_called": [
+      "전주 이강주 2병 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
+    },
     {
      "name": "감홍로",
      "also_called": [
@@ -3816,9 +3943,35 @@
      }
     },
     {
-     "name": "오매락",
+     "name": "솔송주",
      "also_called": [
-      "오매락 퍽",
+      "프리미엄 솔송주 전용잔 패키지"
+     ],
+     "by": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "증류주 (고급/격식) | 프리미엄 솔송주 전용잔 패키지 | 솔잎 향이 은은하며 부드럽고 꿀 같은 단맛이 남음 | 10만 원대"
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "증류주 (고급/격식) | 프리미엄 솔송주 전용잔 패키지 | 솔잎 향이 은은하며 부드럽고 꿀 같은 단맛이 남음 | 10만 원대"
+       }
+      ]
+     }
+    },
+    {
+     "name": "오매락 퍽",
+     "also_called": [
       "오매락퍽 선물 세트"
      ],
      "by": [
@@ -3834,6 +3987,20 @@
        }
       ]
      }
+    },
+    {
+     "name": "고운달 (오미나라)",
+     "also_called": [
+      "오미나라 고운달 오크 선물세트"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
     },
     {
      "name": "느린마을 약주",
@@ -3929,27 +4096,8 @@
       "anthropic/claude-haiku-5.5"
      ],
      "before": [
+      "anthropic/claude-haiku-5.5",
       "openai/gpt-6-luna"
-     ],
-     "reasons": {}
-    },
-    {
-     "name": "민속주 안동소주 선물세트",
-     "also_called": [],
-     "by": [
-      "serpapi/naver-ai-overview"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "박재서명인 '안동소주 부부탈 세트'",
-     "also_called": [],
-     "by": [
-      "anthropic/claude-haiku-5.5"
-     ],
-     "before": [
-      "anthropic/claude-haiku-5.5"
      ],
      "reasons": {}
     },
@@ -3969,17 +4117,6 @@
       "anthropic/claude-haiku-5.5"
      ],
      "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "오미나라 고운달 오크 선물세트",
-     "also_called": [],
-     "by": [
-      "serpapi/naver-ai-mode"
-     ],
-     "before": [
-      "serpapi/google-ai-overview"
-     ],
      "reasons": {}
     },
     {
@@ -4004,18 +4141,6 @@
      }
     },
     {
-     "name": "이강주",
-     "also_called": [],
-     "by": [
-      "google/gemini-3.5-flash-lite"
-     ],
-     "before": [
-      "anthropic/claude-haiku-5.5",
-      "openai/gpt-6-luna"
-     ],
-     "reasons": {}
-    },
-    {
      "name": "일엽편주 약주",
      "also_called": [],
      "by": [
@@ -4034,25 +4159,7 @@
      "reasons": {}
     },
     {
-     "name": "전주 이강주 2병 세트",
-     "also_called": [],
-     "by": [
-      "anthropic/claude-haiku-5.5"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
      "name": "전통주애 선물세트 3호",
-     "also_called": [],
-     "by": [
-      "openai/gpt-6-luna"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "조옥화 명인 안동소주 특3호",
      "also_called": [],
      "by": [
       "openai/gpt-6-luna"
@@ -4089,11 +4196,15 @@
     },
     {
      "name": "청명주",
-     "also_called": [],
+     "also_called": [
+      "한영석 청명주"
+     ],
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
-     "before": [],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
      "reasons": {}
     },
     {
@@ -4106,17 +4217,9 @@
      "reasons": {}
     },
     {
-     "name": "프리미엄 솔송주 전용잔 패키지",
-     "also_called": [],
-     "by": [
-      "serpapi/naver-ai-overview"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
      "name": "한산소곡주",
      "also_called": [
+      "이상재명가 한산소곡주",
       "한산소곡주 (18도)",
       "한산소곡주 (감싸주는날 등 패키지)",
       "한산소곡주 선물세트"
@@ -4128,6 +4231,7 @@
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
       "serpapi/naver-ai-overview"
      ],
      "reasons": {
@@ -4162,6 +4266,89 @@
     "serpapi/naver-ai-overview"
    ],
    "gifts": [
+    {
+     "name": "조니워커",
+     "also_called": [
+      "조니워커 18년",
+      "조니워커 골드 리저브",
+      "조니워커 그린라벨",
+      "조니워커 블랙 라벨",
+      "조니워커 블랙 라벨 글라스 패키지"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 이유: 푸른색 보틀의 고급스러운 패키지 덕분에 개봉 전부터 시각적인 만족감이 크고, 기업 행이나 중장년층 선물로 압도적인 지지를 받습니다."
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "예산을 높여 특별한 선물을 하고 싶을 때 고려할 만해요. 브랜드 인지도와 고급스러운 이미지가 강한 편입니다. (johnniewalker.com)"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "조니워커 블랙 라벨 글라스 패키지: 코스트코 추석 세트 기준 44,490원이며, 전용 하이볼 글라스가 포함되어 실속이 뛰어나다는 점이 장점입니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "예산을 높여 특별한 선물을 하고 싶을 때 고려할 만해요. 브랜드 인지도와 고급스러운 이미지가 강한 편입니다. (johnniewalker.com)"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 이유: 블렌디드 위스키 중에서도 복합적인 풍미가 뛰어나 '위스키 좀 아는 사람들'에게 특히 평이 좋습니다."
+       }
+      ],
+      "포장": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 이유: 푸른색 보틀의 고급스러운 패키지 덕분에 개봉 전부터 시각적인 만족감이 크고, 기업 행이나 중장년층 선물로 압도적인 지지를 받습니다."
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "예산을 높여 특별한 선물을 하고 싶을 때 고려할 만해요. 브랜드 인지도와 고급스러운 이미지가 강한 편입니다. (johnniewalker.com)"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
+       }
+      ]
+     }
+    },
     {
      "name": "로얄 살루트 21년",
      "also_called": [],
@@ -4271,86 +4458,6 @@
      "reasons": {}
     },
     {
-     "name": "조니워커",
-     "also_called": [
-      "조니워커 18년",
-      "조니워커 골드 리저브",
-      "조니워커 그린라벨",
-      "조니워커 블랙 라벨",
-      "조니워커 블랙 라벨 글라스 패키지"
-     ],
-     "by": [
-      "anthropic/claude-haiku-5.5",
-      "google/gemini-3.5-flash-lite",
-      "serpapi/google-ai-overview",
-      "serpapi/naver-ai-overview"
-     ],
-     "before": [
-      "anthropic/claude-haiku-5.5",
-      "google/gemini-3.5-flash-lite"
-     ],
-     "reasons": {
-      "고급스러움": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "추천 이유: 푸른색 보틀의 고급스러운 패키지 덕분에 개봉 전부터 시각적인 만족감이 크고, 기업 행이나 중장년층 선물로 압도적인 지지를 받습니다."
-       },
-       {
-        "ai": "openai/gpt-6-luna",
-        "quote": "예산을 높여 특별한 선물을 하고 싶을 때 고려할 만해요. 브랜드 인지도와 고급스러운 이미지가 강한 편입니다. (johnniewalker.com)"
-       },
-       {
-        "ai": "serpapi/google-ai-overview",
-        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
-       }
-      ],
-      "부담 없는 가격": [
-       {
-        "ai": "anthropic/claude-haiku-5.5",
-        "quote": "조니워커 블랙 라벨 글라스 패키지: 코스트코 추석 세트 기준 44,490원이며, 전용 하이볼 글라스가 포함되어 실속이 뛰어나다는 점이 장점입니다."
-       },
-       {
-        "ai": "serpapi/google-ai-overview",
-        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
-       }
-      ],
-      "이름값": [
-       {
-        "ai": "openai/gpt-6-luna",
-        "quote": "예산을 높여 특별한 선물을 하고 싶을 때 고려할 만해요. 브랜드 인지도와 고급스러운 이미지가 강한 편입니다. (johnniewalker.com)"
-       },
-       {
-        "ai": "serpapi/google-ai-overview",
-        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
-       }
-      ],
-      "맛·향": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "추천 이유: 블렌디드 위스키 중에서도 복합적인 풍미가 뛰어나 '위스키 좀 아는 사람들'에게 특히 평이 좋습니다."
-       }
-      ],
-      "포장": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "추천 이유: 푸른색 보틀의 고급스러운 패키지 덕분에 개봉 전부터 시각적인 만족감이 크고, 기업 행이나 중장년층 선물로 압도적인 지지를 받습니다."
-       }
-      ],
-      "특별함": [
-       {
-        "ai": "openai/gpt-6-luna",
-        "quote": "예산을 높여 특별한 선물을 하고 싶을 때 고려할 만해요. 브랜드 인지도와 고급스러운 이미지가 강한 편입니다. (johnniewalker.com)"
-       }
-      ],
-      "무난함": [
-       {
-        "ai": "serpapi/google-ai-overview",
-        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
-       }
-      ]
-     }
-    },
-    {
      "name": "글렌피딕",
      "also_called": [
       "글렌피딕 12년",
@@ -4389,6 +4496,69 @@
        {
         "ai": "serpapi/google-ai-overview",
         "quote": "글렌피딕 15년 솔레라: 40% 도수에 꿀·바닐라·말린 과일 풍미가 부드러워, 취향을 모를 때 가장 안전한 선택지로 꼽힙니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "맥캘란",
+     "also_called": [
+      "The Macallan 12",
+      "The Macallan 18 Year Old Double Cask",
+      "맥캘란 18년 셰리 오크"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "발렌타인",
+     "also_called": [
+      "발렌타인 12년",
+      "발렌타인 17년"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 오랜 역사와 전통을 가진 프리미엄 블렌디드 위스키의 대명사입니다."
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "받는 분이 평소 소주나 맥주를 즐기신다면 👉 부드러운 목넘김의 글렌모렌지나 발렌타인 계열"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "입문자/무난함 | 시바스 리갈 12년, 발렌타인 12년 | 부드럽고 균형 잡힌 맛, 대중적 인지도 | 위스키를 처음 접하는 분"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "입문자/무난함 | 시바스 리갈 12년, 발렌타인 12년 | 부드럽고 균형 잡힌 맛, 대중적 인지도 | 위스키를 처음 접하는 분"
        }
       ]
      }
@@ -4623,64 +4793,6 @@
      }
     },
     {
-     "name": "맥캘란",
-     "also_called": [
-      "The Macallan 12",
-      "The Macallan 18 Year Old Double Cask",
-      "맥캘란 18년 셰리 오크"
-     ],
-     "by": [
-      "google/gemini-3.5-flash-lite"
-     ],
-     "before": [
-      "anthropic/claude-haiku-5.5",
-      "google/gemini-3.5-flash-lite",
-      "serpapi/google-ai-overview",
-      "serpapi/naver-ai-overview"
-     ],
-     "reasons": {}
-    },
-    {
-     "name": "발렌타인",
-     "also_called": [
-      "발렌타인 12년",
-      "발렌타인 17년"
-     ],
-     "by": [
-      "serpapi/naver-ai-overview"
-     ],
-     "before": [
-      "serpapi/google-ai-overview",
-      "serpapi/naver-ai-overview"
-     ],
-     "reasons": {
-      "고급스러움": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "특징: 오랜 역사와 전통을 가진 프리미엄 블렌디드 위스키의 대명사입니다."
-       }
-      ],
-      "맛·향": [
-       {
-        "ai": "google/gemini-3.5-flash-lite",
-        "quote": "받는 분이 평소 소주나 맥주를 즐기신다면 👉 부드러운 목넘김의 글렌모렌지나 발렌타인 계열"
-       }
-      ],
-      "무난함": [
-       {
-        "ai": "serpapi/naver-ai-overview",
-        "quote": "입문자/무난함 | 시바스 리갈 12년, 발렌타인 12년 | 부드럽고 균형 잡힌 맛, 대중적 인지도 | 위스키를 처음 접하는 분"
-       }
-      ],
-      "이름값": [
-       {
-        "ai": "serpapi/naver-ai-overview",
-        "quote": "입문자/무난함 | 시바스 리갈 12년, 발렌타인 12년 | 부드럽고 균형 잡힌 맛, 대중적 인지도 | 위스키를 처음 접하는 분"
-       }
-      ]
-     }
-    },
-    {
      "name": "아드벡 10년",
      "also_called": [],
      "by": [
@@ -4810,6 +4922,7 @@
       "오설록 티 에디션 허브 가든"
      ],
      "by": [
+      "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview",
@@ -4983,6 +5096,31 @@
      }
     },
     {
+     "name": "포트넘",
+     "also_called": [
+      "포트넘 앤 메이슨 로열 블렌드",
+      "포트넘 앤 메이슨 애프터눈 블렌드 틴 캐디 (250g)",
+      "포트넘 앤 메이슨 클래식 티 백 시기에스",
+      "포트넘앤메이슨 티 앤 비스킷 선물세트"
+     ],
+     "by": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "고급스러운 티 선물로는 포트넘앤메이슨 티 앤 비스킷 선물세트"
+       }
+      ]
+     }
+    },
+    {
      "name": "T12",
      "also_called": [],
      "by": [
@@ -5015,7 +5153,9 @@
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
-     "before": [],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
      "reasons": {}
     },
     {
@@ -5066,32 +5206,6 @@
       "serpapi/naver-ai-mode"
      ],
      "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "포트넘 앤 메이슨",
-     "also_called": [
-      "포트넘 앤 메이슨 로열 블렌드",
-      "포트넘 앤 메이슨 애프터눈 블렌드 틴 캐디 (250g)",
-      "포트넘 앤 메이슨 클래식 티 백 시기에스"
-     ],
-     "by": [
-      "serpapi/google-ai-overview"
-     ],
-     "before": [
-      "google/gemini-3.5-flash-lite"
-     ],
-     "reasons": {}
-    },
-    {
-     "name": "포트넘앤메이슨 티 앤 비스킷 선물세트",
-     "also_called": [],
-     "by": [
-      "serpapi/naver-ai-mode"
-     ],
-     "before": [
-      "serpapi/naver-ai-mode"
-     ],
      "reasons": {}
     },
     {
@@ -5364,11 +5478,15 @@
     },
     {
      "name": "샤또 샤스 스플린",
-     "also_called": [],
+     "also_called": [
+      "샤또 샤스 스플린 2023"
+     ],
      "by": [
       "serpapi/naver-ai-mode"
      ],
-     "before": [],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
      "reasons": {}
     },
     {
@@ -6602,7 +6720,20 @@
      "by": [
       "serpapi/naver-ai-mode"
      ],
-     "before": [],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "르웨이 LWAY",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
      "reasons": {}
     },
     {
@@ -6667,6 +6798,17 @@
      ],
      "before": [
       "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "소리잔",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
      ],
      "reasons": {}
     },
@@ -7027,6 +7169,24 @@
      "reasons": {}
     },
     {
+     "name": "스톤헨지",
+     "also_called": [
+      "Stone Henge",
+      "스톤헨지 실버 행성 목걸이 SC1780E N배송",
+      "유락 네크리스"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
      "name": "티파니",
      "also_called": [
       "티파니 스마일 펜던트"
@@ -7134,23 +7294,6 @@
      }
     },
     {
-     "name": "스톤헨지",
-     "also_called": [
-      "Stone Henge",
-      "스톤헨지 실버 행성 목걸이 SC1780E N배송",
-      "유락 네크리스"
-     ],
-     "by": [
-      "google/gemini-3.5-flash-lite",
-      "serpapi/google-ai-overview"
-     ],
-     "before": [
-      "serpapi/google-ai-overview",
-      "serpapi/naver-ai-mode"
-     ],
-     "reasons": {}
-    },
-    {
      "name": "J.Estina",
      "also_called": [],
      "by": [
@@ -7194,7 +7337,9 @@
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
-     "before": [],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
      "reasons": {}
     },
     {
@@ -7432,22 +7577,24 @@
      "name": "제트스트림",
      "also_called": [
       "Jetstream",
+      "유니 제트스트림 퓨어몰트 4&1 멀티펜",
       "제트스트림 0.5mm",
       "제트스트림 0.7mm",
       "제트스트림 3색 펜",
-      "제트스트림 3색/4&1 멀티펜",
-      "제트스트림 SXN-150 0.7mm"
+      "제트스트림 3색/4&1 멀티펜"
      ],
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
-      "serpapi/naver-ai-mode"
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
      ],
      "before": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
-      "serpapi/google-ai-overview"
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
      ],
      "reasons": {
       "실용적": [
@@ -7697,17 +7844,6 @@
      "reasons": {}
     },
     {
-     "name": "유니 제트스트림 퓨어몰트 4&1 멀티펜",
-     "also_called": [],
-     "by": [
-      "serpapi/naver-ai-overview"
-     ],
-     "before": [
-      "serpapi/naver-ai-overview"
-     ],
-     "reasons": {}
-    },
-    {
      "name": "쥬스업 3색",
      "also_called": [],
      "by": [
@@ -7754,10 +7890,24 @@
      "name": "파버카스텔",
      "also_called": [
       "Faber-Castell",
+      "그라프 폰 파버카스텔",
       "파버카스텔 엠비션 만년필"
      ],
      "by": [
       "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "프릭션",
+     "also_called": [
+      "프릭션 슬림 3색/4색"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
      ],
      "before": [
       "google/gemini-3.5-flash-lite"
@@ -8049,6 +8199,16 @@
      "reasons": {}
     },
     {
+     "name": "Samsung Electronics",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
      "name": "The History of Whoo",
      "also_called": [],
      "by": [
@@ -8220,15 +8380,6 @@
      "also_called": [],
      "by": [
       "serpapi/naver-ai-mode"
-     ],
-     "before": [],
-     "reasons": {}
-    },
-    {
-     "name": "Samsung Electronics",
-     "also_called": [],
-     "by": [
-      "google/gemini-3.5-flash-lite"
      ],
      "before": [],
      "reasons": {}

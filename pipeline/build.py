@@ -9,6 +9,8 @@ from pathlib import Path
 
 from .fetch import answered_entities, fetch
 from .group import answered, build_groups, is_place, recommenders
+from .mention import mentioned_by
+from .reasons import _keys
 from .reasons import extract
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "gifts.json"
@@ -49,16 +51,18 @@ def build_question(now, before, details):
     entities = answered_entities([now, before])
     groups = build_groups(entities, details)
     reasons = extract(now, groups, details)
+    keys = _keys(groups, details)
     gifts = []
     for gid, group in groups.items():
-        by = recommenders(now, group)
-        if not by or any(is_place(details.get(i)) for i in group["ids"]):
+        # GenRank가 뽑은 이름 + 답변 글에 이름이 나온 곳 (GenRank가 놓친 언급 보완)
+        by = recommenders(now, group) | mentioned_by(now, keys[gid])
+        if not by or any(is_place(details.get(i), group["id_names"][i]) for i in group["ids"]):
             continue
         gifts.append({
             "name": group["name"],
             "also_called": [n for n in group["names"] if n != group["name"]][:6],
             "by": sorted(by),
-            "before": sorted(recommenders(before, group)),
+            "before": sorted(recommenders(before, group) | mentioned_by(before, keys[gid])),
             "reasons": {
                 reason: [{"ai": model, "quote": quote} for model, quote in hits]
                 for reason, hits in sorted(reasons.get(gid, {}).items(), key=lambda kv: -len(kv[1]))

@@ -1,0 +1,8450 @@
+{
+ "week": "2026-12-20",
+ "source": "GenRank.com",
+ "models": {
+  "openai/gpt-6-luna": "ChatGPT",
+  "anthropic/claude-haiku-5.5": "Claude",
+  "google/gemini-3.5-flash-lite": "Gemini",
+  "serpapi/google-ai-overview": "구글 AI 개요",
+  "serpapi/naver-ai-mode": "네이버 AI탭",
+  "serpapi/naver-ai-overview": "네이버 AI 브리핑"
+ },
+ "questions": [
+  {
+   "slug": "baby-clothing-best-baby-gift",
+   "question": "아기 옷 선물하기 좋은 브랜드 뭐 있어?",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "밍크뮤",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "밍크뮤 — 부드럽고 사랑스러운 디자인이라 출산·백일 선물로 무난해요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "블루독베이비",
+     "also_called": [
+      "블루독",
+      "블루독 베이비 (Bluedog Baby)"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "무난하고 실용적인 선물: 블루독 베이비."
+       },
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "블루독 베이비 (Bluedog): 심플하고 캐주얼하면서도 세련된 디자인이 많습니다. 남아·여아 모두 무난하게 입히기 좋은 유니섹스한 느낌도 강합니다."
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "무난하고 실용적인 선물: 블루독 베이비."
+       }
+      ]
+     }
+    },
+    {
+     "name": "베베드피노",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "베베드피노 (Bebedepino): 알록달록하고 유니크한 패턴과 원색적인 컬러가 특징입니다. 아기들이 입었을 때 귀여움이 극대화되며, 개성 있는 스타일을 좋아하는 엄마들에게 인기입"
+       }
+      ]
+     }
+    },
+    {
+     "name": "에뜨와",
+     "also_called": [
+      "에뜨와 (ETTOI)"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "아기 옷 선물로 가장 무난하고 실패 없는 선택은 에뜨와"
+       }
+      ]
+     }
+    },
+    {
+     "name": "모이몰른",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "화려하고 개성 있는 스타일: 모이몰른"
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "모이몰른은 독특한 디자인과 고급스러운 디테일로 눈에 띄고, 신생아부터 36개월까지 사이즈가 다양하다고 합니다"
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "모이몰른 — 귀여운 북유럽풍 디자인에 실용성을 더한 편이고, 신생아 선물세트가 있어요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "슈슈앤크라",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "슈슈앤크라 (Susu & Cra): 빈티지하면서도 클래식한 유럽풍 감성의 브랜드입니다. 디테일이 고급스럽고 러블리한 원피스나 가디건류가 유명합니다."
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "슈슈앤크라 | 고급스러움이 느껴지며 흔하지 않음 | 차분한 컬러를 선호하는 분 | 3만원대 \\~"
+       }
+      ]
+     }
+    },
+    {
+     "name": "압소바",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "일상복 겸용: 압소바"
+       }
+      ]
+     }
+    },
+    {
+     "name": "베네베네",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "코니",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "코니 (Konny): 아기띠로 유명하지만, 턱받이나 아기 실내복(코니맘마 등)도 가성비와 실용성이 좋아 센스 있는 출산 선물로 자주 꼽힙니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "코니 | 재질과 사용성이 좋음, 수면조끼 인기 | 실용적이고 편안한 옷을 선호하는 분"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "코니 (Konny): 아기띠로 유명하지만, 턱받이나 아기 실내복(코니맘마 등)도 가성비와 실용성이 좋아 센스 있는 출산 선물로 자주 꼽힙니다."
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "코니 (Konny): 아기띠로 유명하지만, 턱받이나 아기 실내복(코니맘마 등)도 가성비와 실용성이 좋아 센스 있는 출산 선물로 자주 꼽힙니다."
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "코니 (Konny): 아기띠로 유명하지만, 턱받이나 아기 실내복(코니맘마 등)도 가성비와 실용성이 좋아 센스 있는 출산 선물로 자주 꼽힙니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "리틀그로브",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "마롤로뜨",
+     "also_called": [
+      "마롤로뜨 (유아 의류 브랜드)"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "마롤로뜨는 부담 없는 가격대의 실내복을 찾을 때"
+       }
+      ]
+     }
+    },
+    {
+     "name": "마를마를",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "마를마를 (MARLMARL): 턱받이(스파출라)로 유명한 브랜드입니다. 턱받이가 둥근 원형이라 아기가 어디로 고개를 돌려도 옷에 흘리지 않고, 목에 두르면 마치 턱시도나 망토를 입"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "마를마를 (MARLMARL): 턱받이(스파출라)로 유명한 브랜드입니다. 턱받이가 둥근 원형이라 아기가 어디로 고개를 돌려도 옷에 흘리지 않고, 목에 두르면 마치 턱시도나 망토를 입"
+       }
+      ]
+     }
+    },
+    {
+     "name": "마리떼키즈",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "밀크마일",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "합리적인 가격: 밀크마일."
+       }
+      ]
+     }
+    },
+    {
+     "name": "버버리 키즈",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "빌리",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "빌리 스토어",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "쁘띠바또",
+     "also_called": [
+      "쁘띠바또 (Petit Bateau)"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "쁘띠바또 (Petit Bateau): 프랑스 브랜드로, 아기 속옷이나 단색/스트라이프 바디수트가 유명합니다. 피부에 닿는 촉감이 아주 부드럽고 내구성이 좋아 육아맘들의 만족도가 높"
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "쁘띠바또 (Petit Bateau): 프랑스 브랜드로, 아기 속옷이나 단색/스트라이프 바디수트가 유명합니다. 피부에 닿는 촉감이 아주 부드럽고 내구성이 좋아 육아맘들의 만족도가 높"
+       }
+      ]
+     }
+    },
+    {
+     "name": "아가방",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "오가닉맘",
+     "also_called": [
+      "오가닉맘 (Organic Mom)"
+     ],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "제일 무난하게 고르자면: 신생아는 오가닉맘"
+       }
+      ]
+     }
+    },
+    {
+     "name": "자라 베이비",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "자라 베이비 (Zara Baby): 트렌디하고 어른 옷 못지않게 시크하고 멋스러운 디자인이 많습니다. 가격대비 디자인이 예뻐서 외출복 선물로 좋습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "폴로 랄프 로렌 베이비",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "프레젠트프로젝트",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "홀릭메이드",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "baby-dolls-transactional-character-figure",
+   "question": "선물용 캐릭터 피규어 세트 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "산리오",
+     "also_called": [
+      "Sanrio characters",
+      "산리오 캐릭터 6종 피규어 세트",
+      "산리오 캐릭터즈 피규어 세트",
+      "시나모롤·쿠로미·마이멜로디 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "산리오처럼 취향이 뚜렷한 캐릭터가 실패가 적습니다"
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "취향을 아직 모른다면 산리오 캐릭터 피규어를 좋아하는 캐릭터 2~3개 골라 묶어 선물하는 방식이 무난해요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "짱구",
+     "also_called": [
+      "짱구 (애니메이션 시리즈)",
+      "짱구 동물탈 4종 세트",
+      "짱구 아이언맨 슈퍼맨 배트맨 토르 피규어 랜덤 박스 6종 세트",
+      "짱구 피규어 세트 (다양한 테마)"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "종 세트 짱구 아이언맨 슈퍼맨 배트맨 토르 피규어 레전드 캐릭터 랜덤 박스 장난감 선물"
+       }
+      ]
+     }
+    },
+    {
+     "name": "치이카와",
+     "also_called": [
+      "치이카와 (먼작귀) 피규어 및 하우스 세트",
+      "치이카와 (캐릭터 시리즈)",
+      "치이카와 2탄 초코사프 초코 에그 피규어 14종 세트",
+      "치이카와 초코에그 14종 세트",
+      "치이카와 푸딩하우스 세트",
+      "치이카와(먼작귀) 피규어 세트"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "포켓몬",
+     "also_called": [
+      "포켓몬 2026 크리스마스 어드벤트 캘린더 피규어 25개입 홀리데이 선물 세트",
+      "포켓몬 케이크 피규어 세트",
+      "포켓몬 피카츄와 몬스터볼 (#72152)",
+      "포켓몬스터 1세대 피규어 세트",
+      "포켓몬스터 몬콜레 (Moncolle)",
+      "포켓몬스터 몬콜레 피규어"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "LEGO",
+     "also_called": [
+      "LEGO Pikachu and Poké Ball (#72152)",
+      "LEGO 루나 러브굿과 세스트랄 피겨",
+      "LEGO 설리 마이크"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "디즈니",
+     "also_called": [
+      "디즈니 / 픽사 / 토이스토리 디럭스 피규어 세트",
+      "디즈니 공주 드레스 세트",
+      "디즈니 공주 옷 입히기 피규어 12 공주 24 드레스 세트",
+      "디즈니 스토어 프린세스 겨울왕국 캐릭터 피규어 세트",
+      "디즈니 스토어 프린세스 피규어 플레이 세트",
+      "디즈니 캐릭터 레고 세트"
+     ],
+     "by": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "반다이",
+     "also_called": [
+      "반다이 산리오 캐릭터즈 이불 속 친구들 2탄 미니피규어 가챠 전 5종 풀세트",
+      "반다이 치이카와 캐릭터 폰 스마트 스페셜 세트"
+     ],
+     "by": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "캐치티니핑",
+     "also_called": [
+      "캐치! 티니핑 (쥬얼스타)",
+      "캐치티니핑 프린세스 다이아나핑 스페셜 캐리어 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "해리 포터",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Genshin Impact",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "원신 등) 세트로 선물하면 센스 있다는 소리를 들을 수 있습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Hello Kitty 피규어 8개세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Nendoroid",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "POP",
+     "also_called": [
+      "POP MART THE MONSTERS LABUBU 빅 인투 에너지 시리즈 봉제 펜던트 풀박스",
+      "POP MART 헬로키티 앤 프렌즈 스위트 드림 버블하우스 시리즈 씬세트 피규어 키링 Piece"
+     ],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "귀멸의 칼날 (애니메이션)",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "대원미디어",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "박스 포장 및 정품 여부 확인: 선물용이기 때문에 가급적 단품 비닐 포장보다는 ‘풀박스 세트’나 ‘정품(대원미디어, 굿스마일 등 공식 유통처)’ 제품을 선택해야 마감이나 퀄리티가 "
+       }
+      ]
+     }
+    },
+    {
+     "name": "디바핑",
+     "also_called": [
+      "디바핑 피규어 세트"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "디즈니",
+     "also_called": [
+      "디즈니 월드 콜렉터블 피규어 (WCF)",
+      "스튜디오 지브리 월드 콜렉터블 피규어 (WCF)",
+      "픽사 월드 콜렉터블 피규어 (WCF)"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "라인프렌즈 차량용 11종",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "레고 스타워즈 Executor 슈퍼 스타 디스트로이어",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "로이체",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "리멘트",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "마이멜로디",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "몬스터 주식회사",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "몰랑 플러피프렌즈 세트피규어",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "몰랑이",
+     "also_called": [
+      "몰랑이 10주년 한정판 피규어세트 핑크에디션",
+      "몰랑이 피규어 미니트리세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "몰랑이 세트 (호불호가 적은 편)"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "한정판을 원하면 몰랑이 10주년 한정판 피규어세트 핑크에디션이 있는데 99,000원으로 가격대가 높습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "뮤즈핑",
+     "also_called": [
+      "뮤즈핑 피규어 세트"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "슈팅스타 캐치티니핑 약속의 티니핑 오로라핑 캐슬하우스",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "시나모롤",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "움직이는 짱구 선물용 태엽 피규어",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "유니콘과 잠옷익명 피규어세트",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "잔망루피 피규어 시즌3 캐릭터소품 미니피규어 루피인형 6종세트",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "주술회전",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "진로두꺼비",
+     "also_called": [
+      "진로두꺼비 굿즈 왕두꺼비와 여친 핑크두꺼비 피규어 커플",
+      "진로두꺼비 커플 피규어"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "쿠로미",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "팔데아 포켓몬 피규어세트",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "폼폼푸린",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "흑발 장발 홍백 동양풍 광륜 LBOX 전쌍 파미쉬 곡 홍양춘 캐릭터 피규어 세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "baby-toys-best-general-2",
+   "question": "어린이날 선물로 인기 있는 장난감 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "레고",
+     "also_called": [
+      "LEGO Friends",
+      "LEGO Technic",
+      "LEGO building system",
+      "Lego 3in1 바퀴 달린 동물",
+      "Lego 스티치",
+      "레고 닌자고"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "~9세: 레고가 대표 선물입니다"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "유아부터 초등학생까지 연령대별 난이도에 맞춰 고를 수 있어 실패 확률이 낮은 스테디셀러입니다."
+       }
+      ],
+      "아이 발달": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "한 자료는 레고 시리즈를 1위로 꼽았고, 다양한 시리즈가 있어 설명서를 보며 집중력과 성취감을 키울 수 있다고 설명합니다"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "Lego 3in1 바퀴 달린 동물: 크기가 크고 조립과 분리가 쉬워 미취학 아동의 소근육 발달과 창의력 놀이에 알맞습니다."
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "레고·블록, 만들기 키트, 캐릭터 완구가 무난한 후보이고, 2026년 학부모 설문에서도 완구류가 어린이날 선물 후보 2위였어요"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "유아부터 초등학생까지 연령대별 난이도에 맞춰 고를 수 있어 실패 확률이 낮은 스테디셀러입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "캐치!",
+     "also_called": [
+      "캐치! 티니핑",
+      "캐치! 티니핑 피규어 & 하우스 시리즈"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "헬로카봇",
+     "also_called": [
+      "헬로 카봇",
+      "헬로카봇 그랜드 카봇 X",
+      "헬로카봇 드릴버스트 로봇 장난감",
+      "헬로카봇 본 로봇 자동차 변신 액션 변신로봇"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "포켓몬",
+     "also_called": [
+      "포켓몬 카드",
+      "포켓몬카드 TCG 메가 확장팩 30주년 기념팩"
+     ],
+     "by": [
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "플레이도우",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {
+      "아이 발달": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "역습의 스테디셀러 (플레이도우 / 점토 놀이): 색색의 점토로 소근육을 발달시키고 창의력을 키울 수 있어 부모와 아이 모두 만족하는 아이템입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Spin Master 개비의 집 축하 피규어",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "개비의 매직하우스",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "또봇",
+     "also_called": [
+      "또봇 A 변신로봇 (특)"
+     ],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "루나스토리 병원놀이 세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "말하는 프린세스 티니핑",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "벨베이비 자석 블록",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "부루마블",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "스쿳앤라이드",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "스플렌더",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "아띠래빗 실리콘 스태킹컵",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "에센셜토이 공룡 피규어 세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "키저스 빙글빙글 스핀팝",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "파워레인저",
+     "also_called": [
+      "파워레인저 애니멀포스"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "프렌즈 (레고)",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "프린세스 캐치 티니핑 시크릿 자석 옷장",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "하베브릭스 멀티 변신큐브",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "할리갈리",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "beauty-bath-best-hand-cream",
+   "question": "선물하기 좋은 핸드크림 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "록시땅",
+     "also_called": [
+      "로시땅",
+      "록시땅 시어 버터 드라이 스킨 핸드 크림",
+      "록시땅 시어 버터 핸드 크림&립 밤 듀오 (카리테 콩포르)",
+      "록시땅 시어 버터 핸드크림 75ml",
+      "록시땅 시어 버터 핸드크림&립밤 세트",
+      "록시땅 시어 핸드크림 듀오 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "록시땅 시어 핸드크림: 올리브영 핸드크림 부문 1위로 언급됐습니다. 보습력이 좋은 편이라 건조한 손을 가진 분께 좋습니다."
+       },
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 핸드크림계의 스테디셀러이자 보습력 끝판왕입니다. 남녀 불문하고 누구나 반가워하는 클래식한 선물입니다."
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "무난하고 실용적인 선물 — 록시땅 시어 버터 핸드 크림 75ml, 29,000원"
+       },
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "시어버터 성분을 선호한다면 이 제품이 잘 맞아요. 150mL 튜브형으로, 발림성과 흡수력을 특징으로 내세웁니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "록시땅은 보습력"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 제품: 시어 버터 드라이 스킨 핸드 크림 (가장 대중적)"
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "무난하고 실용적인 선물 — 록시땅 시어 버터 핸드 크림 75ml, 29,000원"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "록시땅 시어 버터 핸드 크림: 선물용 스테디셀러로, 상대의 향 취향을 잘 모를 때 가장 안전한 선택지 중 하나예요."
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 핸드크림계의 스테디셀러이자 보습력 끝판왕입니다. 남녀 불문하고 누구나 반가워하는 클래식한 선물입니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "록시땅 시어 버터 핸드 크림: 선물용 스테디셀러로, 상대의 향 취향을 잘 모를 때 가장 안전한 선택지 중 하나예요."
+       }
+      ]
+     }
+    },
+    {
+     "name": "이솝",
+     "also_called": [
+      "이솝 레저렉션 아로마틱 핸드 밤",
+      "이솝 암스 아웃스트레치드 핸드 밤 트리오"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "이솝 레저렉션 아로마틱 핸드 밤: 고급 선물용으로 자주 추천됩니다. 세련된 패키지와 브랜드 이미지를 중요하게 생각한다면 비교해 볼 만한 제품입니다."
+       },
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 호불호 적은 시그니처 허브/우디 향과 깔끔한 알루미늄 튜브 패키지로 남녀노소 누구에게나 사랑받습니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "이솝 레저렉션 아로마틱 핸드 밤 : 허브·시트러스 계열의 차분한 향과 패키지로 직장 동료나 선배 선물로도 무난합니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "[[이솝 공식] [선물 포장] 레저렉션 아로마틱 핸드 밤 (핸드크림) 75mL (+튜브 키)](https://product.shopping.naver.com/inflow/outli"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 호불호 적은 시그니처 허브/우디 향과 깔끔한 알루미늄 튜브 패키지로 남녀노소 누구에게나 사랑받습니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "이솝 레저렉션 아로마틱 핸드 밤 : 허브·시트러스 계열의 차분한 향과 패키지로 직장 동료나 선배 선물로도 무난합니다."
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "이솝 레저렉션 아로마틱 핸드 밤: 고급 선물용으로 자주 추천됩니다. 세련된 패키지와 브랜드 이미지를 중요하게 생각한다면 비교해 볼 만한 제품입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "탬버린즈",
+     "also_called": [
+      "탬버린즈 미니 퍼퓸 핸드크림",
+      "탬버린즈 쉘 퍼퓸 핸드 카모",
+      "탬버린즈 오 핸드크림 30ml",
+      "탬버린즈 이브닝 글로우 (핸드크림)",
+      "탬버린즈 체인 핸드",
+      "탬버린즈 카모 (핸드크림)"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 독보적이고 감각적인 패키지와 유니크한 향으로 요즘 가장 선물하기 좋은 브랜드입니다. 퍼퓸 핸드크림(튜브 타입)이나 체인 핸드크림 등이 인기입니다."
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "패키지와 디자인을 중시한다면 — 탬버린즈 오 핸드크림, 39,000원"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "탬버린즈 쉘 퍼퓸 핸드: 니치 향수 느낌의 향과 감각적인 패키지 덕분에 친구·지인 선물로 인기가 많아요. (향 취향을 크게 타지 않는 쪽을 원하면 카모(Chamo) 같은 라인이 자"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 독보적이고 감각적인 패키지와 유니크한 향으로 요즘 가장 선물하기 좋은 브랜드입니다. 퍼퓸 핸드크림(튜브 타입)이나 체인 핸드크림 등이 인기입니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "탬버린즈 쉘 퍼퓸 핸드: 니치 향수 느낌의 향과 감각적인 패키지 덕분에 친구·지인 선물로 인기가 많아요. (향 취향을 크게 타지 않는 쪽을 원하면 카모(Chamo) 같은 라인이 자"
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "탬버린즈, 샤넬, 디올 같은 비주얼이 예쁜 스몰 럭셔리 제품을 추천합니다"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "탬버린즈가 무난해요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "조말론",
+     "also_called": [
+      "조 말론 런던 - 라임 바질 앤 만다린",
+      "조 말론 런던 잉글리쉬 페어 앤 프리지아 핸드 크림",
+      "조말론 런던 핸드크림"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "~5만 원대: 조말론 런던이 고급스러운 잔향과 촉촉한 보습으로 소개됩니다"
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "조말론은 누구나 아는 브랜드로 실용적이며"
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "~5만 원대: 조말론 런던이 고급스러운 잔향과 촉촉한 보습으로 소개됩니다"
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "~5만 원대: 조말론 런던이 고급스러운 잔향과 촉촉한 보습으로 소개됩니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "논픽션",
+     "also_called": [
+      "NONFICTION",
+      "논픽션 상탈 크림",
+      "논픽션 상탈크림 핸드크림",
+      "논픽션 핸드크림",
+      "논픽션 핸드크림·립밤 듀오 세트"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "감각적인 국내 브랜드 — 논픽션 핸드 크림 50ml, 26,000원"
+       }
+      ]
+     }
+    },
+    {
+     "name": "메디플라워",
+     "also_called": [
+      "메디플라워 더 시크릿가든 5종 + 쇼핑백",
+      "메디플라워 보니타가든 핸드크림 6종 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "바이레도",
+     "also_called": [
+      "바이레도 (퍼퓸 핸드크림)",
+      "바이레도 라튤립",
+      "바이레도 블랑쉬 핸드크림"
+     ],
+     "by": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "바이레도 블랑쉬 핸드 크림: 깔끔한 잔향과 브랜드 인지도 덕분에 격식 있거나 기억에 남는 선물을 원할 때 잘 맞아요."
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "격식 있는 선물이나 어르신께는 바이레도 핸드크림 블랑쉬와 같이 고급스러운 제품이 적합합니다"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "바이레도 블랑쉬 핸드 크림: 깔끔한 잔향과 브랜드 인지도 덕분에 격식 있거나 기억에 남는 선물을 원할 때 잘 맞아요."
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "바이레도 블랑쉬 핸드 크림: 깔끔한 잔향과 브랜드 인지도 덕분에 격식 있거나 기억에 남는 선물을 원할 때 잘 맞아요."
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "바이레도 블랑쉬 핸드 크림: 깔끔한 잔향과 브랜드 인지도 덕분에 격식 있거나 기억에 남는 선물을 원할 때 잘 맞아요."
+       }
+      ]
+     }
+    },
+    {
+     "name": "샤넬 라 크렘 망",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "젠틀 나잇",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "카모 (향)",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "뉴트로지나 인텐스 리페어 시카 핸드크림",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "뉴트로지나 인텐스 리페어 시카 핸드크림: 향보다 손등 트고 갈라지는 보습 회복이 우선일 때 실용적이에요."
+       }
+      ]
+     }
+    },
+    {
+     "name": "디올 르 밤",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "르 라보 히노키 핸드 포마드",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "아비노 스킨 릴리프 핸드크림",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "아비노 스킨 릴리프 핸드크림 이 제품의 상세 페이지로 이동합니다. : 자극을 줄이고 데일리로 듬뿍 바르기 좋은 쪽을 찾을 때 고려할 만합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "앤아더스토리즈",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "앤아더스토리즈 핸드크림은 물감 튜브처럼 생긴 알루미늄 패키지가 감각적입니다"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "앤아더스토리즈 핸드크림은 물감 튜브처럼 생긴 알루미늄 패키지가 감각적입니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "유세린 핸드크림 5% 우레아",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "일리윤 세라마이드 무향 비건 핸드크림",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "카밀",
+     "also_called": [
+      "카밀 핸드 앤 네일 크림 클래식"
+     ],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "카밀 핸드 앤 네일 크림 클래식: 부담 없는 가격대로 여럿에게 나누거나 가볍게 챙기기 좋은 선택입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "쿤달 퓨어 핸드크림 50ml 5종",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "퍼피누",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "헉슬리",
+     "also_called": [
+      "헉슬리 모로칸 가드너",
+      "헉슬리 트리오"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "만 원대 | 헉슬리 퍼퓸 핸드크림 모로칸 가드너 | 가성비가 좋고 세련된 패키지, 프레시한 생화향"
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "만 원대 | 헉슬리 퍼퓸 핸드크림 모로칸 가드너 | 가성비가 좋고 세련된 패키지, 프레시한 생화향"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "향에 민감하거나 호불호가 적은 선물을 원한다면 헉슬리 모로칸 가드너와 같이 가벼운 향을 선택하는 것이 좋습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "헤트라스",
+     "also_called": [
+      "헤트라스 5종 세트",
+      "헤트라스 퍼퓸 핸드크림 50ml 5개입 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "beauty-best-general-4",
+   "question": "부모님 선물용 화장품 브랜드 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "설화수",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 국내 중년층 선호도 압도적 1위 브랜드입니다. 인삼 성분을 기반으로 한 탄력, 보습 케어에 탁월합니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "설화수 자음 2종 기획세트 선물포장 에센셜 컴포트 여성 데일리 기초 케어"
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "부모님 선물용 화장품으로는 고급스러운 이미지와 실용성을 갖춘 설화수 제품이나, 피부 고민에 맞춰 선택할 수 있는 다양한 국내외 브랜드의 스킨케어 제품이 추천됩니다"
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "장점: 피부 타입을 크게 타지 않고, 은은한 한방 향과 고급스러운 패키지로 부모님 만족도가 매우 높습니다."
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "설화수 — 가장 무난한 프리미엄 선물"
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "부모님 선물용 화장품으로는 고급스러운 이미지와 실용성을 갖춘 설화수 제품이나, 피부 고민에 맞춰 선택할 수 있는 다양한 국내외 브랜드의 스킨케어 제품이 추천됩니다"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "장점: 피부 타입을 크게 타지 않고, 은은한 한방 향과 고급스러운 패키지로 부모님 만족도가 매우 높습니다."
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "부모님 선물이라면 브랜드 이미지와 선물 포장까지 고려해 설화수나 더후"
+       },
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "자음생 2종 기획세트는 피부 탄력 관리를 내세운 선물용 구성이에요. 선물 포장이 포함돼 있어 별도 포장 없이 전달하기 좋습니다."
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "설화수 윤조에센스: 10초에 한 병씩 팔린다는 '윤조에센스'는 1997년부터 꾸준히 리뉴얼되며 생산된 제품이라고 소개되어 있어요. 10만원 중반대 가격이라 예산 대비 무난한 선택입"
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "설화수 — 가장 무난한 프리미엄 선물"
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "장점: 피부 타입을 크게 타지 않고, 은은한 한방 향과 고급스러운 패키지로 부모님 만족도가 매우 높습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "IOPE",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "건강": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 제품: 슈퍼바이탈 라인 (영양감이 풍부하여 건조하고 탄력을 잃은 피부에 좋습니다.)"
+       }
+      ]
+     }
+    },
+    {
+     "name": "The History of Whoo",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "헤라 옴므",
+     "also_called": [
+      "헤라"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "Estée Lauder",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "장점: 호불호 없이 전 세계적으로 사랑받는 탄력·보습 케어 제품으로, 기존에 쓰시는 화장품과 함께 덧발라 쓰기에도 좋습니다."
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "장점: 호불호 없이 전 세계적으로 사랑받는 탄력·보습 케어 제품으로, 기존에 쓰시는 화장품과 함께 덧발라 쓰기에도 좋습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Hanyul",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 제품: 빨간쌀(진적) 또는 부들밤 보습 탄력 라인"
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "장점: 향이 과하지 않고 순하며, 가격대비 구성이 알차 실속형 선물로 좋습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "SK-II",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "장점: 오랜 시간 동안 마니아층이 두터운 스테디셀러로, 피부 결이 매끄러워지는 효과를 좋아하시는 부모님께 좋습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "AHC",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "실용적인 가격대를 원하면 AHC를 추천해요"
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "AHC — 부담 적고 실용적인 선물"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Aestura",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Centellian24 (센텔리안24)",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Dr.G",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "닥터지 레드 블레미쉬 클리어 수딩 크림은 피부 진정과 보습을 내세운 얼굴용 크림이에요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Su:m37°",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "라프레리",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "로시땅",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "록시땅 시어버터 핸드크림 세트: 기프트박스 구성이라 바로 선물 포장이 가능하고, 매일 쓰기 편합니다."
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "록시땅 시어버터 핸드크림 세트: 기프트박스 구성이라 바로 선물 포장이 가능하고, 매일 쓰기 편합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "셀룸",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "순위드",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "오휘",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "이니스프리",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "chocolates-gifting-ko",
+   "question": "선물용으로 가장 좋은 초콜릿은?",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "고디바",
+     "also_called": [
+      "Godiva",
+      "고디바 골드 컬렉션",
+      "고디바 모둠 상자",
+      "고디바 클래식 골드 12개입",
+      "고디바 프레스티지"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "만 원 이상 (특별한 선물): 고디바 같은 백화점 프리미엄 라인이 적합합니다"
+       },
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "고디바 (GODIVA): 벨기에의 대표적인 프리미엄 초콜릿 브랜드입니다. 고급스러운 골드 패키지나 트로피컬/시그니처 컬렉션 세트가 선물용으로 인기가 많으며, 백화점이나 카카오톡 선"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "고디바: 격식 있는 선물로 많이 꼽힙니다. 고급스러운 패키지 덕분에 별도의 포장 고민 없이도 정성을 전달하기 좋습니다."
+       },
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "고디바 (GODIVA): 벨기에의 대표적인 프리미엄 초콜릿 브랜드입니다. 고급스러운 골드 패키지나 트로피컬/시그니처 컬렉션 세트가 선물용으로 인기가 많으며, 백화점이나 카카오톡 선"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "취향을 잘 모르거나 무난한 선물이 좋다면 고디바 클래식 골드 12개입이 안전한 선택이에요"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "무난하게 만족도를 노리려면 고디바"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "만 원 이상 (특별한 선물): 고디바 같은 백화점 프리미엄 라인이 적합합니다"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "고디바 (GODIVA): 벨기에의 대표적인 프리미엄 초콜릿 브랜드입니다. 고급스러운 골드 패키지나 트로피컬/시그니처 컬렉션 세트가 선물용으로 인기가 많으며, 백화점이나 카카오톡 선"
+       }
+      ]
+     }
+    },
+    {
+     "name": "페레로 로쉐",
+     "also_called": [
+      "페레로 로쉐 T24 다이아몬드"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "만 원 이하 (동료·친구): 편의점 시즌 패키지나 소형 페레로로쉐가 무난합니다"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "페레로 로쉐 : 호불호가 적고 활용도가 높지만 견과류 알레르기가 있으면 피해야 합니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "무난하고 대중적인 선물 | 페레로 로쉐 | 널리 알려져 있으며 무난한 선택지 | 일반적인 선물, 부담 없는 선택"
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "부담 없이 나눠 먹을 선물이면 페레로로쉐나 벨기에 박스 초콜릿을 고르세요"
+       },
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "페레로 로쉐 (Ferrer Rocher): 바삭한 헤이즐넛과 초콜릿의 조화로 언제 어디서나 가볍게 선물하기 좋은 스테디셀러입니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "무난하고 대중적인 선물 | 페레로 로쉐 | 널리 알려져 있으며 무난한 선택지 | 일반적인 선물, 부담 없는 선택"
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "페레로로쉐: 호불호가 적은 대중적인 맛이고, 고급스러운 금색 포장 덕분에 선물용으로도 인기가 많습니다. 포장 고민을 줄여주는 것도 장점입니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "페레로로쉐 초콜릿 고급 선물용 수능 발렌타인 대용량 48개 초콜릿"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "페레로 로쉐 (Ferrer Rocher): 바삭한 헤이즐넛과 초콜릿의 조화로 언제 어디서나 가볍게 선물하기 좋은 스테디셀러입니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "무난하고 대중적인 선물 | 페레로 로쉐 | 널리 알려져 있으며 무난한 선택지 | 일반적인 선물, 부담 없는 선택"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "만 원 이하 (동료·친구): 편의점 시즌 패키지나 소형 페레로로쉐가 무난합니다"
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "페레로 로쉐 : 호불호가 적고 활용도가 높지만 견과류 알레르기가 있으면 피해야 합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "로이스",
+     "also_called": [
+      "ROYCE 로이스 생 초콜렛 오레",
+      "로이스 생 초콜렛 오레",
+      "로이스 생초콜릿",
+      "로이즈 감귤 생초콜릿",
+      "로이즈 말차 생초콜릿",
+      "로이즈 오리지널 생초콜릿"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "로이스 (ROYCE') 생초콜릿 (파베 초콜릿): 쫀득하고 촉촉하게 입안에서 녹아내리는 식감으로 한국에서 호불호 없이 엄청난 인기를 자랑하는 초콜릿입니다. '오레(Milk)'나 '"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "진한 식감을 원하면 로이즈 생초콜릿"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "로이스 (ROYCE') 생초콜릿 (파베 초콜릿): 쫀득하고 촉촉하게 입안에서 녹아내리는 식감으로 한국에서 호불호 없이 엄청난 인기를 자랑하는 초콜릿입니다. '오레(Milk)'나 '"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "연인이나 가까운 친구: 입안이 즐거운 로이스 생초콜릿 또는 감각적인 수제 봉봉 초콜릿 세트"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "[[빠른출고] [3중포장] ROYCE 로이스 생 초콜렛 오레 일본 생초콜릿](https://product.shopping.naver.com/inflow/outlink/ai-tab?"
+       }
+      ]
+     }
+    },
+    {
+     "name": "피에르 마르콜리니",
+     "also_called": [
+      "피에르 마르콜리니 그랑크루 셀렉션 12피스"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "피에르 마르콜리니 (Pierre Marcolini): 벨기에 왕실 공식 쇼콜라티에의 브랜드로, 미식가들이나 연인에게 특별한 센스를 보여주고 싶을 때 추천하는 하이엔드 초콜릿입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "길리안",
+     "also_called": [
+      "길리안 템테이션"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "길리안 (Guylian): 해산물 모양의 독특한 벨기에 초콜릿으로, 부드러운 헤이즐넛 프랄린 필링이 가득 차 있어 어른들 선물용으로도 무난합니다."
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "길리안 (Guylian): 해산물 모양의 독특한 벨기에 초콜릿으로, 부드러운 헤이즐넛 프랄린 필링이 가득 차 있어 어른들 선물용으로도 무난합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "김보람 초콜릿",
+     "also_called": [
+      "김보람초콜릿 두바이 초콜릿",
+      "김보람초콜릿 직장인 선물세트"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "꼬모쎔쁘레",
+     "also_called": [
+      "꼬모쎔쁘레 그랑크뤼 콜렉션 하트 초콜릿 세트",
+      "꼬모쎔쁘레 시그니처 초콜릿 15입"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "꼬모쎔쁘레 하트 초콜릿 세트: 예쁜 하트 모양에 고급스러운 패키지까지, 선물용으로 완벽하다는 평가가 있지만 가격대는 다소 높은 편입니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "꼬모쎔쁘레 시그니처 수제초콜릿 15입 고급 선물세트 답례품"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "꼬모쎔쁘레 하트 초콜릿 세트: 예쁜 하트 모양에 고급스러운 패키지까지, 선물용으로 완벽하다는 평가가 있지만 가격대는 다소 높은 편입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "노이하우스",
+     "also_called": [
+      "Neuhaus",
+      "노이하우스 트러플·프랄린"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "린트",
+     "also_called": [
+      "린도르 초콜릿 린도볼 프리미엄 디저트 선물용 450g",
+      "린도르(Lindor) 볼",
+      "린트 린도르 어쏘티드"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "린트 (Lindt): 스위스의 전통 초콜릿으로, 부드러운 식감의 '린도어(Lindor) 볼' 시리즈가 유명합니다. 호불호가 갈리지 않고 대중적으로 인기가 좋습니다."
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "린트 (Lindt): 스위스의 전통 초콜릿으로, 부드러운 식감의 '린도어(Lindor) 볼' 시리즈가 유명합니다. 호불호가 갈리지 않고 대중적으로 인기가 좋습니다."
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "린트 (Lindt): 스위스의 전통 초콜릿으로, 부드러운 식감의 '린도어(Lindor) 볼' 시리즈가 유명합니다. 호불호가 갈리지 않고 대중적으로 인기가 좋습니다."
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "린도볼 프리미엄 제품으로, 낱개로 나눠 먹기 좋은 초콜릿을 찾을 때 살펴볼 만해요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "메르시",
+     "also_called": [
+      "메르시 (초콜릿 브랜드)",
+      "메르시 파이니스트 셀렉션"
+     ],
+     "by": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "메르시 파이니스트: 여럿이 나눠 먹거나 부담 없이 돌리기 좋습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "부샤드",
+     "also_called": [
+      "부샤드 (벨기에 초콜릿 브랜드)",
+      "부샤드 72%",
+      "부샤드 카라멜 씨솔트"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "가성비 및 대량 선물 | 부샤드 카라멜 씨솔트/다크 72% | 100g당 가격이 저렴하며 대용량 구매 가능 | 여러 사람에게 나눠줄 선물, 간식용"
+       }
+      ]
+     }
+    },
+    {
+     "name": "누데이크",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "누데이크 (Nudake): 감각적이고 트렌디한 비주얼로 힙한 감성을 선물하고 싶을 때 좋습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "니블스 수제 초콜릿 선물 세트 9가지 맛",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "도모리",
+     "also_called": [
+      "Domori",
+      "도모리 크레미노 피스타치오"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "격식 있고 고급스러운 선물 | 도모리(DOMORI) 크레미노 피스타치오 | 이탈리아 프리미엄 브랜드, 고급스러운 패키지 | 크리스마스/연말 모임, VIP 감사 선물"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "격식 있고 고급스러운 선물 | 도모리(DOMORI) 크레미노 피스타치오 | 이탈리아 프리미엄 브랜드, 고급스러운 패키지 | 크리스마스/연말 모임, VIP 감사 선물"
+       }
+      ]
+     }
+    },
+    {
+     "name": "리터스포트",
+     "also_called": [
+      "리터스포트 미니 세트",
+      "리터스포트 큐브"
+     ],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "부보 마카다미아초콜릿",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "삐아프",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "삐아프 (Piaf): 국내 수제 초콜릿의 명가로 꼽히는 곳입니다. 알록달록하고 예술적인 봉봉 초콜릿과 깊은 풍미 덕분에 '진짜 초콜릿을 아는 사람'에게 선물할 때 극찬을 받는 브랜"
+       }
+      ]
+     }
+    },
+    {
+     "name": "찰리스페셜 12구",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "테오브로마 파베초콜릿 4구",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "electronics-best-general",
+   "question": "선물하기 좋은 전자기기 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "갤럭시",
+     "also_called": [
+      "갤럭시 버즈 3 FE",
+      "갤럭시 버즈 계열",
+      "갤럭시 버즈4 (오픈형)",
+      "갤럭시 버즈4 시리즈"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "상대방의 스마트폰 기종(아이폰/갤럭시)에 맞춰 선물하면 실용성 만점입니다"
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "만 원대｜갤럭시 버즈3 FE — 갤럭시 사용자에게 실용적인 무선이어폰 선물."
+       }
+      ],
+      "건강": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "만 원 안팎 | 갤럭시 버즈3 FE, 샤오미 스마트밴드 11 | 노이즈 캔슬링 기능이나 운동/수면 기록 관리가 가능함 | 갤럭시 사용자, 운동/건강 관리에 관심 있는 분"
+       }
+      ]
+     }
+    },
+    {
+     "name": "애플",
+     "also_called": [
+      "Apple AirPods 5",
+      "Apple AirPods Pro 3",
+      "Apple AirTag",
+      "Apple Watch SE 3",
+      "아이패드",
+      "애플 워치"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "만 원부터｜iPad — 영상 시청, 필기, 그림 그리기 등 활용도가 높은 큰 선물."
+       }
+      ]
+     }
+    },
+    {
+     "name": "소니",
+     "also_called": [
+      "소니 WH-1000XM6"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "프리미엄 헤드폰 (소니 WH-1000XM6 등)"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "음악 감상이 취미이거나 장거리 이동이 많은 학생/직장인에게 추천합니다. 뛰어난 노이즈 캔슬링 성능과 패셔너블한 디자인으로 최근 몇 년간 꾸준히 사랑받는 베스트셀러 아이템입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "JBL",
+     "also_called": [
+      "JBL Clip 5",
+      "JBL Flip 6",
+      "JBL GO 4"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "Samsung",
+     "also_called": [
+      "Samsung Galaxy Buds 4 Pro",
+      "Samsung Galaxy SmartTag2",
+      "Samsung Galaxy Watch series",
+      "Samsung Galaxy Watch9"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "Anker",
+     "also_called": [
+      "Anker Soundcore AeroClip"
+     ],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "Cyber-G Pocket",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Earfun Tune Pro",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Elgato Stream Deck Neo",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "LG 스탠바이미",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "Motorola Razr (2026)",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "패션을 중시하는 사람에게는 Motorola Razr 2026에 35개의 스와로브스키 크리스털을 더한 한정판이 눈길을 끕니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Nintendo",
+     "also_called": [
+      "Nintendo Switch",
+      "Switch 2"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "집에서 여가를 즐기는 것을 좋아하는 친구나 연인, 또는 아이가 있는 가정에 선물하면 센스 만점 소리를 들을 수 있는 기기입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "RayNeo GT MAX",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "RØDE Wireless Micro",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "스마트폰으로 영상을 찍는 사람에게는 RØDE Wireless Micro(무선 마이크 2개와 충전 케이스 포함, USB-C 방식)가 맞습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "UGREEN MagFlow Pro",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Xiaomi Smart Band 11",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "갤럭시북 5 프로 360",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "갤럭시워치 울트라",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "갤럭시워치7 44mm",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "갤럭시워치8 클래식",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "갤럭시탭 S10 FE",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "닌텐도 스위치2",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "드롱기",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "마샬 엠버튼 3",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "무아스 23W 플립스퀘어 3in1 무선충전 무드등",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "삼성",
+     "also_called": [
+      "삼성 오디세이 G5",
+      "삼성전자 65인치 LED 4K UHD TV LH65BEHHLGFXKR",
+      "삼성전자 삼성 포터블 외장SSD T9 파우치 포함"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "신지모루 65W GaN 멀티 충전기",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "아이코나 빈티지 전기토스터기 CTOV2003",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "아이코나 빈티지 전기토스터기 CTOV2003: 클래식하고 고급스러운 메탈 디자인의 드롱기 제품으로, 신혼부부나 홈카페를 즐기는 분의 집들이 선물로 인기가 높습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "에어팟",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "오디오테크니카",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "오브룸 테이블온 푸드워머",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "오아 렛츠플레이 무선 헤드폰",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "오아 렛츠플레이 무선 헤드폰: 베이지 톤의 미니멀한 접이식 디자인에 노이즈 캔슬링을 지원하여 가성비와 인테리어 소품 느낌을 동시에 챙길 수 있습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "하만카돈 루나2",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "캠핑이나 여행에서 스피커를 자주 쓸 사람에게는 하만카돈 루나2가 잘 맞아요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "휴플러스 무선 온열 눈마사지기",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "fashion-accessories-best-scarf-2",
+   "question": "선물하기 좋은 실크 스카프 브랜드 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "닥스",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "부담 없이 실용적으로 쓰길 원하면 닥스"
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "하나만 고르라면: 예산을 아끼고 실용성을 챙기려면 닥스"
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "부담 없이 실용적으로 쓰길 원하면 닥스"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "닥스: 3만 원대에서 구매 가능한 100% 실크 스카프로, 트렌디한 슬림 쉐입이 특징입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Hermès",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "에르메스 트윌리: 한 블로그는 실크 소재에 화려한 프린트가 돋보이고, 폭이 좁고 길어서 가방 손잡이나 머리에 묶기 등 활용도가 높다고 소개하고, 가격대는 있지만 특별한 날 선물로 "
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "에르메스 트윌리: 한 블로그는 실크 소재에 화려한 프린트가 돋보이고, 폭이 좁고 길어서 가방 손잡이나 머리에 묶기 등 활용도가 높다고 소개하고, 가격대는 있지만 특별한 날 선물로 "
+       }
+      ]
+     }
+    },
+    {
+     "name": "Burberry",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "버버리 쁘띠 실크 체크 여성스카프 방도 여자 데일리아이템 기념일명품선물"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Dior",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "디올: 가늘고 긴 형태의 미차 스카프가 있으며, 네이비나 그레이 같은 차분한 색상이 활용도가 높습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "루이까또즈",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "루이까또즈 실크 레테르 방도 스카프: 선물용으로도 훌륭하며, 고급스러운 패키지로 제공된다는 설명이 있습니다."
+       }
+      ],
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "루이까또즈 실크 레테르 방도 스카프: 선물용으로도 훌륭하며, 고급스러운 패키지로 제공된다는 설명이 있습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "헤지스",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "헤지스 쁘띠 사이즈나 정사각 스카프가 무난합니다"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "헤지스의 실크 100% 트윌리 제품은 확인 당시 약 3만 원대였고, 선물 포장 옵션도 있어 부담 없는 선물로 괜찮아요"
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "헤지스의 실크 100% 트윌리 제품은 확인 당시 약 3만 원대였고, 선물 포장 옵션도 있어 부담 없는 선물로 괜찮아요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Gucci",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "루이 비통",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "생럭슈",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 고급스러운 패키지와 감각적인 디자인으로 국내 선물용 스카프·주얼리 브랜드로 인기가 높습니다. 실크 스카프 외에도 스카프링 세트 구성이 잘 되어 있어 센스 있는 선물로 제격입"
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "생럭슈: 핸드드로잉 그래픽 패턴의 실크 스카프를 제작하는 한국 프리미엄 액세서리 브랜드입니다."
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "생럭슈 쁘띠 트윌리: 디자인 퀄리티 대비 가격이 합리적이라는 후기가 많습니다."
+       }
+      ],
+      "포장": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 고급스러운 패키지와 감각적인 디자인으로 국내 선물용 스카프·주얼리 브랜드로 인기가 높습니다. 실크 스카프 외에도 스카프링 세트 구성이 잘 되어 있어 센스 있는 선물로 제격입"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 고급스러운 패키지와 감각적인 디자인으로 국내 선물용 스카프·주얼리 브랜드로 인기가 높습니다. 실크 스카프 외에도 스카프링 세트 구성이 잘 되어 있어 센스 있는 선물로 제격입"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Chanel",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "Coach",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Helen Kaminski",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "헬렌카민스키: 선물포장 제품이 검색되는 브랜드입니다. 판매가 72,000원으로 나와 있었어요."
+       }
+      ]
+     }
+    },
+    {
+     "name": "JILLSTUART NEW YORK",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "Max Mara",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Tory Burch",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Wensli",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "마르자 쿠르키",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "몰린",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "블랭크인",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "세인트 메이",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "아크네 스튜디오",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "에스팀유",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "에트로",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "쟈딕앤볼테르",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "탠디",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "페라가모",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "펜디",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "food-makgeolli-best-general-4",
+   "question": "명절 선물로 좋은 전통주 세트 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "감홍로",
+     "also_called": [
+      "감홍로 화이트 선물 세트"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "국순당",
+     "also_called": [
+      "국순당 려 2013 本",
+      "국순당 법고창신 세트",
+      "국순당 사시통음주",
+      "백세고"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "국순당 '백세고'나 '법고창신 세트'처럼 도자기 디자인이나 전통 복원 콘셉트의 제품은 소장 가치가 있어 선물로 무난합니다"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "국순당 ‘법고창신’ | 전통주에 관심이 많고 특별한 이야깃거리도 좋아하는 분께 | 옛 술을 복원한 5종과 전용 도자기 잔으로 구성된 세트예요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "배상면주가",
+     "also_called": [
+      "배상면주가 느린마을 홍시과실주 세트",
+      "배상면주가 오매락 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "복순도가",
+     "also_called": [
+      "복순도가 빨간쌀 막걸리",
+      "복순도가 빨간쌀 막걸리 세트",
+      "복순도가 손막걸리 3병 세트",
+      "복순도가 손막걸리 935ml 3병 세트",
+      "복순도가 손막걸리 선물 세트"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "막걸리 (색다른 선택) | 복순도가 빨간쌀 막걸리 세트 | 톡 쏘는 탄산감이 있어 기름진 명절 음식과 잘 어울림 | 5만 원 이하"
+       }
+      ]
+     }
+    },
+    {
+     "name": "삼양춘",
+     "also_called": [
+      "삼양춘 2병 보자기 세트",
+      "삼양춘 3병 선물세트"
+     ],
+     "by": [
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "삼양춘 2병 보자기 세트 | 부담 없이 분위기 있는 선물을 하고 싶을 때 | 탁주와 청주 각 500ml, 36,500원."
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "삼양춘 3병 선물세트: 균형 잡힌 맛을 앞세운 세트로, 구성 조합을 고르거나 무난한 전통주 입문용 세트를 찾을 때 무난합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "오매락",
+     "also_called": [
+      "오매락 퍽",
+      "오매락퍽 선물 세트"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 황토로 구운 토기 안에 40도의 프리미엄 증류주가 담겨 있습니다. 술을 마시기 전 동봉된 나무 망치로 토기를 깨는 퍼포먼스가 있어 '한국형 세리머니주'로 불리며, 명절 가족"
+       }
+      ]
+     }
+    },
+    {
+     "name": "느린마을 약주",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "담솔+솔송주+녹파주 선물세트 (명인담은세트2호)",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "대몽재 1779",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "댄싱사이더",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 대봉감으로 빚은 홍시 과실주나 국산 사과를 베이스로 한 상큼한 수제 사이더(Cider) 세트는 전용잔이나 예쁜 패키지가 함께 구성되어 있어 캐주얼하면서도 센스 있는 선물로 "
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 대봉감으로 빚은 홍시 과실주나 국산 사과를 베이스로 한 상큼한 수제 사이더(Cider) 세트는 전용잔이나 예쁜 패키지가 함께 구성되어 있어 캐주얼하면서도 센스 있는 선물로 "
+       }
+      ]
+     }
+    },
+    {
+     "name": "려 (국순당 증류식 소주)",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "문배술",
+     "also_called": [
+      "문배술 40도",
+      "문배술 40도 특1호 세트",
+      "문배술 명작 세트",
+      "문배술 헤리티지 세트"
+     ],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "문배술 명작 세트 | 술을 즐기고, 격식 있는 선물을 원할 때 | 40도 500ml와 잔 2개 구성, 97,500원으로 확인됐어요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "문배주",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "민속주 안동소주 선물세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "박재서명인 '안동소주 부부탈 세트'",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "보해복분자주 드림세트",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "술샘 '그리움 감사블루 세트'",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "오미나라 고운달 오크 선물세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "오미로제",
+     "also_called": [
+      "오미로제 스파클링",
+      "오미로제 연"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 문경 오미자로 만든 프리미엄 스파클링 와인으로, 과거 국가 행사 만찬주로도 자주 쓰였습니다. 영롱한 붉은빛과 우수한 맛으로 여성분들이나 와인 애호가들에게 반응이 좋습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "이강주",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "일엽편주 약주",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "일품진로",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "전주 이강주 2병 세트",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "전통주애 선물세트 3호",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "조옥화 명인 안동소주 특3호",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "주류학개론 PICK - 익산 꿀고구마 소주 리40 + 리28 세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "지평소주 설 선물세트",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "지평소주 설 선물세트는 브랜드 고유의 미학을 담은 패키지에 지평소주 375ml 2병과 전용 소주잔 2개를 담은 구성으로..."
+       }
+      ]
+     }
+    },
+    {
+     "name": "청명주",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "풍정사계 춘하추동25도 4종 선물세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "프리미엄 솔송주 전용잔 패키지",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "한산소곡주",
+     "also_called": [
+      "한산소곡주 (18도)",
+      "한산소곡주 (감싸주는날 등 패키지)",
+      "한산소곡주 선물세트"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "약주/소곡주 (부담 적음) | 감싸주는날 한산소곡주 세트 | 단맛이 절제되어 있고 깔끔하며, 쌀의 고소함이 있음"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "food-spirits-best-gift",
+   "question": "선물용으로 좋은 위스키 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "로얄 살루트 21년",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 영국 왕실의 보석함에서 영감을 받은 도자기 병(파란색, 초록색, 붉은색 등)에 담겨 나오는 럭셔리 위스키입니다."
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "격식 있는 선물이라면 로얄살루트 21년이 무난한 선택이에요"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "로얄살루트 21년: 왕실 기념 위스키라 특별한 느낌을 줍니다. 20만 원대 초중반입니다."
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "격식 있는 선물이라면 로얄살루트 21년이 무난한 선택이에요"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "선물의 격식과 포장을 중시하면 로얄살루트 21년을 고르겠어요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "발베니",
+     "also_called": [
+      "발베니 더블우드 12년"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 꿀, 바닐라, 견과류의 고소함과 달콤함이 조화로운 최고의 싱글몰트 위스키 중 하나입니다."
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "꿀·바닐라처럼 부드럽고 달콤한 인상이라 위스키를 즐기는 분께 두루 무난해요. 최근 국내 판매가는 약 9만 8천 원대가 확인됩니다. (dailyshot.co)"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 이유: 위스키 애호가들 사이에서도 항상 호평받는 스테디셀러이며, 구하기가 까다로운 편이라 선물용으로 주면 센스 있다는 소리를 듣기 좋습니다."
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 이유: 위스키 애호가들 사이에서도 항상 호평받는 스테디셀러이며, 구하기가 까다로운 편이라 선물용으로 주면 센스 있다는 소리를 듣기 좋습니다."
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "꿀·바닐라처럼 부드럽고 달콤한 인상이라 위스키를 즐기는 분께 두루 무난해요. 최근 국내 판매가는 약 9만 8천 원대가 확인됩니다. (dailyshot.co)"
+       }
+      ]
+     }
+    },
+    {
+     "name": "조니 워커 블루 라벨",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "조니워커",
+     "also_called": [
+      "조니워커 18년",
+      "조니워커 골드 리저브",
+      "조니워커 그린라벨",
+      "조니워커 블랙 라벨",
+      "조니워커 블랙 라벨 글라스 패키지"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 이유: 푸른색 보틀의 고급스러운 패키지 덕분에 개봉 전부터 시각적인 만족감이 크고, 기업 행이나 중장년층 선물로 압도적인 지지를 받습니다."
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "예산을 높여 특별한 선물을 하고 싶을 때 고려할 만해요. 브랜드 인지도와 고급스러운 이미지가 강한 편입니다. (johnniewalker.com)"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "조니워커 블랙 라벨 글라스 패키지: 코스트코 추석 세트 기준 44,490원이며, 전용 하이볼 글라스가 포함되어 실속이 뛰어나다는 점이 장점입니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "예산을 높여 특별한 선물을 하고 싶을 때 고려할 만해요. 브랜드 인지도와 고급스러운 이미지가 강한 편입니다. (johnniewalker.com)"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 이유: 블렌디드 위스키 중에서도 복합적인 풍미가 뛰어나 '위스키 좀 아는 사람들'에게 특히 평이 좋습니다."
+       }
+      ],
+      "포장": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 이유: 푸른색 보틀의 고급스러운 패키지 덕분에 개봉 전부터 시각적인 만족감이 크고, 기업 행이나 중장년층 선물로 압도적인 지지를 받습니다."
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "예산을 높여 특별한 선물을 하고 싶을 때 고려할 만해요. 브랜드 인지도와 고급스러운 이미지가 강한 편입니다. (johnniewalker.com)"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
+       }
+      ]
+     }
+    },
+    {
+     "name": "글렌피딕",
+     "also_called": [
+      "글렌피딕 12년",
+      "글렌피딕 15년",
+      "글렌피딕 21년"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "맛·향": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "글렌피딕 12년: 브랜드 인지도와 안정적인 맛을 모두 갖춰 첫 위스키 선물로 추천할 만하다는 평가가 많습니다. 과일 향과 꿀, 바닐라 풍미가 부드러운 편입니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "글렌피딕 15년 솔레라: 40% 도수에 꿀·바닐라·말린 과일 풍미가 부드러워, 취향을 모를 때 가장 안전한 선택지로 꼽힙니다."
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "글렌피딕 12년: 브랜드 인지도와 안정적인 맛을 모두 갖춰 첫 위스키 선물로 추천할 만하다는 평가가 많습니다. 과일 향과 꿀, 바닐라 풍미가 부드러운 편입니다."
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "글렌피딕 15년 솔레라: 40% 도수에 꿀·바닐라·말린 과일 풍미가 부드러워, 취향을 모를 때 가장 안전한 선택지로 꼽힙니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Ballantine's 21 Year Old",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "글렌알라키 12",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "맛·향": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "글렌알라키 12년: 46% 도수로 건포도와 꿀, 다크 초콜릿처럼 진하고 달콤한 맛이 특징이라 위스키를 제법 즐기는 친구에게 맞습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "맥켈란 12년 더블캐스크",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "탈리스커 10년",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "맛·향": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "탈리스커 10년: 바다의 짠 내음과 묵직한 피트 스모크, 후추처럼 알싸한 풍미가 특징입니다. 스모키한 위스키를 좋아하는 사람이라면 확실히 반응이 좋을 겁니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Chivas Regal 12",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Glencairn 4-pack 잔 세트",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "위스키 자체 대신 Glencairn 4-pack 잔 세트와 실리콘 얼음 틀 조합처럼 실용적인 액세서리를 곁들이는 것도 방법입니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "Lagavulin 16년",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Monkey Shoulder",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 유명 싱글몰트 원액들을 섞어 만든 '블렌디드 몰트' 위스키입니다."
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 이유: 달콤한 바닐라 향과 부드러운 맛 덕분에 하이볼이나 온더락으로 마시기 아주 좋아 젊은 층이나 입문자들에게 호불호가 갈리지 않습니다."
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 이유: 달콤한 바닐라 향과 부드러운 맛 덕분에 하이볼이나 온더락으로 마시기 아주 좋아 젊은 층이나 입문자들에게 호불호가 갈리지 않습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Russell's Reserve 10년",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "SEINE PARIS 크리스탈 글라스 NO.5 텀블러 글라스 2P세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Wild Turkey 101",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "글랜캐런",
+     "also_called": [
+      "글랜캐런 글라스 위스키잔 크리스탈 컷 글렌캐런잔 집들이 선물",
+      "글랜캐런 위스키잔 글라스 크리스탈 컷 글렌캐런잔 선물세트"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "글렌모랑지 오리지널 10년",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "글렌모렌지 오리지널 12년",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "글렌캐런 글래스(STD) 12간지 컬렉션",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "[[한정판]글렌캐런 글래스(STD) 12간지 컬렉션-이니셜 각인 집들이선물 주문제작 굿즈](https://product.shopping.naver.com/inflow/outlink"
+       }
+      ]
+     }
+    },
+    {
+     "name": "달모어 12년",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "맛·향": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "달모어 12년: 은빛 수사슴 엠블럼 덕분에 첫인상이 강하고, 오렌지·다크 초콜릿·바닐라 계열의 풍미가 깔끔합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "러셀 리저브 싱글 배럴",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "러셀 리저브 싱글배럴: 55% 도수에 바닐라·캐러멜·오크가 뚜렷해 버번이나 고도수를 좋아하는 상대에게 기억에 남는 선택입니다 ."
+       }
+      ]
+     }
+    },
+    {
+     "name": "맥캘란",
+     "also_called": [
+      "The Macallan 12",
+      "The Macallan 18 Year Old Double Cask",
+      "맥캘란 18년 셰리 오크"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "발렌타인",
+     "also_called": [
+      "발렌타인 12년",
+      "발렌타인 17년"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 오랜 역사와 전통을 가진 프리미엄 블렌디드 위스키의 대명사입니다."
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "받는 분이 평소 소주나 맥주를 즐기신다면 👉 부드러운 목넘김의 글렌모렌지나 발렌타인 계열"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "입문자/무난함 | 시바스 리갈 12년, 발렌타인 12년 | 부드럽고 균형 잡힌 맛, 대중적 인지도 | 위스키를 처음 접하는 분"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "입문자/무난함 | 시바스 리갈 12년, 발렌타인 12년 | 부드럽고 균형 잡힌 맛, 대중적 인지도 | 위스키를 처음 접하는 분"
+       }
+      ]
+     }
+    },
+    {
+     "name": "아드벡 10년",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "오반 14년",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "오반 14년: 유명한 위스키를 웬만큼 마셔본 사람에게 조금 덜 뻔한 선택지로 권할 만합니다. 약 11만~15만 원대입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "이시즈카",
+     "also_called": [
+      "이시즈카 스템 소주잔",
+      "이시즈카 스템 소주잔 68ml / 위스키 사케 잔 집들이선물"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "잭 다니엘스 올 블랙",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "제임슨 스탠다드",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "제임슨 등 부담 없이 즐길 수 있는 제품들이 있습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "카발란 솔리스트 비노 바리끄",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "쿠플라트 변색 변온 위스키잔",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "하이트 진로 골드 황동잔",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "food-tea-best-gift-set",
+   "question": "고급스러운 티 선물세트 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "오설록",
+     "also_called": [
+      "Osulloc",
+      "오설록 마스터즈 세트 4종 160g",
+      "오설록 일로향",
+      "오설록 티 베리에이션 30 선물세트",
+      "오설록 티 에디션 스페셜",
+      "오설록 티 에디션 허브 가든"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "오설록 등 국내 프리미엄 티 세트"
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "가장 무난한 고급 선물 — 오설록 티 에디션 헤리티지"
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "오설록 티 베리에이션 30은 제주 차 브랜드의 깔끔하고 고급스러운 패키지에 여러 가지 차를 담아 취향에 따라 골라 마실 수 있다는 장점이 있습니다"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "구성 및 특징: 오설록의 시그니처 무카페인 허브티 6종이 각 4개씩 깔끔한 기프트 박스에 구성되어 있습니다"
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "오설록 티 베리에이션 30은 제주 차 브랜드의 깔끔하고 고급스러운 패키지에 여러 가지 차를 담아 취향에 따라 골라 마실 수 있다는 장점이 있습니다"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "가장 무난한 고급 선물 — 오설록 티 에디션 헤리티지"
+       }
+      ]
+     }
+    },
+    {
+     "name": "TWG",
+     "also_called": [
+      "TWG 1837 블랙 티",
+      "TWG Tea 버라이어티 세트",
+      "TWG 그랜드 티 테이스터 컬렉션",
+      "TWG 그랜드 티 테이스터 티백 컬렉션",
+      "TWG 기프트 세트",
+      "TWG 인스퍼레이션 기프트 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "포장과 브랜드 존재감 — TWG 인스퍼레이션 기프트 세트"
+       }
+      ]
+     }
+    },
+    {
+     "name": "스미스티",
+     "also_called": [
+      "스미스티 시그니처 36",
+      "스미스티 시그니처 선물세트",
+      "스미스티 어소트먼트 그린 세트",
+      "스미스티 어소트먼트 블랙 세트",
+      "스미스티 티&머그 세트"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "로얄오차드",
+     "also_called": [
+      "로얄오차드 버라이어티10",
+      "로얄오차드 스페셜에디션20",
+      "로얄오차드 프리미엄 티팟 선물세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "로얄오차드 12티백과 허브티 3틴, 두 개의 텀블러로 구성된 프리미엄 세트입니다"
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "로얄오차드 버라이어티10은 10가지 종류가 포함되어 있어 다양한 차를 경험하고 싶은 분이나 고급스러운 생일 선물로 적합합니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "타바론",
+     "also_called": [
+      "타바론 우드 박스 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "타바론 티 12종 24티백이 근사한 우드 박스에 담겨 있습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "티포르테",
+     "also_called": [
+      "티 포르테 르주브네이션 기프트 세트",
+      "티 포르테 솔스티스 기프트 세트",
+      "티 포르테 프레젠테이션 박스"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "솔스티스 기프트 세트는 고급스러운 차 세트 이미지이고 판매가는 156,200원입니다. 르주브네이션 기프트 세트는 특별한 날을 위한 힐링 티 선물로 판매가가 125,900원입니다. "
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "솔스티스 기프트 세트는 고급스러운 차 세트 이미지이고 판매가는 156,200원입니다. 르주브네이션 기프트 세트는 특별한 날을 위한 힐링 티 선물로 판매가가 125,900원입니다. "
+       }
+      ]
+     }
+    },
+    {
+     "name": "T12",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "T6",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "버라이어티 T세트",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "스티븐 스미스 티메이커",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "쌍계명차",
+     "also_called": [
+      "쌍계명차 마스터셀렉션 T90",
+      "쌍계명차 마스터클래스 프리미엄 전통차 선물세트 (8종)",
+      "쌍계명차 큐브우드 16P",
+      "쌍계명차 티 버라이어티 세트",
+      "쌍계명차 프리미엄 오마주 티 마스터 60티백 차선물세트 우전 홍차 전통차"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "쌍계명차 프리미엄 오마주 티 마스터 선물세트를 추천해요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "티트라",
+     "also_called": [
+      "티트라 블렌딩 컬렉션",
+      "티트라 아뜰리에 컬렉션"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "포이티 플라워티북 7종 꽃차 선물세트 보자기 노리개 포장",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "포트넘",
+     "also_called": [
+      "포트넘 앤 메이슨 로열 블렌드",
+      "포트넘 앤 메이슨 애프터눈 블렌드 틴 캐디 (250g)",
+      "포트넘 앤 메이슨 클래식 티 백 시기에스"
+     ],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "포트넘앤메이슨 티 앤 비스킷 선물세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "폰티 시그니처 3종 기프트 세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "폰티 시그니처 3종 기프트 세트는 국제 허벌리스트가 설계했으며, 허브 본연의 맛과 향에 집중하고 패키지가 고급스럽습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "프레즌테이션 티 테이스팅",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "food-wine-best-wine-gift",
+   "question": "부모님 선물용 와인 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "모에 샹동 임페리얼",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "몬테스 알파 카베르네 소비뇽",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "1865 까베르네 소비뇽",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Josh Cellars Cabernet Sauvignon",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "그랜드 토카이 토카이 에데스 사모로드니",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "맛·향": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "와인을 잘 모르시거나 단맛을 좋아하신다면 그랜드 토카이 토카이 에데스 사모로드니도 3만 1천 원으로, 달콤한 디저트 와인이에요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "꼬주 뒤 론",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "돈나푸가타 벨아사이",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "부모님·명절 와인 선물 추천 | 설날·추석·생신·상견례에 실패 없는 와인 9선"
+       }
+      ]
+     }
+    },
+    {
+     "name": "돔 페리스",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "로버트 몬다비",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "루체 (와인)",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "루체: 이탈리아 명가 프레스코발디와 로버트 몬다비의 협업으로 알려진 와인으로, '빛'이라는 이름의 상징성 덕분에 격식 있는 선물로 자주 거론됩니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "마르 데 프라데스 알바리노 아틀란티코",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "마르껫 데 리스칼",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "마르껫 데 리스칼: 국내에서도 인지도가 높은 스페인 레드 와인 계열로, 구운 고기나 한식 반찬과 곁들이기 무난합니다."
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "마르껫 데 리스칼: 국내에서도 인지도가 높은 스페인 레드 와인 계열로, 구운 고기나 한식 반찬과 곁들이기 무난합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "마크 크레덴바이스 크레망 달자스",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "무가 레세르바",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "좀 더 격식 있게 · 무가 레세르바"
+       }
+      ]
+     }
+    },
+    {
+     "name": "바롱 드 로칠드 사가 알 뽀이약",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "베라몬테 레세르바 카버네 소비뇽",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "벨라비스타 프란치아코르타 알마 그랑 퀴베",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "빌라 마리아",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "샤또 샤스 스플린",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "샤또네프 뒤 파프",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "격식 있는 선물로는 보르도 그랑크뤼 계열이나 샤또네프 뒤 파프와 같은 이름값 있는 클래식 와인이 추천됩니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "알타비스타",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "앙드레 클루에",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "오린 스위프트",
+     "also_called": [
+      "오린 스위프트 앱스트랙트 2023"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "이스까이",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "조쉬 셀러 노스코스트 리저브 까베르네 소비뇽",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "치안티 클라시코 리제르바",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "칼레라 센트럴 코스트 피노 누아",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "케이머스",
+     "also_called": [
+      "케이머스 나파 밸리 카베르네 소비뇽"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "트리벤토",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "파이퍼 하이직",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "프레스코발디",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "한산소곡주 (감싸주는날 등 패키지)",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "health-best-general-4",
+   "question": "부모님 건강 선물로 인기 많은 제품 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "오므론 HEM-7156T",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "실용성 우선 — 오므론 HEM-7156T 상완식 혈압계"
+       }
+      ]
+     }
+    },
+    {
+     "name": "정관장",
+     "also_called": [
+      "정관장 (KGC인삼공사 브랜드)",
+      "정관장 에브리타임",
+      "정관장 에브리타임 리미티드",
+      "정관장 에브리타임 샷",
+      "정관장 에브리타임 소프트",
+      "정관장 홍삼정 에브리타임 밸런스 30포"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "홍삼: 여러 추천 글에서 정관장 제품이 대표 선물로 꼽혀요"
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "격식 있는 선물 — 정관장 에브리타임 리미티드"
+       }
+      ]
+     }
+    },
+    {
+     "name": "164 루테인지아잔틴 에이엑스 GR",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "고려은단",
+     "also_called": [
+      "고려은단 '루테인 지아잔틴 아스타잔틴'",
+      "고려은단 관절 올케어 콘드로이친·MSM·NAG 30포",
+      "고려은단 식물성 퓨어 알티지 오메가3",
+      "고려은단 퓨어 밀크씨슬",
+      "고려은단 프로바이오틱스 유산균 스페셜핏"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "건강": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "간 건강을 위한 고려은단 밀크씨슬을 추천해요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "뉴트리원라이프 올인원 영양제 MVPO 4in1",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "건강": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "뉴트리원라이프 올인원 영양제 MVPO 4in1: 여러 통을 챙겨 드시기 번거로워하는 부모님께 맞추기 좋은 복합 구성으로, 뉴트리원 선물용 영양제 추천 페이지 에서도 대표 품목으로 "
+       }
+      ]
+     }
+    },
+    {
+     "name": "락토핏 골드",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "부담 적은 일상용 — 종근당건강 락토핏 골드"
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "부담 적은 일상용 — 종근당건강 락토핏 골드"
+       }
+      ],
+      "건강": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "부담 적은 일상용 — 종근당건강 락토핏 골드"
+       }
+      ]
+     }
+    },
+    {
+     "name": "바른삼연구소 산양삼 장뇌삼",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "바른삼연구소 산양삼 장뇌삼 : 격식 있는 자리나 전통 원료 선물을 원할 때 선택지로 꼽혀요."
+       }
+      ]
+     }
+    },
+    {
+     "name": "브루아오로 엑스트라버진 올리브오일",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "브루아오로 엑스트라버진 올리브오일: 스페인산 유기농 원료와 올레오칸탈 함량을 앞세운 제품으로, 공복 섭취나 레몬즙 조합 등 활용도가 높아요 (실용적인 선물 후기 )."
+       }
+      ]
+     }
+    },
+    {
+     "name": "비비랩 유기농 올리브레몬 듀얼샷 선물세트",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "비비랩 유기농 올리브레몬 듀얼샷 선물세트: 스틱 형태로 소분돼 있어 계량 없이 간편하게 챙기기 좋아요."
+       }
+      ]
+     }
+    },
+    {
+     "name": "삼성 갤럭시워치 FE",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "서울대 위바이옴 두뇌엔 닥터PS 맥스플러스 포스파티딜세린 분말",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "세노비스 마그네슘",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "아임비타 이뮨샷",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {
+      "건강": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "종합 영양 보충을 위한 아임비타 이뮨샷"
+       }
+      ]
+     }
+    },
+    {
+     "name": "원스데일리 실버 50대 플러스",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "종근당건강 아임비타 멀티비타민 이뮨샷",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "주영엔에스",
+     "also_called": [
+      "주영엔에스 관절엔 콘드로이친",
+      "주영엔에스 관절엔 콘드로이친 1200 소연골 유래",
+      "주영엔에스 뼈엔 엠비피"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "건강": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "뼈 건강을 위한 주영엔에스 뼈엔 엠비피"
+       }
+      ]
+     }
+    },
+    {
+     "name": "커클랜드 성인 멀티비타민 젤리 구미",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "커클랜드 성인 멀티비타민 젤리 구미: 알약 목넘김이 힘들거나 복용을 자주 빼먹는 분들에게 부담이 적다는 후기가 많아요 (내돈내산 사용 후기 )."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "slug": "home-bedding-transactional-towel",
+   "question": "집들이 선물용 수건 세트 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "송월타월",
+     "also_called": [
+      "송월타올",
+      "송월타올 200g 코마사 수건 세트",
+      "송월타올 코마사 200G 고중량 호텔 수건 컬러팝 5장 세트 집들이 선물",
+      "송월타월 30수 170g 4장",
+      "송월타월 뱀부무지 200g 4장",
+      "송월타월 집들이 스마일 타월 3입 선물세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "기라로쉬",
+     "also_called": [
+      "기라로쉬 40수 베이지 세트",
+      "기라로쉬 고급 뱀부타올 4매 세트",
+      "기라로쉬 고급 뱀부타올 체크 스트라이프 집들이 기념 답례품수건 4매세트",
+      "기라로쉬 수피마 호텔타올 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "기라로쉬 40수 베이지 세트 또는 프리미엄 3P 박스: 코마사 40수 이상의 고급 원단을 사용하며, 디자인과 촉감이 모두 고급스럽습니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "기라로쉬 수피마 180g 호텔타올 세트: 30수 면 100% 호텔 타올 콘셉트로 흡수력과 무난한 고급감을 노릴 때 선택하기 좋아요 (기라로쉬 후기 )."
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "기라로쉬 수피마 180g 호텔타올 세트: 30수 면 100% 호텔 타올 콘셉트로 흡수력과 무난한 고급감을 노릴 때 선택하기 좋아요 (기라로쉬 후기 )."
+       }
+      ]
+     }
+    },
+    {
+     "name": "테리파머",
+     "also_called": [
+      "테리파머 10장 세트",
+      "테리파머 160g 호텔수건 10장 세트",
+      "테리파머 170g 호텔수건 10장 고급 수건 세트",
+      "테리파머 핀스트라이프 5장 세트",
+      "테리파머 호텔수건 200g 세트",
+      "테리파머 호텔수건 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "테리파머 10장 세트: 170g~200g 고중량 호텔수건으로, 부드러운 촉감과 흡수력으로 유명합니다. 리본 포장된 10장 구성이라 집들이, 신혼부부 선물에 잘 맞는다는 소개가 있습"
+       },
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천 제품: 테리파머 고중량 호텔수건 세트"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "테리파머 10장 세트: 170g~200g 고중량 호텔수건으로, 부드러운 촉감과 흡수력으로 유명합니다. 리본 포장된 10장 구성이라 집들이, 신혼부부 선물에 잘 맞는다는 소개가 있습"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "테리파머 10장 세트: 170g~200g 고중량 호텔수건으로, 부드러운 촉감과 흡수력으로 유명합니다. 리본 포장된 10장 구성이라 집들이, 신혼부부 선물에 잘 맞는다는 소개가 있습"
+       }
+      ]
+     }
+    },
+    {
+     "name": "송월",
+     "also_called": [
+      "송월 솔리드 혼방무지 5매 세트",
+      "송월 원퍼센테이지 아보카도 4매",
+      "송월 코마사 40수 호텔타올 세트",
+      "송월 호텔컬렉션 220g 5장"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: \"수건은 역시 송월\"이라는 말이 있을 정도로 내구성이 검증된 브랜드입니다"
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: \"수건은 역시 송월\"이라는 말이 있을 정도로 내구성이 검증된 브랜드입니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "코토나",
+     "also_called": [
+      "코토나 수건세트",
+      "코토나 핸드타월 3+2 세트",
+      "코토나 홈바디 타월"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "코토나 타월 핸드타월 세트 선물포장 집들이 선물 핸드타월 1P 200g, 기프트 세트, 3+2장"
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "코토나 홈바디 타월 | 순면 100%, 호텔 수건처럼 도톰하고 부드러움 | 5종 타월 세트 | 부담스럽지 않으면서도 감각적인 선물을 찾는 분"
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "코토나 홈바디 타월 | 순면 100%, 호텔 수건처럼 도톰하고 부드러움 | 5종 타월 세트 | 부담스럽지 않으면서도 감각적인 선물을 찾는 분"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "코토나 홈바디 타월 | 순면 100%, 호텔 수건처럼 도톰하고 부드러움 | 5종 타월 세트 | 부담스럽지 않으면서도 감각적인 선물을 찾는 분"
+       }
+      ]
+     }
+    },
+    {
+     "name": "크로커다일",
+     "also_called": [
+      "크로커다일 워너비 3종 세트",
+      "크로커다일 워너비 호텔수건 선물세트",
+      "크로커다일 팔레트 수건 5장 선물세트",
+      "크로커다일 팔레트 호텔수건 40수 세트"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "LUNOO",
+     "also_called": [
+      "LUNOO 40수 오코텍스 인증 수건",
+      "LUNOO 40수 타월"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "LUNOO 40수 오코텍스 인증 수건: 9,800원에 오코텍스 인증 40수 프리미엄 제품으로, 민감한 피부를 가진 분에게도 무난하다는 소개가 있습니다."
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "LUNOO 40수 오코텍스 인증 수건: 9,800원에 오코텍스 인증 40수 프리미엄 제품으로, 민감한 피부를 가진 분에게도 무난하다는 소개가 있습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "TWB (The Towel Brotherhood)",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "더착한 수건 5장 세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "더클린 3매 세트",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "디어리얼",
+     "also_called": [
+      "디어리얼 디어룰즈 2장 세트",
+      "디어리얼 밀크티 4장 세트",
+      "디어리얼 밀크티 먼지없는 고급 호텔 수건 타올 집들이선물 세트 스트라이프 체크 4P N배송"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "라라센트 누베라 뱀부타올 세트",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "라라센트 누베라 뱀부타올 세트: 대나무(밤부) 60%·코튼 40% 혼방으로 부드러운 촉감을 강조해 신혼집이나 감성 인테리어 집들이에 어울려요 (네이버 블로그 후기 )."
+       }
+      ]
+     }
+    },
+    {
+     "name": "라우디 40수 수건세트 4종 (페이스 2 + 미니 2)",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "리락쿠마 세면타월 3장",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "모누그램",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "모모리에 x 유시은 호텔 수건 10개입",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "모모리에 x 유시은 호텔 수건 10개입: 고급 라인으로 75,700원대 가격입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "얀 다이드 듀오 세트",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "연화삼월 40수 10장 세트",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "연화삼월 40수 10장 세트: 10장 구성으로 집들이 선물이나 대량 구매 시에도 부담이 적어요."
+       }
+      ]
+     }
+    },
+    {
+     "name": "이마바리 타월",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "이마바리 타월 | 일본산, 흡수력과 부드러움이 우수함 | 1장당 약 112g \\~ 124g, 2장/5장 세트 | 고급스럽고 전통적인 선물을 선호하는 분"
+       }
+      ]
+     }
+    },
+    {
+     "name": "캘리코튼 수피마 타월",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "캘리코튼 수피마 타월 | 최고급 수피마 코튼 원사 사용, 먼지 날림 적음 | 1장당 200g, 5장 세트 등 | 고급스러움과 실용성을 중시하는 분"
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "캘리코튼 수피마 타월 | 최고급 수피마 코튼 원사 사용, 먼지 날림 적음 | 1장당 200g, 5장 세트 등 | 고급스러움과 실용성을 중시하는 분"
+       }
+      ]
+     }
+    },
+    {
+     "name": "코튼클라우드",
+     "also_called": [
+      "코튼클라우드 에어코튼 40수 코마사 200g 고중량 호텔 수건 10장 세트",
+      "코튼클라우드 에어코튼 40수 코마사 220g 호텔 수건 고중량 타올 선물 5장 세트"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "코튼클라우드 에어코튼 40수 코마사 200g 고중량 호텔 수건 타올 10장 세트"
+       }
+      ]
+     }
+    },
+    {
+     "name": "클라우망 익스클루시브 에디션 고급 호텔 수건 선물 세트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "클라우망1981",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "클라우망1981 | 40수 콤팩트코마사, 고중량, 디자인 다양 | 1장당 200g, 3P 또는 3장 세트 | 디자인과 실용성을 모두 고려하는 분"
+       }
+      ]
+     }
+    },
+    {
+     "name": "파브리카 사하라 패턴 타올 세트",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "home-decor-transactional-objet-vase",
+   "question": "집들이 선물용 인테리어 소품 브랜드 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "Ilkwang Lighting",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "일광전구(IK LAMP): 1962년부터 조명과 전구를 생산해 온 국내 브랜드로, 합리적인 가격의 조명을 찾는 분께 좋습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Lexon",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "렉슨(Lexon): 휴대용 포터블 조명 라인이 대표적이라 협탁이나 식탁, 서재 등 어디에 두어도 활용도가 높습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "AGO Lighting",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 감각적이고 유니크한 디자인으로 주목받고 있는 국내 라이팅 & 디자인 브랜드입니다. 현대적인 인테리어를 좋아하는 친구에게 선물하기 좋습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Hetras",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 대용량 가성비와 고급스러운 유선형 도자기 실루엣을 동시에 잡은 디퓨저 브랜드입니다."
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 대용량 가성비와 고급스러운 유선형 도자기 실루엣을 동시에 잡은 디퓨저 브랜드입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Liminsys",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Marshall",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Nohainmal",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Q.E.D",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Trudon",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "감성 소품 | 트루동 | 프랑스 캔들 브랜드로, 캔들을 켜지 않고 두어도 고급스러운 분위기를 연출할 수 있습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "광주요",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 한국적인 미를 현대적으로 재해석한 프리미엄 도자기 브랜드입니다. 최근 젊은 층을 겨냥한 캐주얼 라인과 트렌디한 컬러 제품이 많이 나오고 있습니다."
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 한국적인 미를 현대적으로 재해석한 프리미엄 도자기 브랜드입니다. 최근 젊은 층을 겨냥한 캐주얼 라인과 트렌디한 컬러 제품이 많이 나오고 있습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "그랑핸드",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 시그니처 캔버스 백에 원하는 문구를 스탬핑해 주는 커스텀 서비스로 유명한 향기 브랜드입니다."
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천템: 멀티 퍼퓸(사계절 탈취 및 방향제 겸용)이나 디퓨저. 집 안을 좋은 향기로 채워주는 센스 있는 선물로 제격이며, 가격대도 부담없습니다."
+       }
+      ],
+      "맛·향": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천템: 멀티 퍼퓸(사계절 탈취 및 방향제 겸용)이나 디퓨저. 집 안을 좋은 향기로 채워주는 센스 있는 선물로 제격이며, 가격대도 부담없습니다."
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "추천템: 멀티 퍼퓸(사계절 탈취 및 방향제 겸용)이나 디퓨저. 집 안을 좋은 향기로 채워주는 센스 있는 선물로 제격이며, 가격대도 부담없습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "더바운드",
+     "also_called": [
+      "더 바운드(THE BOUND)",
+      "더바운드 (홈 데코 브랜드)"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "더바운드(THE BOUND): 디자인이 독특한 쿠션으로 알려져 있습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "데코뷰",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "데코뷰: 티슈 케이스 같은 소소한 패브릭·리빙 아이템이 많아 부담 없는 가격대로 고르기 편합니다."
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "데코뷰: 티슈 케이스 같은 소소한 패브릭·리빙 아이템이 많아 부담 없는 가격대로 고르기 편합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "디브스튜디오",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "디얼",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "딥티크",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "로즐린",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "루이스폴센",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "르웨이",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "리콜렉트",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "베짓",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "아이 발달": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "베짓의 교육용 벽시계"
+       }
+      ]
+     }
+    },
+    {
+     "name": "브라운",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "브라운(Braun): 군더더기 없는 미니멀한 디자인의 벽시계·탁상시계가 유명해 거실이나 작업실 선물로 잘 어울립니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "브랜드엘",
+     "also_called": [
+      "브랜드엘 (조명 브랜드)"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "빌레로이앤보흐",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "스내피커들",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "아르테미데",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "아카이버",
+     "also_called": [
+      "아카이버 (Archiver)"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "에그보이",
+     "also_called": [
+      "에그보이 (Eggboy)"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "오덴세",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "오덴세 — 가장 무난한 선택"
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "하나만 고른다면: 상대 취향을 잘 모를 땐 오덴세의 실용적인 식기"
+       }
+      ]
+     }
+    },
+    {
+     "name": "오로드",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "위스키잔: 오로드(OLOD)는 유리컵을 중심으로 프리미엄 위스키잔을 감도 있게 제작하며, 이니셜 각인도 가능합니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "오토토",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "웜그레이테일",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "웜그레이테일(Warmgrey Tail): 일러스트 감성이 담긴 핸드타월 등 실용성과 소품미를 함께 챙기기 좋습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "이도도자기",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "이도도자기 — 조금 더 정성스러운 선물"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "특별한 선물을 원하면 이도도자기를 먼저 보세요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "이딸라",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "이름값": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "이딸라 가스테헬미 글라스: 이슬방울 패턴으로 유명한 스테디셀러라 물을 마셔도 예쁘고, 4만 원대입니다."
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "식탁에 색감과 개성을 더하는 디자인이라, 받는 분이 홈카페나 테이블웨어를 좋아한다면 잘 어울려요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "이솝",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "자라홈",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "자페라노",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "퀄리",
+     "also_called": [
+      "퀄리 (리빙 소품 브랜드)"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "크로우캐년",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "파르베샵",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "폴라앳홈",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "폴라앳홈 — 발랄하고 개성 있는 식기"
+       }
+      ]
+     }
+    },
+    {
+     "name": "프린트 베이커리",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "피콕 서울",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "피콕 서울(Peacock Seoul): 스테인리스·유리 중심의 개성 있는 소품이나 테이블류를 찾는 취향 저격용 브랜드입니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "핀카",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "헤이",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "헤이 포터블 조명: 10만 원 내외로도 감각적인 선택이 가능하다고 소개되어 있습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "호야 (조명 시리즈)",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "호텔파리칠",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "희녹",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "jewelry-pieces-make-gifts-ko",
+   "question": "선물하기 좋은 주얼리는?",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "디디에두보",
+     "also_called": [
+      "Didier Dubot",
+      "디디에두보 미스두 더블 디 목걸이"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "티파니",
+     "also_called": [
+      "티파니 스마일 펜던트"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "티파니앤코 (Tiffany & Co.): 'T 스마일' 목걸이나 '하트 태그' 등 깔끔하면서도 호불호 없는 모던한 디자인이 많습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "까르띠에",
+     "also_called": [
+      "Cartier",
+      "까르띠에 러브 브레이슬릿",
+      "러브 (LOVE) 컬렉션"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "반클리프아펠",
+     "also_called": [
+      "반클리프 아펠 빈티지 알함브라 (팔찌)",
+      "알함브라 컬렉션"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "불가리",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "불가리 등 스테디셀러 라인은 유행을 덜 타지만"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "불가리 등 스테디셀러 라인은 유행을 덜 타지만"
+       }
+      ]
+     }
+    },
+    {
+     "name": "스와로브스키",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "스와로브스키 (Swarovski): 반짝이는 크리스탈 장식으로 화려하면서도 가격 부담이 적어 가벼운 생일이나 연말 선물로 무난합니다."
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "스와로브스키 (Swarovski): 반짝이는 크리스탈 장식으로 화려하면서도 가격 부담이 적어 가벼운 생일이나 연말 선물로 무난합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "스톤헨지",
+     "also_called": [
+      "Stone Henge",
+      "스톤헨지 실버 행성 목걸이 SC1780E N배송",
+      "유락 네크리스"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "J.Estina",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "Lloyd",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "OST",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {
+      "무난함": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "OST: 국내 대중적인 주얼리 브랜드로"
+       }
+      ]
+     }
+    },
+    {
+     "name": "T스마일",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "가네시 18K 시그니처클래식3 목걸이",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "골드앤디어 물방울 귀걸이",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "골드앤디어 물방울 귀걸이는 원터치형 링으로, 귀걸이를 자주 착용하는 분에게 실용적인 선택이에요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "디어링 탄생석 반지",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "디올",
+     "also_called": [
+      "Dior",
+      "디올 Petit CD 목걸이",
+      "디올 목걸이"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "마스미아 눈꽃 팔찌",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "베키오",
+     "also_called": [
+      "베키오 14k 루나앤스텔라 달 목걸이 선물 금 여자",
+      "베키오 마이 스퀘어",
+      "베키오 제인로즈 14K 귀걸이"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "비 마이 러브",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "비제로원 (B.zero1)",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "쇼메",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "에르메스 Mini Pop H 펜던트",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "오락(orak) 멍심 목걸이",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "국산/가성비 | 오락(orak) 멍심 목걸이, 까치 펜던트 | 925 은 수제작, 개성 있는 디자인 | 50,000원 \\~ 150,000원대"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "국산/가성비 | 오락(orak) 멍심 목걸이, 까치 펜던트 | 925 은 수제작, 개성 있는 디자인 | 50,000원 \\~ 150,000원대"
+       }
+      ]
+     }
+    },
+    {
+     "name": "윗치비쥬 테니스 큐빅 14K 반지",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "제이로사 커플링",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "주리에떼 14K 핑크골드 하트 목걸이",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "하트 태그",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "pens-writing-instruments-make-gifts-ko",
+   "question": "선물하기 좋은 펜과 필기구는?",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "라미",
+     "also_called": [
+      "LAMY Lx",
+      "라미 2000",
+      "라미 사파리",
+      "라미 이콘",
+      "알스타"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "사파리는 실용적인 선물로, 룩스는 조금 더 고급스러운 선물로 고르기 좋습니다"
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "사파리는 실용적인 선물로, 룩스는 조금 더 고급스러운 선물로 고르기 좋습니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "제트스트림",
+     "also_called": [
+      "Jetstream",
+      "제트스트림 0.5mm",
+      "제트스트림 0.7mm",
+      "제트스트림 3색 펜",
+      "제트스트림 3색/4&1 멀티펜",
+      "제트스트림 SXN-150 0.7mm"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "선물용으로는 각인 서비스와 케이스가 있는 고급 볼펜이 무난하고, 받는 사람이 자주 쓸 만한 필기감 좋은 제트스트림류를 함께 고려하면 좋습니다"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "유니볼 제트스트림 0.5mm: 저점도 잉크 특유의 부드러운 필기감과 빠른 건조 덕분에 학생·직장인 누구에게나 무난하게 잘 맞는 데일리 볼펜입니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "직장인이나 성인에게는 필기감이 부드럽고 디자인이 고급스러운 제트스트림 퓨어몰트 멀티펜이나"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "제트스트림 0.7mm: 유성볼펜인데도 잉크가 매끄럽게 나오는 제품으로 소개되며, 직장인이나 학생에게 무난한 선택입니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "유니볼 제트스트림 0.5mm: 저점도 잉크 특유의 부드러운 필기감과 빠른 건조 덕분에 학생·직장인 누구에게나 무난하게 잘 맞는 데일리 볼펜입니다."
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "mm 유성 심을 쓰는 노크식 볼펜이에요. 평소 쓰는 펜을 부담 없이 바꿔주고 싶을 때 고르기 좋습니다."
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "가성비/의미 부여 | 제트스트림 퓨어몰트 멀티펜 | 부담 없는 가격대, 우드그립, 리필 가능 | 동료, 후배 등"
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "직장인이나 성인에게는 필기감이 부드럽고 디자인이 고급스러운 제트스트림 퓨어몰트 멀티펜이나"
+       }
+      ]
+     }
+    },
+    {
+     "name": "파이롯트",
+     "also_called": [
+      "파이롯트 S20",
+      "파이롯트 커스텀 742 만년필",
+      "파이롯트 프레라 만년필",
+      "파이롯트 프릭션 3색 볼펜",
+      "파일럿"
+     ],
+     "by": [
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "파이롯트 커스텀 742 만년필 : 필기감을 중요하게 여기는 애호가나 부모님·은사님 선물로 거론되는 모델입니다."
+       }
+      ],
+      "포장": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "[파이롯트 볼펜 S20 우드 나무 고급 일본 필기구 선물 [무료각인 선물포장]](https://product.shopping.naver.com/inflow/outlink/ai-ta"
+       }
+      ]
+     }
+    },
+    {
+     "name": "파커",
+     "also_called": [
+      "Parker Sonnet",
+      "조터",
+      "조터 (Joter)",
+      "파카 아이엠 만년필",
+      "파카 조터 XL",
+      "파커 IM"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 오랜 역사와 전통을 지닌 클래식 볼펜의 대명사입니다. 화살촉 모양의 클립이 시그니처이며, 무게감이 적당하고 고급스러워 서류 결재나 비즈니스 미팅용으로 제격입니다."
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "파카 조터 XL 볼펜 — 실용적이고 격식 있는 선물"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "파커 볼펜 : 브랜드 인지도가 높아 승진·이직·감사 인사처럼 격식을 살짝 챙겨야 할 때 자주 찾습니다."
+       }
+      ],
+      "실용적": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "파카 조터 XL 볼펜 — 실용적이고 격식 있는 선물"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "파커 볼펜 : 브랜드 인지도가 높아 승진·이직·감사 인사처럼 격식을 살짝 챙겨야 할 때 자주 찾습니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "몽블랑",
+     "also_called": [
+      "마이스터스튁",
+      "몽블랑 마이스터스튁 149"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "고급/특별 선물 | 몽블랑 볼펜/만년필 | 높은 가격대, 고급스러운 디자인, 다양한 용도 | 승진자, 특별한 기념일"
+       }
+      ],
+      "특별함": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "고급/특별 선물 | 몽블랑 볼펜/만년필 | 높은 가격대, 고급스러운 디자인, 다양한 용도 | 승진자, 특별한 기념일"
+       }
+      ]
+     }
+    },
+    {
+     "name": "S20",
+     "also_called": [
+      "S20 각인 필기구"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "동아 스피디볼 (0.5mm)",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {
+      "부담 없는 가격": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "동아 스피디볼 0.5mm: 가성비가 뛰어나 여러 개를 묶어 답례품이나 동료 선물로 돌리기 편합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "몽크로스",
+     "also_called": [
+      "몽크로스 각인 볼펜",
+      "몽크로스 기프트 볼펜(선물포장)"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "몽크로스 각인볼펜 선물용: 각인과 케이스가 포함된 선물형 제품으로, 고급 케이스와 각인으로 품격을 더한 선물형이라고 소개됩니다. 가격은 최저가 15,870원 수준으로 확인됩니다."
+       }
+      ],
+      "포장": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "몽크로스 각인볼펜 선물용: 각인과 케이스가 포함된 선물형 제품으로, 고급 케이스와 각인으로 품격을 더한 선물형이라고 소개됩니다. 가격은 최저가 15,870원 수준으로 확인됩니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "사라사 클립 0.5mm",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "쉐퍼 레가시 만년필",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "알파겔",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "워터맨",
+     "also_called": [
+      "Waterman Expert"
+     ],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "유니 제트스트림 퓨어몰트 4&1 멀티펜",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "쥬스업 3색",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "카웨코",
+     "also_called": [
+      "Kaweco",
+      "카웨코 스튜던트",
+      "카웨코 스페셜",
+      "카웨코 스포츠 만년필",
+      "카웨코 알블랙"
+     ],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "특별함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "카웨코 스포츠 만년필 — 작고 개성 있는 디자인을 좋아하는 사람에게"
+       }
+      ]
+     }
+    },
+    {
+     "name": "카카오프렌즈 피규어 멀티 볼펜",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "파버카스텔",
+     "also_called": [
+      "Faber-Castell",
+      "파버카스텔 엠비션 만년필"
+     ],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "피에르가르뎅 쥬피터 은장",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "하비브라운",
+     "also_called": [
+      "하비브라운 수제 우드볼펜",
+      "하비브라운 우드볼펜"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "실용적/학생용 | 하비브라운 각인샤프/볼펜 | 우드 소재, 각인 가능, 그립감 우수 | 예비 중/고등학생, 학생"
+       }
+      ]
+     }
+    },
+    {
+     "name": "헤미스피어",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "호버펜2.0",
+     "also_called": [
+      "호버펜2.0 인터스텔라 에디션"
+     ],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    }
+   ]
+  },
+  {
+   "slug": "products-best-general-2",
+   "question": "부모님 선물로 인기 있는 브랜드 추천해 줘",
+   "answered": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "answered_before": [
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "openai/gpt-6-luna",
+    "serpapi/google-ai-overview",
+    "serpapi/naver-ai-mode",
+    "serpapi/naver-ai-overview"
+   ],
+   "gifts": [
+    {
+     "name": "정관장",
+     "also_called": [
+      "정관장 (KGC인삼공사 브랜드)"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-mode",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "건강": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "정관장: 홍삼 제품이 대표적입니다. 한 블로그 순위에서는 정관장 홍삼정 에브리타임 밸런스가 1위로 꼽혔습니다. 5만 원 이하 제품부터 고가 라인까지 있어 예산에 맞추기 쉽습니다. "
+       },
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "정관장 (홍삼/건강기능식품)"
+       },
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "건강식품: 정관장 — 홍삼정, 에브리타임, 홍삼톤 등 선택지가 다양해요"
+       },
+       {
+        "ai": "serpapi/naver-ai-overview",
+        "quote": "건강식품 및 건강 관련 선물로는 정관장"
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "정관장: 홍삼 제품이 대표적입니다. 한 블로그 순위에서는 정관장 홍삼정 에브리타임 밸런스가 1위로 꼽혔습니다. 5만 원 이하 제품부터 고가 라인까지 있어 예산에 맞추기 쉽습니다. "
+       },
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 부모님 건강 선물 부동의 1위 브랜드입니다. 호불호가 거의 갈리지 않으며, '홍삼정 에브리타임' 같은 스틱형부터 프리미엄 선물 세트까지 예산에 맞춰 선택하기 좋습니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "한국인삼공사의 대표 홍삼 브랜드로 정관장 특유의 높은 신뢰도와 고급스러운 보자기 포장이 장점입니다"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 부모님 건강 선물 부동의 1위 브랜드입니다. 호불호가 거의 갈리지 않으며, '홍삼정 에브리타임' 같은 스틱형부터 프리미엄 선물 세트까지 예산에 맞춰 선택하기 좋습니다."
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "한국인삼공사의 대표 홍삼 브랜드로 정관장 특유의 높은 신뢰도와 고급스러운 보자기 포장이 장점입니다"
+       }
+      ],
+      "부담 없는 가격": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "정관장: 홍삼 제품이 대표적입니다. 한 블로그 순위에서는 정관장 홍삼정 에브리타임 밸런스가 1위로 꼽혔습니다. 5만 원 이하 제품부터 고가 라인까지 있어 예산에 맞추기 쉽습니다. "
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "가장 무난한 선택은 10만 원대라면 정관장 선물세트"
+       }
+      ],
+      "포장": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "한국인삼공사의 대표 홍삼 브랜드로 정관장 특유의 높은 신뢰도와 고급스러운 보자기 포장이 장점입니다"
+       }
+      ]
+     }
+    },
+    {
+     "name": "설화수",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "google/gemini-3.5-flash-lite",
+        "quote": "특징: 설화수보다 조금 더 가벼운 예산으로 데일리 스킨케어 세트나 쿠션 팩트 등을 선물해 드리고 싶을 때 좋습니다"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "아모레퍼시픽의 대표 한방 화장품 브랜드 설화수 의 베스트셀러 기초 세트로, 보습과 탄력 케어에 무난하게 사용하기 좋습니다"
+       }
+      ],
+      "무난함": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "화장품: 설화수, 더후 — 어머니가 평소 기초화장품을 쓰신다면 선물세트가 무난해요"
+       },
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "아모레퍼시픽의 대표 한방 화장품 브랜드 설화수 의 베스트셀러 기초 세트로, 보습과 탄력 케어에 무난하게 사용하기 좋습니다"
+       }
+      ],
+      "이름값": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "아모레퍼시픽의 대표 한방 화장품 브랜드 설화수 의 베스트셀러 기초 세트로, 보습과 탄력 케어에 무난하게 사용하기 좋습니다"
+       }
+      ],
+      "고급스러움": [
+       {
+        "ai": "serpapi/google-ai-overview",
+        "quote": "설화수 자음생 2종 기획: 인삼 성분을 담아 안티에이징에 집중한 라인으로, 조금 더 고급스러운 선물 세트를 원할 때 적합합니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "Gucci",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "닥스",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "풀리오",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "헤지스",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "K2",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "The History of Whoo",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "몽블랑",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "세라젬",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "코오롱스포츠",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {
+      "실용적": [
+       {
+        "ai": "anthropic/claude-haiku-5.5",
+        "quote": "코오롱스포츠: 일상복으로 입기 편한 스탠다드 팬츠가 추천됩니다."
+       }
+      ]
+     }
+    },
+    {
+     "name": "코지마",
+     "also_called": [
+      "코지마 (안마의자 브랜드)"
+     ],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5",
+      "openai/gpt-6-luna"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "페라가모",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "폴로 랄프 로렌",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5",
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "Burberry",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "CJ웰케어",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Dongkook Pharm",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Dyson",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Hermès",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "IOPE",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "LG전자",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Oa",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Samsung Electronics",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "Skechers",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "고야드",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "serpapi/google-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "광동제약",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "네이처가든",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "네이처리퍼블릭",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "노스페이스",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "녹십자웰빙",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "디스커버리",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "루이 비통",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-overview"
+     ],
+     "before": [
+      "serpapi/google-ai-overview",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "메디큐브",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "멜킨스포츠",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "바디프랜드",
+     "also_called": [],
+     "by": [
+      "openai/gpt-6-luna"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite",
+      "openai/gpt-6-luna",
+      "serpapi/naver-ai-overview"
+     ],
+     "reasons": {
+      "건강": [
+       {
+        "ai": "openai/gpt-6-luna",
+        "quote": "건강가전: 바디프랜드"
+       }
+      ]
+     }
+    },
+    {
+     "name": "발란스핏",
+     "also_called": [
+      "발란스핏 (마사지기 브랜드)"
+     ],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "빈폴",
+     "also_called": [],
+     "by": [
+      "serpapi/google-ai-overview"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "오므론",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "정원삼",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "제스파",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "참다한",
+     "also_called": [],
+     "by": [
+      "serpapi/naver-ai-mode"
+     ],
+     "before": [],
+     "reasons": {
+      "포장": [
+       {
+        "ai": "serpapi/naver-ai-mode",
+        "quote": "참다한 클래식 홍삼액은 파우치형이라 스틱보다 포장이 넉넉한 제품을 찾을 때 살펴볼 만해요"
+       }
+      ]
+     }
+    },
+    {
+     "name": "클로버",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "투미",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [],
+     "reasons": {}
+    },
+    {
+     "name": "프라다",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "헤라",
+     "also_called": [],
+     "by": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "before": [
+      "google/gemini-3.5-flash-lite"
+     ],
+     "reasons": {}
+    },
+    {
+     "name": "휴테크",
+     "also_called": [],
+     "by": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "before": [
+      "anthropic/claude-haiku-5.5"
+     ],
+     "reasons": {}
+    }
+   ]
+  }
+ ]
+}

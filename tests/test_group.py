@@ -60,6 +60,19 @@ class GroupTest(unittest.TestCase):
         groups = build_groups(entities("샤또 딸보", "샤또 샤스 스플린"), {})
         self.assertEqual(len(groups), 2)
 
+    def test_same_alias_merges_even_if_not_brand(self):
+        es = entities("Jetstream", "제트스트림 0.5mm", "제트스트림 3색 펜")
+        details = {"e0": {"type": "ballpoint pen", "aliases": ["제트스트림"]}}
+        self.assertEqual(len(build_groups(es, details)), 1)
+
+    def test_spec_in_brackets_is_not_a_name(self):
+        es = entities("동아 스피디볼 (0.5mm)", "제트스트림 (0.5mm)")
+        self.assertEqual(len(build_groups(es, {})), 2)
+
+    def test_korean_description_in_brackets_is_not_a_name(self):
+        groups = build_groups(entities("루체 (와인)", "몬테스 알파 와인"), {})
+        self.assertEqual(len(groups), 2)
+
     def test_norm(self):
         self.assertEqual(norm("L'Occitane (록시땅)"), "loccitane록시땅")
 

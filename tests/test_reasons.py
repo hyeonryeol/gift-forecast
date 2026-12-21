@@ -39,6 +39,43 @@ class ReasonTest(unittest.TestCase):
         out = extract(result("가나초코와 다라크림 모두 고급스러워요"), GROUPS, {})
         self.assertEqual(out, {})
 
+    def test_colon_subject_wins_over_later_names(self):
+        text = "- 가나초코: 다라크림처럼 호불호 없는 맛이에요"
+        out = extract(result(text), GROUPS, {})
+        self.assertEqual(set(out), {"a"})
+
+    def test_short_title_line_owns_next_lines(self):
+        text = "가나초코\n선물 부동의 1위 스테디셀러입니다.\n다라크림\n포장이 예뻐요"
+        out = extract(result(text), GROUPS, {})
+        self.assertEqual(set(out["a"]), {"이름값"})
+        self.assertEqual(set(out["b"]), {"포장"})
+
+    def test_words_inside_names_are_not_reasons(self):
+        groups = {"c": {"name": "종근당건강 락토핏", "ids": ["c"], "names": ["종근당건강 락토핏"]}}
+        out = extract(result("- 종근당건강 락토핏: 하루 한 포"), groups, {})
+        self.assertEqual(out, {})
+
+    def test_other_subject_under_heading_is_not_attributed(self):
+        text = "#### 가나초코\n    * 특징: 호불호가 적어요\n    * 가성비 세트: 쿤달 5종은 박스 포장이라 좋아요"
+        out = extract(result(text), GROUPS, {})
+        self.assertEqual(set(out["a"]), {"무난함"})
+
+    def test_clause_before_name_belongs_to_something_else(self):
+        text = "케이스가 있는 고급 볼펜이 무난하고, 자주 쓸 만한 필기감 좋은 가나초코를 함께 고려하세요."
+        out = extract(result(text), GROUPS, {})
+        self.assertEqual(set(out["a"]), {"실용적"})
+
+    def test_rule_line_ends_description(self):
+        text = "* 가나초코:\n  * 특징: 호불호가 적어요\n---\n💡 **선물 팁:**\n특별한 손편지를 곁들여 보세요."
+        out = extract(result(text), GROUPS, {})
+        self.assertEqual(set(out["a"]), {"무난함"})
+
+    def test_false_friends(self):
+        from pipeline.reasons import reasons_in
+        self.assertEqual(reasons_in("윤조에센스는 꾸준히 리뉴얼되었어요"), [])
+        self.assertEqual(reasons_in("국가 행사 만찬주로 자주 쓰였습니다"), [])
+        self.assertEqual(reasons_in("유명한 위스키를 마셔본 사람에게"), [])
+
     def test_failed_answer_ignored(self):
         r = {"responses": [{"model_id": "x", "status": "failed", "response_text": "가나초코는 무난해요"}]}
         self.assertEqual(extract(r, GROUPS, {}), {})

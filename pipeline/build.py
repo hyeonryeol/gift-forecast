@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from .fetch import answered_entities, fetch
-from .group import answered, build_groups, recommenders
+from .group import answered, build_groups, is_place, recommenders
 from .reasons import extract
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "gifts.json"
@@ -29,7 +29,7 @@ def build_question(now, before, details):
     gifts = []
     for gid, group in groups.items():
         by = recommenders(now, group)
-        if not by:
+        if not by or any(is_place(details.get(i)) for i in group["ids"]):
             continue
         gifts.append({
             "name": group["name"],

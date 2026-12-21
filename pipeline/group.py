@@ -31,9 +31,12 @@ def variants(name, aliases=()):
     """이름과 다른 표기에서 비교용 표기를 모두 뽑는다. 괄호 안 표기도 따로 쓴다."""
     out = set()
     for text in (name, *aliases):
-        for part in (re.sub(r"\(.*?\)", " ", text), *re.findall(r"\((.*?)\)", text)):
+        # 괄호 속은 영문 표기만 쓴다. 「루체 (와인)」「마롤로뜨 (유아 의류 브랜드)」의 한글 괄호는 설명이라 이름이 아니다
+        inside = [x for x in re.findall(r"\((.*?)\)", text) if re.search(r"[A-Za-z]{2}", x)]
+        for part in (re.sub(r"\(.*?\)", " ", text), *inside):
             key = norm(part)
-            if len(key) >= 2:
+            # 「0.5mm」「170g」처럼 숫자·단위뿐인 표기는 이름이 아니다
+            if len(re.sub(r"[0-9]", "", key)) >= 2 and not re.fullmatch(r"\d+[a-z]{0,3}", key):
                 out.add(key)
     return out
 
@@ -41,6 +44,20 @@ def variants(name, aliases=()):
 def first_word(name):
     words = re.sub(r"\(.*?\)", " ", name).split()
     return norm(words[0]) if words else ""
+
+
+# 「chocolate shop」(삐아프)처럼 자기 물건을 만드는 가게는 선물이라 shop은 넣지 않는다
+PLACE_KINDS = ("store", "retailer", "mall", "market", "platform", "wholesale", "department", "마트", "백화점", "시장", "쇼핑몰")
+# 종류가 「organization」으로만 적혀 종류로는 못 거르는 파는 곳
+PLACE_NAMES = ("costco", "코스트코", "이마트", "홈플러스", "쿠팡", "올리브영", "다이소", "무신사", "29cm", "카카오톡선물하기", "네이버쇼핑")
+
+
+def is_place(detail):
+    """선물이 아니라 파는 곳(코스트코, 남대문시장 등)."""
+    detail = detail or {}
+    kind = (detail.get("type") or "").lower()
+    names = [norm(n) for n in (detail.get("name") or "", *(detail.get("aliases") or ()))]
+    return any(k in kind for k in PLACE_KINDS) or any(n in PLACE_NAMES for n in names)
 
 
 BRAND_KINDS = ("brand", "company", "maker", "manufacturer", "label", "house", "브랜드", "회사", "제조")
@@ -120,14 +137,25 @@ def build_groups(entities, details):
                 placed.add(i)
                 break
 
-    # 3. 첫 단어가 같은 나머지
+    # 1-1. 종류와 상관없이 표기가 똑같은 이름끼리 (Jetstream의 다른 표기 「제트스트림」 = 「제트스트림」)
+    exact = {}
+    for i in names:
+        for k in keys[i]:
+            if k in exact:
+                union.join(exact[k], i)
+                placed.update((i, exact[k]))
+            exact.setdefault(k, i)
+
+    # 3. 첫 단어가 같은 나머지 (첫 단어가 다른 이름의 표기와 같으면 그 이름과도 묶음)
     by_word = {}
     for i in names:
         if i not in placed:
             w = first_word(names[i])
             if len(w) >= 2 and w not in COMMON_WORDS and not w.isdigit():
                 by_word.setdefault(w, []).append(i)
-    for members in by_word.values():
+    for word, members in by_word.items():
+        if word in exact:
+            members = [exact[word], *members]
         if len(members) >= 2:
             for m in members[1:]:
                 union.join(members[0], m)

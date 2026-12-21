@@ -252,7 +252,7 @@ function render() {
         return `<button type="button" class="alt"><svg viewBox="4 14 192 176" aria-hidden="true">${bundle(all, new Set(kept))}</svg><span><b>${esc(a.name)}</b><span>지킨 이유: ${esc(kept.join(", "))}<br>AI ${a.by.length}곳만 추천 (${inOrder(a.by).map(m => esc(AI_NAME[m])).join(", ")})</span><span class="q">${esc(AI_NAME[q.ai] || "")} “${esc(q.quote)}”</span></span></button>`;
       }).join("")}</div>
       <button class="main wide" id="cardb">카드로 저장하기</button>${src()}`;
-      P.querySelectorAll(".alt").forEach((b, i) => b.onclick = () => show(i));
+      P.querySelectorAll(".alt").forEach((b, i) => b.onclick = () => { show(i); remember(true) });
       show(Math.min(S.pick, list.length - 1));
       $("cardb").onclick = () => card(g, list[S.pick].a, list[S.pick].kept, all);
     } else {
@@ -267,21 +267,199 @@ function render() {
   }
 }
 
-function card(g, a, kept, all) {
+/* ---- 카드 ---- */
+const SKY = { storm: "#3B5373", rain: "#527294", cloudy: "#A9C3D6", clear: "#BFE5F3" };
+const INK = "#14243A";
+function wrap(x, text, maxW, maxLines) {
+  // 한국어는 띄어쓰기 단위로, 한 단어가 너무 길면 글자 단위로 자른다
+  const lines = [];
+  let line = "";
+  for (const word of text.split(/(\s+)/)) {
+    const next = line + word;
+    if (x.measureText(next).width <= maxW || !line.trim()) {
+      if (x.measureText(next).width <= maxW) { line = next; continue }
+      for (const ch of word) {
+        if (x.measureText(line + ch).width > maxW) { lines.push(line); line = "" }
+        line += ch;
+      }
+      continue;
+    }
+    lines.push(line.trimEnd());
+    line = word.trimStart();
+  }
+  if (line.trim()) lines.push(line.trimEnd());
+  if (lines.length > maxLines) {
+    lines.length = maxLines;
+    let last = lines[maxLines - 1];
+    while (last && x.measureText(last + "…").width > maxW) last = last.slice(0, -1);
+    lines[maxLines - 1] = last + "…";
+  }
+  return lines;
+}
+function pills(x, y, by, answered) {
+  const W = 936, gap = 10, w = (W - gap * 5) / 6, h = 54;
+  x.font = `600 22px "IBM Plex Sans KR","Malgun Gothic",sans-serif`;
+  x.textAlign = "center"; x.textBaseline = "middle";
+  AIS.forEach(([m, name], i) => {
+    const left = 72 + i * (w + gap), on = by.includes(m), off = !answered.includes(m);
+    x.beginPath(); x.roundRect(left, y, w, h, 27);
+    x.fillStyle = on ? "#1B2C45" : off ? "rgba(255,255,255,.35)" : "#fff"; x.fill();
+    x.fillStyle = on ? "#fff" : INK;
+    x.fillText(name, left + w / 2, y + h / 2 + 1);
+  });
+  x.textAlign = "left"; x.textBaseline = "alphabetic";
+  return y + h;
+}
+function svgImage(svg) {
+  return new Promise((ok, fail) => {
+    const img = new Image();
+    img.onload = () => ok(img);
+    img.onerror = fail;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  });
+}
+async function drawCard(g, a, kept, all) {
+  // 구글 웹 글꼴은 글자 묶음별로 나눠 받으므로, 카드에 쓸 글자를 넘겨 그 묶음까지 받아 둔다
+  const q0 = a.reasons[kept[0]] && a.reasons[kept[0]][0];
+  const text = [g.name, a.name, "대신 안뻔실 실용적인 선물 지킨 이유 뻔함 곳 중 추천 측정 출처 판매량 품질 순위 아니에요 몰린 정도", kept.join(","), WEEK, q0 ? q0.quote : "", ...AIS.map(x => x[1])].join(" ");
+  await Promise.all([
+    document.fonts.load(`700 100px "Bagel Fat One"`, text),
+    document.fonts.load(`600 30px "IBM Plex Sans KR"`, text),
+    document.fonts.load(`400 30px "IBM Plex Sans KR"`, text),
+  ]).catch(() => {});
+  const W = 1080, H = 1350, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const x = c.getContext("2d"), L = 72, MW = W - L * 2;
+  const DISPLAY = `"Bagel Fat One","Malgun Gothic",sans-serif`, BODYF = `"IBM Plex Sans KR","Malgun Gothic",sans-serif`;
+  x.fillStyle = SKY[weather(a.by.length)[0]]; x.fillRect(0, 0, W, H);
+  x.fillStyle = INK;
+  x.font = `600 28px ${BODYF}`; x.fillText("안뻔실 · 안 뻔한데 실용적인 선물", L, 96);
+  let y = 190;
+  x.font = `700 56px ${DISPLAY}`;
+  for (const l of wrap(x, `${g.name} 대신`, MW, 2)) { x.fillText(l, L, y); y += 70 }
+  y += 22;
+  x.font = `700 96px ${DISPLAY}`;
+  for (const l of wrap(x, a.name, MW, 2)) { x.fillText(l, L, y); y += 106 }
+  y += 4;
+  const row = (gift) => {
+    x.font = `600 28px ${BODYF}`; x.fillStyle = INK;
+    x.fillText(`${gift.name.length > 22 ? gift.name.slice(0, 21) + "…" : gift.name}  ${weather(gift.by.length)[1]} · AI ${gift.q.answered.length}곳 중 ${gift.by.length}곳 추천`, L, y);
+    y = pills(x, y + 18, gift.by, gift.q.answered) + 34;
+  };
+  row(g); row(a);
+  const img = await svgImage(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 14 192 176" width="420" height="385">${bundle(all, new Set(kept))}</svg>`);
+  x.drawImage(img, (W - 420) / 2, y - 6, 420, 385);
+  y += 400;
+  x.fillStyle = INK; x.font = `600 38px ${BODYF}`;
+  x.fillText(`지킨 이유: ${kept.join(", ")}`, L, y);
+  y += 54;
+  const q = a.reasons[kept[0]] && a.reasons[kept[0]][0];
+  if (q) {
+    x.font = `400 27px ${BODYF}`;
+    for (const l of wrap(x, `${AI_NAME[q.ai] || ""} “${q.quote}”`, MW, 2)) { x.fillText(l, L, y); y += 40 }
+  }
+  x.font = `400 22px ${BODYF}`; x.fillStyle = "#33465E";
+  x.fillText(`${WEEK} 측정, 출처: GenRank.com. 뻔함은 AI 추천이 몰린 정도예요. 판매량·품질 순위가 아니에요.`, L, H - 58, MW);
+  return c;
+}
+const fileName = (g, a) => `안뻔실-${g.name}-대신-${a.name}.png`.replace(/[\\/:*?"<>|\s]+/g, "-");
+function toast(text) { const t = $("say-toast"); if (t) t.textContent = text }
+
+async function card(g, a, kept, all) {
   const d = $("dlg");
-  d.innerHTML = `<div class="card"><strong>${esc(g.name)} 대신 ${esc(a.name)}</strong><p>${esc(g.name)}: ${weather(g.by.length)[1]} (AI ${answeredCount(g)}곳 중 ${g.by.length}곳)<br>${esc(a.name)}: ${weather(a.by.length)[1]} (AI ${answeredCount(a)}곳 중 ${a.by.length}곳)</p><svg viewBox="4 14 192 176" aria-hidden="true">${bundle(all, new Set(kept))}</svg><p>지킨 이유: ${esc(kept.join(", "))}</p><small>${WEEK}, 출처: GenRank.com</small></div>
-  <div class="acts"><button class="plain" id="x">닫기</button><button class="main" id="sv">이미지 저장</button></div><p id="say-toast" role="status"></p>`;
+  d.innerHTML = `<div class="card"><p class="making">카드를 그리는 중이에요.</p></div>
+  <div class="acts"><button class="plain" id="x" type="button">닫기</button><button class="main" id="sv" type="button" disabled>이미지 저장</button><button class="main" id="sh" type="button">공유하기</button></div><p id="say-toast" role="status"></p>`;
   $("x").onclick = () => d.close();
-  $("sv").onclick = () => $("say-toast").textContent = "이미지 저장은 곧 붙여요.";
   d.showModal();
+  let canvas;
+  try {
+    canvas = await drawCard(g, a, kept, all);
+    canvas.className = "shot";
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", `${g.name} 대신 ${a.name}. 지킨 이유: ${kept.join(", ")}`);
+    d.querySelector(".card").replaceChildren(canvas);
+    $("sv").disabled = false;
+  } catch (e) {
+    d.querySelector(".card").innerHTML = `<p class="making">카드를 그리지 못했어요. 링크로 공유해 주세요.</p>`;
+  }
+  $("sv").onclick = () => canvas.toBlob(blob => {
+    if (!blob) return toast("이미지를 만들지 못했어요. 다시 눌러 주세요.");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = fileName(g, a);
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    toast("이미지를 저장했어요.");
+  }, "image/png");
+  $("sh").onclick = () => share(g, a, kept, canvas);
+}
+async function share(g, a, kept, canvas) {
+  const url = location.href, text = `${g.name} 대신 ${a.name}: ‘${kept.join(", ")}’은 그대로, 덜 뻔한 선물`;
+  try {
+    if (canvas && navigator.canShare) {
+      const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
+      const file = blob && new File([blob], fileName(g, a), { type: "image/png" });
+      if (file && navigator.canShare({ files: [file] })) return await navigator.share({ files: [file], text: `${text}\n${url}` });
+    }
+    if (navigator.share) return await navigator.share({ title: "안뻔실", text, url });
+    await navigator.clipboard.writeText(url);
+    toast("링크를 복사했어요. 붙여 넣어 보내 주세요.");
+  } catch (e) {
+    if (e && e.name === "AbortError") return;  // 공유 창을 그냥 닫은 경우
+    const t = $("say-toast");
+    if (!t) return;
+    let shown = url;
+    try { shown = decodeURI(url) } catch (_) {}
+    t.innerHTML = `이 링크를 복사해 보내 주세요.<input class="copy" readonly aria-label="공유 링크" value="${esc(shown)}">`;
+    const box = t.querySelector("input");
+    box.focus(); box.select();
+  }
 }
 
-/* ---- 이동 ---- */
-function go(n) { S = { ...S, ...n }; render(); scrollTo(0, 0) }
+/* ---- 이동: 화면 상태를 주소 # 뒤에 남겨 뒤로 가기와 공유 링크가 되게 한다 ---- */
+function hashOf(s) {
+  const p = new URLSearchParams();
+  if (s.view === "topic" && s.topic) p.set("t", s.topic.slug);
+  if ((s.view === "forecast" || s.view === "alts") && s.gift) {
+    p.set("q", s.gift.q.slug); p.set("g", s.gift.name);
+    if (s.view === "alts") {
+      p.set("k", [...s.keep].join(","));
+      const list = alternatives(s.gift, s.keep);
+      if (list[s.pick]) p.set("a", list[s.pick].a.name);
+    }
+  }
+  if (s.view === "none") p.set("s", s.word);
+  const h = p.toString();
+  return h ? "#" + h : "";
+}
+function remember(replace) {
+  const h = hashOf(S);
+  if (h === location.hash) return;
+  history[replace ? "replaceState" : "pushState"](null, "", h || location.pathname + location.search);
+}
+function go(n) { S = { ...S, ...n }; render(); remember(false); scrollTo(0, 0) }
 function open(g) {
   const keep = new Set(reasonsOf(g));
   go({ view: "forecast", gift: g, keep, pick: 0 });
 }
-function route() { S.view = "home"; render() }
+function route() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  const base = { view: "home", gift: null, topic: null, pick: 0 };
+  if (p.get("t")) {
+    const topic = DATA.questions.find(q => q.slug === p.get("t"));
+    S = { ...S, ...base, ...(topic ? { view: "topic", topic } : {}) };
+  } else if (p.get("g")) {
+    const gift = GIFTS.find(x => x.q.slug === p.get("q") && x.name === p.get("g")) || GIFTS.find(x => x.name === p.get("g"));
+    if (!gift) S = { ...S, ...base, view: "none", word: p.get("g") };
+    else if (p.get("k")) {
+      const keep = new Set(p.get("k").split(",").filter(r => COLOR[r]));
+      const pick = Math.max(0, alternatives(gift, keep).findIndex(x => x.a.name === p.get("a")));
+      S = { ...S, ...base, view: "alts", gift, keep, pick };
+    } else S = { ...S, ...base, view: "forecast", gift, keep: new Set(reasonsOf(gift)) };
+  } else if (p.get("s")) S = { ...S, ...base, view: "none", word: p.get("s") };
+  else S = { ...S, ...base };
+  render();
+}
+addEventListener("popstate", () => { if (DATA) { route(); scrollTo(0, 0) } });
 $("back").onclick = () => go({ view: "home", gift: null, topic: null });
 load();

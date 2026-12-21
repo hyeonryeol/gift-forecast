@@ -113,3 +113,8 @@ dialog::backdrop{background:rgba(20,36,58,.6)}
 .state p{margin:0 0 16px}
 .switch{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .switch button{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:600}
+.card .shot{display:block;width:100%;height:auto;margin:0}
+.card:has(.shot){padding:0;background:none}
+.making{padding:40px 0;text-align:center}
+.acts .main{padding:0 10px}
+.copy{display:block;width:100%;margin-top:8px;padding:10px;border:2px solid var(--line);border-radius:8px;background:#fff;font-size:14px}

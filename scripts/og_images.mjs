@@ -44,11 +44,11 @@ try {
     const out = [{ file: "home", title: NAME, big: "안 뻔한데 실용적인 선물", sub: "다들 사는 이유는 그대로, 덜 뻔한 선물로", reasons: ORDER, on: ORDER, sky: "clear" }];
     for (const q of DATA.questions) {
       const common = q.gifts.filter(g => g.by.length >= COMMON), rs = sortReasons(new Set(q.gifts.flatMap(g => Object.keys(g.reasons))));
-      out.push({ file: q.slug, title: NAME + " · 뻔한 것과 덜 뻔한 것", big: /선물/.test(q.topic) ? q.topic : q.topic + " 선물", sub: (common.length ? "뻔한 선물: " + common.slice(0, 3).map(g => g.name).join(", ") : "AI 3곳 이상이 똑같이 고른 선물 없음") + " · 덜 뻔한 선물 " + (q.gifts.length - common.length) + "개", reasons: rs, on: rs, sky: weather(q.gifts[0].by.length)[0] });
+      out.push({ file: q.slug, title: NAME, big: /선물/.test(q.topic) ? q.topic : q.topic + " 선물", sub: (common.length ? "뻔한 선물: " + common.slice(0, 3).map(g => g.name).join(", ") : "AI 3곳 이상이 똑같이 고른 선물 없음") + " · 덜 뻔한 선물 " + (q.gifts.length - common.length) + "개", reasons: rs, on: rs, sky: weather(q.gifts[0].by.length)[0] });
     }
     for (const g of GIFTS.filter(g => g.by.length >= COMMON)) {
       const own = reasonsOf(g), alts = alternatives(g, new Set(own.length ? own : findableReasons(g))).slice(0, 2).map(x => x.a.name);
-      out.push({ file: g.q.slug + "--" + g.slug, title: NAME + " · " + g.q.topic, big: g.name, sub: weather(g.by.length)[1] + ". AI " + answeredCount(g) + "곳 중 " + g.by.length + "곳이 추천" + (alts.length ? ". 덜 뻔한 대안은 " + alts.join(", ") : ""), reasons: own, on: own, sky: weather(g.by.length)[0] });
+      out.push({ file: g.q.slug + "--" + g.slug, title: g.q.topic + " · " + NAME, big: g.name, sub: weather(g.by.length)[1] + ". AI " + answeredCount(g) + "곳 중 " + g.by.length + "곳이 추천" + (alts.length ? ". 덜 뻔한 대안은 " + alts.join(", ") : ""), reasons: own, on: own, sky: weather(g.by.length)[0] });
     }
     return out;`);
   fs.rmSync(OUT, { recursive: true, force: true });

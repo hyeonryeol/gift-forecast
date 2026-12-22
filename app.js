@@ -1,8 +1,8 @@
 "use strict";
-// 안뻔실: data/gifts.json(주 1회 GenRank API에서 받아 계산한 값)만 읽는 정적 앱. 키는 여기 없다.
+// 그거 말고: data/gifts.json(주 1회 GenRank API에서 받아 계산한 값)만 읽는 정적 앱. 키는 여기 없다.
 // 같은 코드를 scripts/build_site.mjs가 읽어 질문·선물마다 따로 열리는 페이지를 미리 만든다.
 
-const NAME = "안뻔실";
+const NAME = "그거 말고";
 const GENRANK = "https://www.genrank.com/ko-kr";
 // 사이트 맨 위 경로. 미리 만든 페이지는 <html data-root="../../">로 자기 깊이를 알려 준다
 const ROOT = new URL(document.documentElement.dataset.root || "./", location.href).pathname;

@@ -23,6 +23,10 @@ button{cursor:pointer}
 .scene{display:block;width:100%;max-width:520px;margin:0 auto}
 .home .scene{margin-top:-8px}
 .cloud path{fill:#fff;transition:fill .6s}
+.kakao{opacity:0;transition:opacity .5s}
+.kakao.wet{opacity:1}
+.kakao path{fill:#1B2C45}
+.kakao text{font:600 12px "IBM Plex Sans KR","Malgun Gothic",sans-serif;fill:#fff;text-anchor:middle}
 .cloud text{font:600 12.5px "IBM Plex Sans KR","Malgun Gothic",sans-serif;fill:var(--ink);text-anchor:middle;transition:fill .6s}
 .cloud .drops{opacity:0;transition:opacity .5s}
 .cloud.wet path{fill:#1B2C45}

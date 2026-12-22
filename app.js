@@ -132,7 +132,7 @@ const T = {
   pen: "pens-writing-instruments-make-gifts-ko", parents: "products-best-general-2",
 };
 const GUESS = [
-  [/기프티콘|상품권|쿠폰|모바일\s*교환권|커피|카페|스타벅스|투썸|메가\s*커피|이디야|빽다방|컴포즈|라떼|녹차|홍차|보이차|허브티|티백/, [T.tea, T.choco], ["부담 없는 가격", "무난함", "실용적"]],
+  [/기프티콘|기프트\s*카드|금액권|상품권|쿠폰|교환권|배달의\s*민족|배민|커피|카페|스타벅스|투썸|메가\s*커피|이디야|빽다방|컴포즈|라떼|녹차|홍차|보이차|허브티|티백/, [T.tea, T.choco], ["부담 없는 가격", "무난함", "실용적"]],
   [/케이크|케익|빵|베이커리|디저트|쿠키|마카롱|과자|사탕|젤리|떡|아이스크림|배스킨|초콜[릿렛]/, [T.choco, T.tea], ["맛·향", "부담 없는 가격", "포장"]],
   [/꽃|화분|식물|디퓨저|캔들|향초|무드등|조명|액자|시계\s*인테리어|화병|꽃병|텀블러|머그|와인\s*잔/, [T.decor, T.hand], ["특별함", "포장", "맛·향"]],
   [/향수|바디|로션|립밤|립스틱|샴푸|입욕|핸드워시/, [T.hand, T.cos], ["맛·향", "고급스러움", "실용적"]],
@@ -280,16 +280,21 @@ function bundle(reasons, on) {
   <path d="${BODY}" fill="none" stroke="#14243A" stroke-width="3.5"/>
   <g stroke="#14243A" stroke-width="3.5" stroke-linejoin="round"><path class="patch" fill="${k}" d="M94 76C66 74 38 58 30 24C62 24 92 44 100 70Z"/><path class="patch" fill="${k}" d="M106 76C134 74 162 58 170 24C138 24 108 44 100 70Z"/><path class="patch" fill="${k}" d="M84 68Q100 56 116 68Q120 84 100 88Q80 84 84 68Z"/></g>`;
 }
+// 카카오톡 구름은 카카오톡 선물하기 교환권 순위에 있는 선물(스타벅스 기프티콘)에서만 나온다. 이때 보자기는 조금 작아진다
+const CLOUD = "M24 62C2 62 2 34 24 33C26 12 54 6 64 22C80 12 96 22 93 36C114 38 112 62 92 62Z";
+const drops = i => `<g class="drops">${[20, 38, 56, 74, 92].map((x, j) => `<line x1="${x}" x2="${x - 3}" y1="60" y2="74" style="animation-delay:${-(j * .37 + i * .21) % .9}s"/>`).join("")}</g>`;
 const POS = [[68, 8], [196, 0], [322, 8], [70, 82], [196, 74], [322, 82]];
-if (!$("scene").innerHTML.trim()) $("scene").innerHTML = `<ellipse cx="196" cy="306" rx="118" ry="9" fill="#14243A" opacity=".18"/><g id="gift" transform="translate(103 128) scale(.95)"></g>` +
-  AIS.map(([k, n], i) => `<g class="cloud" data-ai="${k}" transform="translate(${POS[i][0] - 57} ${POS[i][1]})"><g class="drops">${[20, 38, 56, 74, 92].map((x, j) => `<line x1="${x}" x2="${x - 3}" y1="60" y2="74" style="animation-delay:${-(j * .37 + i * .21) % .9}s"/>`).join("")}</g><path d="M24 62C2 62 2 34 24 33C26 12 54 6 64 22C80 12 96 22 93 36C114 38 112 62 92 62Z"/><text x="57" y="51">${n}</text></g>`).join("");
+if (!$("scene").innerHTML.trim()) $("scene").innerHTML = `<ellipse cx="196" cy="306" rx="118" ry="9" fill="#14243A" opacity=".18"/><g id="gift"></g><g class="kakao" id="kakao" transform="translate(118 122) scale(1.36)">${drops(2)}<path d="${CLOUD}"/><text x="57" y="50">카톡 선물하기</text></g>` +
+  AIS.map(([k, n], i) => `<g class="cloud" data-ai="${k}" transform="translate(${POS[i][0] - 57} ${POS[i][1]})">${drops(i)}<path d="${CLOUD}"/><text x="57" y="51">${n}</text></g>`).join("");
 
-function stage(g, reasons, on, label) {
+function stage(g, reasons, on, label, kakao = false) {
   const by = g ? g.by : [], answered = g ? g.q.answered : AIS.map(a => a[0]);
   document.querySelectorAll(".cloud").forEach(c => {
     c.classList.toggle("wet", by.includes(c.dataset.ai));
     c.classList.toggle("off", !answered.includes(c.dataset.ai));
   });
+  $("kakao").classList.toggle("wet", kakao);
+  $("gift").setAttribute("transform", kakao ? "translate(126 180) scale(.68)" : "translate(103 128) scale(.95)");
   $("gift").innerHTML = bundle(reasons, on);
   $("scene").setAttribute("aria-label", label);
 }
@@ -315,13 +320,22 @@ function answerSky() {
   const cw = 18, ch = 17, left = 78, w = left + DATA.questions.length * cw, h = AIS.length * ch;
   const cells = AIS.map(([ai, name], r) => `<text x="0" y="${r * ch + 12}">${name}</text>` + DATA.questions.map((q, c) => {
     if (!q.answered.includes(ai)) return "";
-    return `<path class="${saidOf(q).popular.some(x => x.ai === ai) ? "said" : ""}" transform="translate(${left + c * cw} ${r * ch + 1}) scale(.145)" d="M24 62C2 62 2 34 24 33C26 12 54 6 64 22C80 12 96 22 93 36C114 38 112 62 92 62Z"/>`;
+    return `<path class="${saidOf(q).popular.some(x => x.ai === ai) ? "said" : ""}" transform="translate(${left + c * cw} ${r * ch + 1}) scale(.145)" d="${CLOUD}"/>`;
   }).join("")).join("");
   return `<svg class="answers" viewBox="0 0 ${w} ${h}" aria-hidden="true">${cells}</svg>`;
 }
 function kakaoFact(g) {
   const names = new Set(namesOf(g));
   return ((DATA.kakao && DATA.kakao.brands) || []).find(b => names.has(norm(b.name)));
+}
+// 카카오톡 선물하기 교환권 순위에 있는 선물. 「스타벅스 텀블러」처럼 교환권이 아닌 물건이면 아니다
+function voucher(word) {
+  const w = norm(word);
+  for (const v of (DATA.kakao && DATA.kakao.vouchers) || []) {
+    const n = v.names.map(norm).find(n => w.startsWith(n));
+    if (n && /^(플레이스|커피|모바일|아메리카노|라떼|e|기프티콘|기프트카드|금액권|상품권|교환권|쿠폰|카드|선물|\d+(만|천)?원?권?)*$/.test(w.slice(n.length))) return v;
+  }
+  return null;
 }
 const kakaoSource = () => `<a href="${esc(DATA.kakao.url)}" target="_blank" rel="noopener">카카오 발표</a> (${esc(DATA.kakao.period)})`;
 function foundSection() {
@@ -498,7 +512,7 @@ function bindList(P) {
   P.querySelectorAll("[data-g]").forEach(b => b.onclick = e => here(e) && open(GIFTS.find(x => x.id === b.dataset.g)));
 }
 function searchForm(value) {
-  return `<form class="search" id="f" role="search"><input id="q" aria-label="사려던 선물" placeholder="예: 록시땅 핸드크림" value="${esc(value)}" autocomplete="off" maxlength="40"><button class="main">바꿔 보기</button></form>`;
+  return `<form class="search" id="f" role="search"><input id="q" aria-label="사려던 선물" placeholder="예: 스타벅스 기프티콘" value="${esc(value)}" autocomplete="off" maxlength="40"><button class="main">바꿔 보기</button></form>`;
 }
 function bindSearch() {
   $("f").onsubmit = e => {
@@ -510,8 +524,8 @@ function bindSearch() {
 function find(w) {
   waiting = "";
   const hit = search(w);
-  if (!hit && noThing(w)) {
-    notice("<p>사려던 물건 이름을 넣어 주세요. 예: 록시땅 핸드크림, 와인, 스타벅스 기프티콘</p>");
+  if (!hit && noThing(w) && !voucher(w)) {
+    notice("<p>사려던 물건 이름을 넣어 주세요. 예: 스타벅스 기프티콘, 록시땅 핸드크림, 와인</p>");
     return $("q") && $("q").focus();
   }
   if (!hit) return go({ view: "none", word: w, keep: new Set(), topics: new Set(), from: null });
@@ -656,17 +670,17 @@ function render() {
 }
 
 function renderPick(sky, P) {
-  const from = S.from, common = from ? new Set(reasonsOf(from)) : guess(S.word).reasons;
-  sky.dataset.w = "clear";
-  stage(null, [], new Set(), "구름 여섯 개. 구름 하나가 AI 한 곳");
-  $("verdict").textContent = from ? "다른 분야에서 찾기" : "기록 없음";
-  $("sentence").textContent = from ? `${josa(S.word, "은", "는")} ${from.q.topic} 질문에서 AI ${from.by.length}곳이 추천했어요. 지키고 싶은 이유를 고르면 다른 분야에서도 안 뻔한 선물을 찾아 드릴게요.` : `이번 주 AI 선물 답변엔 ${josa(S.word, "이", "가")} 없어요. 왜 골랐는지 알려 주면 비슷한데 안 뻔한 선물을 찾아 드릴게요.`;
+  const from = S.from, common = from ? new Set(reasonsOf(from)) : guess(S.word).reasons, sent = from ? null : voucher(S.word);
+  sky.dataset.w = sent ? "rain" : "clear";
+  stage(null, [], new Set(), sent ? "AI 구름 여섯 개는 하얗고, 카톡 선물하기 구름에서만 비가 온다" : "구름 여섯 개. 구름 하나가 AI 한 곳", !!sent);
+  $("verdict").textContent = from ? "다른 분야에서 찾기" : sent ? `카톡 ${sent.rank}위` : "기록 없음";
+  $("sentence").textContent = from ? `${josa(S.word, "은", "는")} ${from.q.topic} 질문에서 AI ${from.by.length}곳이 추천했어요. 지키고 싶은 이유를 고르면 다른 분야에서도 안 뻔한 선물을 찾아 드릴게요.` : sent ? `${josa(sent.name, "은", "는")} 2026년 카톡 선물하기에서 남에게 보낸 교환권 거래액 ${sent.rank}위예요. 이번 주 AI 6곳의 추천엔 없었어요.` : `이번 주 AI 선물 답변엔 ${josa(S.word, "이", "가")} 없어요. 왜 골랐는지 알려 주면 비슷한데 안 뻔한 선물을 찾아 드릴게요.`;
   P.innerHTML = `${searchForm(S.word)}
   <h2>${esc(josa(S.word, "을", "를"))} 왜 골랐어요?</h2><p class="hint">지키고 싶은 이유를 골라 주세요. 이 이유를 가진 안 뻔한 선물을 ${DATA.questions.length}개 분야에서 찾아요.</p>
-  <fieldset class="why">${ORDER.map(r => `<label style="--c:${COLOR[r]}"><span class="sw"></span><span><b>${esc(r)}</b>${common.has(r) ? `<small>${from ? "AI가 이 선물을 고른 이유" : "이런 선물에 흔한 이유"}</small>` : ""}</span><input type="checkbox" value="${esc(r)}" ${S.keep.has(r) ? "checked" : ""}></label>`).join("")}</fieldset>
+  <fieldset class="why">${[...ORDER.filter(r => common.has(r)), ...ORDER.filter(r => !common.has(r))].map(r => `<label style="--c:${COLOR[r]}"><span class="sw"></span><span><b>${esc(r)}</b>${common.has(r) ? `<small>${from ? "AI가 이 선물을 고른 이유" : "이런 선물에 흔한 이유"}</small>` : ""}</span><input type="checkbox" value="${esc(r)}" ${S.keep.has(r) ? "checked" : ""}></label>`).join("")}</fieldset>
   <p class="sub">분야 좁히기 (안 골라도 돼요)</p><p class="hint">고르면 그 분야에서만 찾아요. 안 고르면 전부에서 찾되, 비슷한 분야를 먼저 보여 줘요.</p>
   <ul class="topics">${DATA.questions.map(q => `<li><button type="button" data-t="${esc(q.slug)}" aria-pressed="${S.topics.has(q.slug)}">${esc(q.topic)}</button></li>`).join("")}</ul>
-  <button class="main wide" id="find"></button>${src(DATA.questions)}`;
+  <button class="main wide" id="find"></button>${sent ? `<p class="src">카톡 순위 출처: ${kakaoSource()}. 브랜드별 거래액 순위예요.</p>` : ""}${src(DATA.questions)}`;
   bindSearch();
   const label = () => { const b = $("find"); b.disabled = !S.keep.size; b.textContent = S.keep.size ? "비슷한데 안 뻔한 선물 찾기" : "이유를 하나 이상 골라 주세요" };
   label();
@@ -817,7 +831,7 @@ async function drawCard(g, a, kept, all) {
   return c;
 }
 const fileName = (g, a) => `${NAME}-${g.name}-대신-${a.name}.png`.replace(/[\\/:*?"<>|\s]+/g, "-");
-function toast(text) { const t = $("say-toast"); if (t) t.textContent = text }
+function toast(text) { const t = $("say-toast"); if (t) { t.textContent = text; if (t.scrollIntoView) t.scrollIntoView({ block: "nearest" }) } }
 
 async function card(g, a, kept, all) {
   const d = $("dlg");

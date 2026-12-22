@@ -22,7 +22,8 @@ const SCREENS = [
 const MORE = [
   ["분야", `go({ view: "topic", topic: DATA.questions[0] })`],
   ["덜 뻔한 선물", `open(GIFTS.find(g => g.by.length === 1 && reasonsOf(g).length))`],
-  ["기록 없는 선물", `find("스타벅스 기프티콘")`],
+  ["카톡 교환권 순위에 있는 선물", `find("스타벅스 기프티콘")`],
+  ["기록 없는 선물", `find("메가커피 쿠폰")`],
   ["AI가 한 말 펼치기", `go({ view: "home", gift: null, topic: null }); document.querySelectorAll("details").forEach(d => d.open = true)`],
 ];
 // 화면 밖으로 나간 요소와, 44px보다 낮은 단추

@@ -161,3 +161,14 @@ test("AI가 말하지 않은 것은 답 수를 그대로 센다", () => {
   data.questions[0].said.overlap = [{ ai: AIS[0], quote: "겹칠 수 있어요" }];
   assert.match(app({ data }).run("foundSection()"), /알려 준 답은 1편뿐이에요/);
 });
+
+test("카카오톡 교환권 순위는 교환권을 넣었을 때만 보인다", () => {
+  const data = structuredClone(DATA);
+  data.kakao = { url: "https://x", period: "2026년", brands: [], vouchers: [{ name: "스타벅스", names: ["스타벅스", "스벅"], rank: 1 }, { name: "배달의민족", names: ["배달의민족", "배민"], rank: 2 }, { name: "이마트·신세계상품권", names: ["이마트", "신세계"], rank: 3 }, { name: "투썸플레이스", names: ["투썸"], rank: 4 }, { name: "올리브영", names: ["올리브영"], rank: 5 }], busy_days: [] };
+  const { run } = app({ data });
+  const rank = w => run("(voucher(V) || {}).rank", w);
+  for (const w of ["스타벅스 기프티콘", "스타벅스", "스벅 아메리카노", "스타벅스 e카드 2만원권", "스타벅스 상품권 3만원"]) assert.equal(rank(w), 1, w);
+  for (const [w, n] of [["배민 상품권", 2], ["배민", 2], ["신세계상품권", 3], ["이마트 상품권", 3], ["투썸플레이스 기프티콘", 4], ["올리브영 기프트카드", 5]]) assert.equal(rank(w), n, w);
+  for (const w of ["스타벅스 텀블러", "올리브영 핸드크림", "이마트 와인", "투썸 케이크", "메가커피 기프티콘", "록시땅"]) assert.equal(rank(w), undefined, w);
+  assert.equal(app().run("voucher(V)", "스타벅스"), null);
+});

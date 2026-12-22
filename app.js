@@ -303,6 +303,168 @@ function src(questions) {
 }
 const recordLink = g => `<a href="${GENRANK}/e/${encodeURIComponent(g.page)}" target="_blank" rel="noopener">GenRank.com에서 ${esc(g.name)} 기록 보기</a>`;
 
+/* ---- AI가 말해 주지 않은 것: 인기 있다고는 하는데 겹칠 수 있다고는 안 한다 ---- */
+const saidOf = q => q.said || { popular: [], overlap: [], owned: [] };
+function findings() {
+  const sum = f => DATA.questions.reduce((n, q) => n + f(q), 0);
+  return { answers: sum(q => q.answered.length), popular: sum(q => saidOf(q).popular.length), overlap: sum(q => saidOf(q).overlap.length), owned: sum(q => saidOf(q).owned.length) };
+}
+const onlyFew = n => n ? `${n}편뿐이에요` : "한 편도 없어요";
+// 답 한 편이 구름 하나. 가로줄은 AI, 세로줄은 질문
+function answerSky() {
+  const cw = 18, ch = 17, left = 78, w = left + DATA.questions.length * cw, h = AIS.length * ch;
+  const cells = AIS.map(([ai, name], r) => `<text x="0" y="${r * ch + 12}">${name}</text>` + DATA.questions.map((q, c) => {
+    if (!q.answered.includes(ai)) return "";
+    return `<path class="${saidOf(q).popular.some(x => x.ai === ai) ? "said" : ""}" transform="translate(${left + c * cw} ${r * ch + 1}) scale(.145)" d="M24 62C2 62 2 34 24 33C26 12 54 6 64 22C80 12 96 22 93 36C114 38 112 62 92 62Z"/>`;
+  }).join("")).join("");
+  return `<svg class="answers" viewBox="0 0 ${w} ${h}" aria-hidden="true">${cells}</svg>`;
+}
+function kakaoFact(g) {
+  const names = new Set(namesOf(g));
+  return ((DATA.kakao && DATA.kakao.brands) || []).find(b => names.has(norm(b.name)));
+}
+const kakaoSource = () => `<a href="${esc(DATA.kakao.url)}" target="_blank" rel="noopener">카카오 발표</a> (${esc(DATA.kakao.period)})`;
+function foundSection() {
+  const f = findings();
+  if (!f.popular) return "";
+  const said = (h, q) => `<li>${esc(AI_NAME[h.ai] || "")} “${esc(h.quote)}”</li>`;
+  const list = key => DATA.questions.filter(q => saidOf(q)[key].length).map(q => `<li>${questionLink(q)}<ul>${saidOf(q)[key].map(h => said(h, q)).join("")}</ul></li>`).join("");
+  // AI 3곳 이상이 추천했고 카카오 발표에도 나온 브랜드
+  const both = ((DATA.kakao && DATA.kakao.brands) || []).map(b => ({ b, g: GIFTS.filter(g => g.by.length >= COMMON && kakaoFact(g) === b).sort((x, y) => y.by.length - x.by.length)[0] })).filter(x => x.g);
+  return `<section class="found"><h2><span>비구름은 ${f.popular}개, </span><span>우산 챙기라는 말은 ${f.overlap}번</span></h2>
+  <p>AI가 선물을 추천한 답 ${f.answers}편을 모두 살펴봤어요. ${f.popular}편이 인기 있다, 유명하다, 많이 찾는다고 했는데, 그래서 <b>남들 선물과 겹칠 수 있다고 알려 준 답은 ${onlyFew(f.overlap)}.</b></p>
+  ${answerSky()}<p class="key"><span class="dot said"></span>인기 있다고 한 답 <span class="dot"></span>그런 말이 없는 답</p>
+  ${both.length ? `<p>실제로도 겹치기 쉬워요. 2026년 카카오톡 선물하기 기록과 맞춰 봤어요.</p><ul class="real">${both.map(({ b, g }) => `<li><a href="${esc(hrefOf({ view: "forecast", gift: g }))}" data-g="${esc(g.id)}">${esc(g.name)}</a> AI ${g.by.length}곳 추천<small>${esc(b.fact)}</small></li>`).join("")}</ul><p class="src">출처: ${kakaoSource()}</p>` : ""}
+  <details class="src from"><summary>AI가 한 말 그대로 보기</summary>
+  <p>인기 있다고 한 답 ${f.popular}편. AI마다 첫 문장만 옮겼어요.</p><ul>${list("popular")}</ul>
+  ${f.overlap ? `<p>남들 선물과 겹칠 수 있다고 한 답 ${f.overlap}편</p><ul>${list("overlap")}</ul>` : ""}
+  ${f.owned ? `<p>받는 분이 이미 쓰는 것과 겹치는지 보라고 한 답은 ${f.owned}편 있었어요.</p><ul>${list("owned")}</ul>` : ""}</details>
+  <p class="src">${WEEK} 측정, 출처: <a href="${GENRANK}" target="_blank" rel="noopener">GenRank.com</a></p></section>`;
+}
+
+/* ---- 선물 줄 날: 사는 날을 휴대폰 달력에 넣고, 적어 둔 선물이 그사이 뻔해졌는지 다시 보여 준다 ---- */
+const LUNAR = { "설날": { 2027: "02-07", 2028: "01-27" }, "추석": { 2027: "09-15", 2028: "10-03" } };
+const SOLAR = [["밸런타인데이", "02-14"], ["화이트데이", "03-14"], ["어린이날", "05-05"], ["어버이날", "05-08"], ["스승의 날", "05-15"], ["빼빼로데이", "11-11"], ["크리스마스", "12-25"]];
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const dayOf = text => { const [y, m, d] = text.split("-").map(Number); return new Date(y, m - 1, d) };
+const plus = (text, n) => { const d = dayOf(text); d.setDate(d.getDate() + n); return ymd(d) };
+const between = (from, to) => Math.round((dayOf(to) - dayOf(from)) / 864e5);
+const shortDay = text => { const d = dayOf(text); return `${d.getMonth() + 1}월 ${d.getDate()}일(${"일월화수목금토"[d.getDay()]})` };
+// 내일부터 다가오는 선물 날 몇 개
+function comingDays(today, count) {
+  const y = Number(today.slice(0, 4)), out = [];
+  for (const year of [y, y + 1]) {
+    for (const [name, md] of SOLAR) out.push({ name, date: `${year}-${md}` });
+    for (const [name, by] of Object.entries(LUNAR)) if (by[year]) out.push({ name, date: `${year}-${by[year]}` });
+  }
+  return out.filter(d => d.date > today).sort((a, b) => a.date < b.date ? -1 : 1).slice(0, count);
+}
+// 사는 날 = 주는 날에서 며칠 앞. 이미 지났으면 내일
+const buyDay = (today, date, lead) => { const b = plus(date, -lead), next = plus(today, 1); return b < next ? next : b };
+const pageOf = g => new URL(hrefOf({ view: "forecast", gift: g }), location.href).href;
+function eventOf(g, day) {
+  return {
+    title: `${g.name} 사는 날`,
+    text: `${day.name ? `${day.name}, ` : ""}${shortDay(day.date)}에 줄 선물이에요.\n그사이 뻔해졌는지 보기: ${pageOf(g)}\n카카오톡 선물하기에서 찾기: ${kakao(g)}`,
+    start: `${compact(day.buy)}T090000`, end: `${compact(day.buy)}T093000`,
+  };
+}
+const compact = text => text.replace(/-/g, "");
+// 달력 파일(RFC 5545). 한 줄은 75바이트까지라 긴 줄은 접는다
+function icsOf(e, stamp) {
+  const text = t => t.replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
+  const fold = line => {
+    let out = "", size = 0;
+    for (const ch of line) {
+      const c = ch.codePointAt(0), n = c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4;
+      if (size + n > 74) { out += "\r\n "; size = 1 }
+      out += ch; size += n;
+    }
+    return out;
+  };
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//geugeo-malgo//gift//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+    `UID:${e.start}-${stamp}@geugeo-malgo`, `DTSTAMP:${stamp}`, `DTSTART:${e.start}`, `DTEND:${e.end}`,
+    `SUMMARY:${text(e.title)}`, `DESCRIPTION:${text(e.text)}`, "TRANSP:TRANSPARENT",
+    "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${text(e.title)}`, "TRIGGER:PT0S", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
+}
+const googleOf = e => "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: e.title, dates: `${e.start}/${e.end}`, ctz: "Asia/Seoul", details: e.text });
+
+// 적어 둔 선물은 이 휴대폰(브라우저)에만 남는다
+const KEEP = "geugeo-malgo.gifts";
+function saved() {
+  try { return JSON.parse(localStorage.getItem(KEEP)) || [] } catch (_) { return [] }
+}
+function store(list) {
+  try { localStorage.setItem(KEEP, JSON.stringify(list)); return true } catch (_) { return false }
+}
+function saveGift(g, day) {
+  const item = { q: g.q.slug, name: g.name, n: g.by.length, week: DATA.week, day: day.name, date: day.date, buy: day.buy };
+  return store([...saved().filter(x => !(x.q === item.q && x.name === item.name)), item].sort((a, b) => a.date < b.date ? -1 : 1));
+}
+// 저장할 때와 지금의 추천 수를 견준 한 줄
+function since(item, now) {
+  if (!now) return "이번 주 AI 추천에선 빠졌어요.";
+  if (item.week === DATA.week) return `AI ${now.by.length}곳 추천. ${shortDay(plus(DATA.week, 7))} 주에 다시 재면 달라졌는지 보여 드려요.`;
+  const d = now.by.length - item.n;
+  if (!d) return `저장할 때처럼 AI ${now.by.length}곳만 추천해요.`.replace("곳만", now.by.length > RARE ? "곳이" : "곳만");
+  return `저장할 땐 AI ${item.n}곳, 지금은 ${now.by.length}곳. ${d > 0 ? (now.by.length > RARE ? "이제 뻔해졌어요. 눌러서 바꿔 보세요." : "조금 뻔해졌어요.") : "덜 뻔해졌어요."}`;
+}
+function savedSection(today) {
+  const list = saved().filter(x => x && x.date >= today);
+  if (!list.length) return "";
+  return `<section class="mine"><h2>적어 둔 선물</h2><ul>${list.map((x, i) => {
+    const now = GIFTS.find(g => g.q.slug === x.q && g.name === x.name), left = between(today, x.date), topic = topicBySlug(x.q);
+    const href = now ? hrefOf({ view: "forecast", gift: now }) : topic ? hrefOf({ view: "topic", topic }) : ROOT;
+    return `<li><b class="dday">${left ? `D-${left}` : "오늘"}</b><span><a href="${esc(href)}" ${now ? `data-g="${esc(now.id)}"` : ""}>${esc(x.name)}</a><small><span>${esc(x.day || "선물 날")} ${shortDay(x.date)}, </span><span>${today < x.buy ? `${shortDay(x.buy)}에 사기` : "이제 사야 해요"}</span></small><small>${since(x, now)}</small></span><button type="button" data-del="${i}" aria-label="${esc(x.name)} 지우기">지우기</button></li>`;
+  }).join("")}</ul></section>`;
+}
+function bindSaved(P, today) {
+  P.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    store(saved().filter(x => x && x.date >= today).filter((_, i) => i !== Number(b.dataset.del)));
+    render();
+  });
+}
+
+function askDay(g) {
+  const d = $("dlg"), today = ymd(new Date()), days = comingDays(today, 6);
+  let pick = { ...days[0] }, lead = 7;
+  d.setAttribute("aria-label", "선물 줄 날");
+  d.innerHTML = `<div class="when"><h2>${esc(g.name)}, 언제 줄 거예요?</h2>
+  <div class="days" role="group" aria-label="다가오는 날">${days.map((x, i) => `<button type="button" data-day="${i}">${esc(x.name)}<small>${shortDay(x.date)}</small></button>`).join("")}</div>
+  <label class="date">다른 날 <input type="date" id="day" min="${plus(today, 1)}"></label>
+  <div class="days lead" role="group" aria-label="사는 날">${[[3, "3일 전"], [7, "1주 전"], [14, "2주 전"]].map(([n, t]) => `<button type="button" data-lead="${n}">${t}에 사기</button>`).join("")}</div>
+  <p id="plan" role="status"></p>
+  <button class="main wide" id="ics" type="button">휴대폰 달력에 넣기</button>
+  <a class="plain" id="gcal" target="_blank" rel="noopener">구글 캘린더에 넣기</a>
+  <button class="more" id="x" type="button">닫기</button><p id="say-toast" role="status"></p></div>`;
+  const now = () => ({ ...pick, buy: buyDay(today, pick.date, lead) });
+  const draw = () => {
+    d.querySelectorAll("[data-day]").forEach(b => b.setAttribute("aria-pressed", days[b.dataset.day].date === pick.date && days[b.dataset.day].name === pick.name));
+    d.querySelectorAll("[data-lead]").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.lead) === lead));
+    const day = now(), busy = DATA.kakao && DATA.kakao.busy_days.includes(pick.name);
+    const left = between(today, pick.date), late = plus(pick.date, -lead) < day.buy ? `${left}일밖에 안 남아서 ` : "";
+    $("plan").textContent = `${late}${shortDay(day.buy)} 아침 9시로 넣어 드려요. 그날 열면 이 선물이 그사이 뻔해졌는지 볼 수 있어요.${busy ? ` ${josa(pick.name, "은", "는")} 카카오톡 선물이 가장 많이 몰리는 날 중 하나예요.` : ""}`;
+    $("gcal").href = googleOf(eventOf(g, day));
+  };
+  const done = () => toast(saveGift(g, now()) ? "처음 화면에도 적어 뒀어요. 다시 오면 그사이 뻔해졌는지 보여 드려요." : "달력에 넣어 주세요. 이 브라우저에선 처음 화면에 적어 둘 수 없어요.");
+  d.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { pick = { ...days[b.dataset.day] }; $("day").value = ""; draw() });
+  d.querySelectorAll("[data-lead]").forEach(b => b.onclick = () => { lead = Number(b.dataset.lead); draw() });
+  $("day").onchange = () => { if ($("day").value > today) { pick = { name: "", date: $("day").value }; draw() } };
+  $("ics").onclick = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([icsOf(eventOf(g, now()), new Date().toISOString().replace(/[-:]|\.\d+/g, ""))], { type: "text/calendar;charset=utf-8" }));
+    link.download = `${g.name}-사는-날.ics`.replace(/[\\/:*?"<>|\s]+/g, "-");
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    done();
+  };
+  $("gcal").onclick = done;
+  $("x").onclick = () => d.close();
+  draw();
+  d.showModal();
+}
+
 // 카카오톡 선물하기 검색. 브랜드 이름만으로는 다른 물건이 섞이는 분야는 물건 이름을 붙여 찾는다
 const THING = {
   "beauty-bath-best-hand-cream": "핸드크림", "chocolates-gifting-ko": "초콜릿", "home-bedding-transactional-towel": "수건",
@@ -313,11 +475,12 @@ function kakao(g) {
   const word = thing && !norm(name).includes(thing) ? `${name} ${thing}` : name;
   return "https://gift.kakao.com/search/result?query=" + encodeURIComponent(word);
 }
-// 고른 선물로 이어서 할 일: 사러 가기, 카드로 남기기, 근거 보기
-const DO_BAR = `<div class="do two"><a class="main wide" id="buy" target="_blank" rel="noopener">카카오톡 선물하기에서 찾기</a><button class="plain" id="cardb" type="button">카드 저장</button></div><p class="record" id="record"></p>`;
+// 고른 선물로 이어서 할 일: 사러 가기, 줄 날 정하기, 카드로 남기기, 근거 보기
+const DO_BAR = `<div class="do two"><a class="main wide" id="buy" target="_blank" rel="noopener">카카오톡에서 찾기</a><button class="plain" id="when" type="button">줄 날 정하기</button></div><button class="more" id="cardb" type="button">카드 이미지로 저장하거나 보내기</button><p class="record" id="record"></p>`;
 function setDo(g) {
   $("buy").href = kakao(g);
   $("buy").setAttribute("aria-label", `${g.name}, 카카오톡 선물하기에서 찾기`);
+  $("when").onclick = () => askDay(g);
   $("record").innerHTML = recordLink(g);
 }
 
@@ -384,12 +547,14 @@ function render() {
     const common = GIFTS.filter(x => x.by.length >= COMMON).sort((a, b) => b.by.length - a.by.length || a.name.localeCompare(b.name, "ko"));
     const shown = S.all ? common : common.slice(0, 8);
     const count = n => GIFTS.filter(x => x.by.length === n).length;
-    P.innerHTML = `${searchForm("")}
+    const today = ymd(new Date());
+    P.innerHTML = `${searchForm("")}${savedSection(today)}
     <h2>분야별로 보기</h2><p class="hint">선물 질문 ${DATA.questions.length}개에 AI 6곳이 한 답을 모았어요.</p>
     <ul class="topics">${DATA.questions.map(q => `<li><a href="${esc(hrefOf({ view: "topic", topic: q }))}" data-t="${esc(q.slug)}">${esc(q.topic)}</a></li>`).join("")}</ul>
+    ${foundSection()}
     <h2>이번 주 뻔한 선물</h2><p class="hint">AI가 추천한 선물 ${GIFTS.length}개 중 ${count(6)}개는 AI 6곳이 전부 추천했고, ${count(1)}개는 한 곳만 추천했어요. 눌러서 바꿔 보세요.</p>
     ${weekList(shown)}${!S.all && common.length > shown.length ? `<button class="more" id="all" type="button">${common.length}개 전부 보기</button>` : ""}${src(DATA.questions)}`;
-    bindSearch(); bindList(P);
+    bindSearch(); bindList(P); bindSaved(P, today);
     P.querySelectorAll("[data-t]").forEach(b => b.onclick = e => here(e) && go({ view: "topic", topic: DATA.questions.find(q => q.slug === b.dataset.t) }));
     if ($("all")) $("all").onclick = () => { S.all = true; render() };
     return;
@@ -421,6 +586,8 @@ function render() {
     const rare = g.by.length <= RARE;
     const missing = AIS.map(a => a[0]).filter(m => g.q.answered.includes(m) && !g.by.includes(m)).map(m => AI_NAME[m]);
     const diff = g.by.length ? `<p class="diff">추천한 곳: ${inOrder(g.by).map(m => `<span>${esc(AI_NAME[m])}</span>`).join(", ")}${missing.length ? `<br>추천 안 한 곳: ${missing.map(n => `<span>${esc(n)}</span>`).join(", ")}` : ""}<br>${recordLink(g)}</p>` : "";
+    const fact = kakaoFact(g), warned = saidOf(g.q).overlap.filter(h => g.by.includes(h.ai)).length;
+    const real = `${fact ? `<p class="diff">실제로도 많이 오가요: 2026년 카카오톡 선물하기에서 ${esc(fact.fact)}예요. 출처: ${kakaoSource()}</p>` : ""}${rare || !g.q.said || warned ? "" : `<p class="diff">추천한 ${g.by.length}곳 중 남들 선물과 겹칠 수 있다고 알려 준 곳은 없어요.</p>`}`;
     const row = (r, has) => {
       const qs = g.reasons[r] || [];
       const say = qs.length ? `${esc(AI_NAME[qs[0].ai] || "")} “${esc(qs[0].quote)}”${qs.length > 1 ? ` 외 ${qs.length - 1}곳` : ""}` : "AI가 이 선물에 대해선 말하지 않은 이유예요.";
@@ -429,16 +596,17 @@ function render() {
     if (rare) {
       const other = GIFTS.filter(x => x.q !== g.q && x.by.length >= COMMON && namesOf(x).some(n => namesOf(g).includes(n))).sort((a, b) => b.by.length - a.by.length)[0];
       P.innerHTML = `<h2>${other ? `${esc(g.q.topic)} 분야에선 덜 뻔한 선물이에요` : g.by.length < RARE ? "이미 안 뻔한 선물이에요" : "이 정도면 덜 뻔한 선물이에요"}</h2><p class="hint">AI ${answeredCount(g)}곳 중 ${g.by.length}곳만 추천했어요.${own.length ? " AI가 이 선물을 고른 이유예요." : ""}</p>${diff}${other ? `<p class="diff">다른 분야에선 뻔해요: <a id="other" href="${esc(hrefOf({ view: "forecast", gift: other }))}">${esc(other.q.topic)} 질문에선 AI ${other.by.length}곳이 추천</a></p>` : ""}
-      ${own.length ? `<fieldset class="why">${own.map(r => row(r, true)).join("")}</fieldset>` : `<p>AI가 이 선물을 고른 이유는 따로 말하지 않았어요.</p>`}
-      <div class="do"><a class="main wide" id="buy" target="_blank" rel="noopener" href="${esc(kakao(g))}">${esc(g.name)}, 카카오톡 선물하기에서 찾기</a>
-      <a class="plain" id="topic" href="${esc(hrefOf({ view: "topic", topic: g.q }))}">${esc(g.q.topic)} 분야 더 보기</a></div>${src([g.q])}`;
+      ${own.length ? `<fieldset class="why">${own.map(r => row(r, true)).join("")}</fieldset>` : `<p>AI가 이 선물을 고른 이유는 따로 말하지 않았어요.</p>`}${real}
+      <div class="do two"><a class="main wide" id="buy" target="_blank" rel="noopener" href="${esc(kakao(g))}" aria-label="${esc(g.name)}, 카카오톡 선물하기에서 찾기">카카오톡에서 찾기</a><button class="plain" id="when" type="button">줄 날 정하기</button></div>
+      <p class="record"><a id="topic" href="${esc(hrefOf({ view: "topic", topic: g.q }))}">${esc(g.q.topic)} 분야 더 보기</a></p>${src([g.q])}`;
+      $("when").onclick = () => askDay(g);
       if (other) $("other").onclick = e => here(e) && open(other);
       $("topic").onclick = e => here(e) && go({ view: "topic", topic: g.q });
       return;
     }
     const head = own.length ? "다들 이걸 사는 이유" : "AI가 이유는 말하지 않았어요";
     const hint = own.length ? "지키고 싶은 이유만 남기세요. 이 이유를 그대로 가진 안 뻔한 선물을 찾아요." : "이 선물에서 지키고 싶은 점을 골라 주세요. 그 점을 가진 안 뻔한 선물을 찾아요.";
-    P.innerHTML = `<h2>${head}</h2><p class="hint">${hint}</p>${diff}
+    P.innerHTML = `<h2>${head}</h2><p class="hint">${hint}</p>${diff}${real}
     ${own.length ? `<fieldset class="why">${own.map(r => row(r, true)).join("")}</fieldset>` : ""}
     ${extra.length ? `<p class="sub">${own.length ? "다른 이유로 찾을 수도 있어요" : "고를 수 있는 이유"}</p><fieldset class="why">${extra.map(r => row(r, false)).join("")}</fieldset>` : ""}
     ${!own.length && !extra.length ? `<p>이번 주엔 같은 분야에서 이유를 확인한 덜 뻔한 선물이 없어요.</p>` : `<button class="main wide" id="next" ${S.keep.size ? "" : "disabled"}>안 뻔한 선물 찾기</button>`}${src([g.q])}`;
@@ -653,6 +821,7 @@ function toast(text) { const t = $("say-toast"); if (t) t.textContent = text }
 
 async function card(g, a, kept, all) {
   const d = $("dlg");
+  d.setAttribute("aria-label", "선물 카드");
   d.innerHTML = `<div class="card"><p class="making">카드를 그리는 중이에요.</p></div>
   <div class="acts"><button class="plain" id="x" type="button">닫기</button><button class="main" id="sv" type="button" disabled>이미지 저장</button><button class="main" id="sh" type="button">공유하기</button></div><p id="say-toast" role="status"></p>`;
   $("x").onclick = () => d.close();
@@ -744,7 +913,7 @@ function meta(s) {
     return { title: `${g.name} 대신 뭐가 좋을까? ${weather(g.by.length)[1]} (${g.q.topic}) | ${NAME}`, description: `${n}${own.length ? ` 다들 사는 이유는 ${own.join(", ")}.` : ""}${alts.length ? ` 덜 뻔한 대안: ${alts.join(", ")}.` : ""} ${tail}` };
   }
   if (s.view === "similar" || s.view === "none") return { title: `${s.word} 대신 안 뻔한 선물 | ${NAME}`, description: tail };
-  return { title: `${NAME}: 안 뻔한데 실용적인 선물`, description: `사려던 선물이 얼마나 뻔한지 AI 6곳의 추천으로 보고, 다들 그 선물을 사는 이유는 지키면서 덜 뻔한 선물로 바꿔 줍니다. ${tail}` };
+  return { title: `${NAME}: 안 뻔한데 실용적인 선물`, description: `사려던 선물이 얼마나 뻔한지 AI 6곳의 추천으로 보고, 다들 그 선물을 사는 이유는 지키면서 덜 뻔한 선물로 바꿔 줍니다. AI 답 ${findings().answers}편 중 남들 선물과 겹칠 수 있다고 알려 준 답은 ${findings().overlap}편. ${tail}` };
 }
 function remember(replace) {
   const h = hrefOf(S), same = h === location.pathname + location.hash;

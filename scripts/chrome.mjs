@@ -1,4 +1,4 @@
-// 설치된 크롬을 화면 없이 띄워 조종하는 최소 도구 (추가 패키지 없음). 공유 그림을 만들 때만 쓴다.
+// 설치된 크롬을 화면 없이 띄워 조종하는 최소 도구 (추가 패키지 없음). 공유 그림을 만들고 화면을 잴 때만 쓴다.
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";

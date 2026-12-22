@@ -30,17 +30,17 @@ const DATA = {
   ],
 };
 
-function app({ hash = "", state = null } = {}) {
+function app({ hash = "", state = null, data = DATA, storage } = {}) {
   const els = {};
   const element = () => ({ innerHTML: "", textContent: "", className: "", dataset: {}, classList: { toggle() {} }, setAttribute() {}, getAttribute: () => null, querySelectorAll: () => [], insertAdjacentHTML() {}, remove() {}, focus() {} });
   const context = vm.createContext({
     document: { documentElement: { dataset: { root: "/" } }, getElementById: id => els[id] ??= element(), querySelectorAll: () => [], title: "" },
     location: { href: "http://x/", pathname: "/", hash },
     history: { state, pushState() {}, replaceState() {} },
-    addEventListener() {}, scrollTo() {}, setTimeout: () => 0, clearTimeout() {}, fetch: () => new Promise(() => {}), URL, URLSearchParams,
+    localStorage: storage, addEventListener() {}, scrollTo() {}, setTimeout: () => 0, clearTimeout() {}, fetch: () => new Promise(() => {}), URL, URLSearchParams,
   });
   vm.runInContext(fs.readFileSync(new URL("../app.js", import.meta.url), "utf8"), context);
-  context.INPUT = JSON.stringify(DATA);
+  context.INPUT = JSON.stringify(data);
   vm.runInContext("use(JSON.parse(INPUT))", context);
   return { els, run: (code, value) => { context.V = value; return vm.runInContext(code, context) } };
 }
@@ -106,4 +106,58 @@ test("기록이 있는 선물을 다른 분야에서 찾을 때 「기록 없음
   assert.equal(els.verdict.textContent, "다른 분야에서 찾기");
   assert.match(els.sentence.textContent, /AI 6곳이 추천/);
   assert.match(run("hrefOf(S)"), /fq=fashion/);
+});
+
+/* ---- 선물 줄 날과 적어 둔 선물 ---- */
+const memory = () => { const m = {}; return { getItem: k => m[k] ?? null, setItem: (k, v) => { m[k] = v } } };
+test("다가오는 선물 날은 내일부터, 해를 넘겨서도 차례대로", () => {
+  assert.equal(run(`comingDays("2026-12-22", 4).map(d => d.name + d.date).join()`), "크리스마스2026-12-25,설날2027-02-07,밸런타인데이2027-02-14,화이트데이2027-03-14");
+  assert.equal(run(`comingDays("2026-12-25", 1)[0].name`), "설날");
+  assert.equal(run(`comingDays("2027-09-01", 1)[0].name`), "추석");
+});
+test("사는 날은 주는 날보다 앞이고, 이미 지났으면 내일", () => {
+  assert.equal(run(`buyDay("2026-12-22", "2027-02-07", 7)`), "2027-01-31");
+  assert.equal(run(`buyDay("2026-12-22", "2026-12-25", 7)`), "2026-12-23");
+  assert.equal(run(`buyDay("2026-12-31", "2027-01-01", 3)`), "2027-01-01");
+});
+test("달력 파일: 줄은 75바이트까지, 쉼표와 줄바꿈은 피해 쓰고, 접은 줄을 펴면 원래 글", () => {
+  const ics = run(`icsOf(eventOf(GIFTS.find(g => g.name === "Chanel"), { name: "설날", date: "2027-02-07", buy: "2027-01-31" }), "20261222T000000Z")`);
+  const lines = ics.split("\r\n");
+  assert.equal(lines.at(-1), "");
+  for (const l of lines) assert.ok(Buffer.byteLength(l) <= 75, l);
+  const open = ics.replace(/\r\n /g, "");
+  assert.match(open, /\r\nDTSTART:20270131T090000\r\nDTEND:20270131T093000\r\n/);
+  assert.match(open, /SUMMARY:Chanel 사는 날\r\n/);
+  assert.match(open, /DESCRIPTION:설날\\, 2월 7일\(일\)에 줄 선물이에요\.\\n그사이 뻔해졌는지 보기: http:\/\/x\/fashion-accessories-best-scarf-2\/chanel\/\\n/);
+});
+test("적어 둔 선물은 주가 바뀌면 뻔해졌는지 견준다", () => {
+  const storage = memory(), { run } = app({ storage });
+  run(`saveGift(GIFTS.find(g => g.name === "조말론"), { name: "설날", date: "2027-02-07", buy: "2027-01-31" })`);
+  run(`saveGift(GIFTS.find(g => g.name === "조말론"), { name: "설날", date: "2027-02-07", buy: "2027-01-31" })`);
+  assert.equal(run("saved().length"), 1);
+  assert.match(run(`savedSection("2026-12-22")`), /D-47/);
+  assert.match(run(`savedSection("2026-12-22")`), /12월 27일\(일\) 주에 다시 재면/);
+  assert.equal(run(`savedSection("2027-02-08")`), "");
+  const say = (n, by) => run(`since({ week: "2026-12-13", n: V[0] }, V[1] === null ? undefined : { by: Array(V[1]).fill("x") })`, [n, by]);
+  assert.match(say(1, 4), /이제 뻔해졌어요/);
+  assert.match(say(1, 2), /조금 뻔해졌어요/);
+  assert.match(say(2, 1), /덜 뻔해졌어요/);
+  assert.match(say(1, 1), /저장할 때처럼 AI 1곳만/);
+  assert.match(say(1, null), /추천에선 빠졌어요/);
+});
+test("저장을 막은 브라우저에서도 멈추지 않는다", () => {
+  const { run } = app({ storage: { getItem() { throw new Error("막힘") }, setItem() { throw new Error("막힘") } } });
+  assert.equal(run(`savedSection("2026-12-22")`), "");
+  assert.equal(run(`saveGift(GIFTS[0], { name: "", date: "2027-01-01", buy: "2026-12-30" })`), false);
+});
+test("AI가 말하지 않은 것은 답 수를 그대로 센다", () => {
+  const data = structuredClone(DATA);
+  data.questions[0].said = { popular: [{ ai: AIS[0], quote: "인기예요" }, { ai: AIS[1], quote: "유명해요" }], overlap: [], owned: [] };
+  data.kakao = { url: "https://x", period: "2026년", brands: [{ name: "정관장", fact: "4위" }], busy_days: [] };
+  const { run } = app({ data });
+  assert.deepEqual({ ...run("findings()") }, { answers: 78, popular: 2, overlap: 0, owned: 0 });
+  assert.match(run("foundSection()"), /비구름은 2개, <\/span><span>우산 챙기라는 말은 0번/);
+  assert.match(run("foundSection()"), /정관장<\/a> AI 6곳 추천/);
+  data.questions[0].said.overlap = [{ ai: AIS[0], quote: "겹칠 수 있어요" }];
+  assert.match(app({ data }).run("foundSection()"), /알려 준 답은 1편뿐이에요/);
 });

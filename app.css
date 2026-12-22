@@ -44,11 +44,11 @@ button{cursor:pointer}
 .wide{width:100%;margin-top:20px}
 
 .week{list-style:none;margin:0;padding:0}
-.week a{color:inherit;text-decoration:none;width:100%;display:grid;grid-template-columns:104px 1fr auto;gap:12px;align-items:center;min-height:60px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.week a{color:inherit;text-decoration:none;width:100%;display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:60px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
 .week li:last-child a{border-bottom:0}
 .week a:hover .nm{text-decoration:underline;text-underline-offset:4px}
 .week .w{font:700 18px "Bagel Fat One","Malgun Gothic",sans-serif}
-.week .nm{font-weight:500}
+.week .nm{font-weight:500;overflow-wrap:anywhere}
 .week .ch{font-size:14px;color:var(--ink-2)}
 
 /* 이유 = 조각보 한 조각 */
@@ -134,3 +134,50 @@ dialog::backdrop{background:rgba(20,36,58,.6)}
 .notice{margin:0 0 20px;padding:14px 16px;border:2px solid var(--ink);border-radius:10px}
 .notice p{margin:0}
 .notice .plain{min-height:44px;margin-top:10px;padding:0 16px;border-radius:10px;font-weight:600}
+
+/* AI가 말해 주지 않은 것: 답 한 편이 구름 하나 */
+.found{margin:0 0 32px;padding:20px 0 4px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.found h2{font:400 25px/1.3 "Bagel Fat One","Malgun Gothic",sans-serif;margin-bottom:8px}
+.found h2 span{display:inline-block;white-space:pre-wrap}
+.found p{margin:0 0 12px}
+.found .src{margin-top:8px}
+.found a{color:inherit;text-underline-offset:3px}
+.answers{display:block;width:100%;margin:16px 0 8px;overflow:visible}
+.answers text{font:500 11px "IBM Plex Sans KR","Malgun Gothic",sans-serif;fill:var(--ink-2)}
+.answers path{fill:#fff;stroke:#9FB0C0;stroke-width:6}
+.answers .said{fill:#1B2C45;stroke:#1B2C45}
+.found .key{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:14px;color:var(--ink-2)}
+.dot{width:14px;height:10px;border:1.5px solid #9FB0C0;border-radius:5px;background:#fff}
+.dot.said{border-color:#1B2C45;background:#1B2C45}
+.dot:not(.said){margin-left:10px}
+.found .real{list-style:none;margin:0 0 8px;padding:0}
+.found .real li{padding:8px 0;border-top:1px solid var(--line)}
+.found .real a{font-weight:600}
+.found .real small{display:block;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.found .from ul ul{padding-left:14px;list-style:none}
+/* 적어 둔 선물 */
+.mine{margin:0 0 28px}
+.mine ul{list-style:none;margin:8px 0 0;padding:0}
+.mine li{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.mine .dday{font:400 22px/1.2 "Bagel Fat One","Malgun Gothic",sans-serif;color:var(--red)}
+.mine a{color:inherit;font-weight:600;text-underline-offset:3px}
+.mine small{display:block;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.mine small span{display:inline-block;white-space:pre}
+.mine button{min-height:44px;margin:-8px 0;padding:0 4px;border:0;background:none;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+/* 줄 날 정하기 */
+.when{padding:22px 20px 12px}
+.when h2{margin:0 0 14px;font-size:20px;line-height:1.35;font-weight:600}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.days button{min-height:52px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:600;line-height:1.3}
+.days small{display:block;font-size:13px;font-weight:400;color:var(--ink-2)}
+.days button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.days button[aria-pressed=true] small{color:#DCE6F0}
+.days.lead{grid-template-columns:repeat(3,1fr);margin-top:16px}
+.days.lead button{min-height:44px;padding:4px;font-size:14px}
+.date{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:15px}
+.date input{flex:1;min-width:0;min-height:48px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:#fff}
+#plan{margin:14px 0 0;font-size:15px}
+.when .wide{margin-top:14px}
+.when .plain{display:grid;place-items:center;min-height:48px;margin-top:8px;border-radius:10px;color:inherit;font-weight:600;text-decoration:none}
+.when .more{display:block;margin:4px auto 0}
+.when #say-toast{padding:0 0 8px;text-align:center}

@@ -7,6 +7,7 @@
 2. 선물마다 「추천한 AI」가 실제 답변 글에 그 이름을 쓴 AI와 맞는지 (계산 코드와 따로, 글에서 직접 찾음)
 3. 인용문이 그 AI의 실제 답변에 그대로 있는지
 4. 지난주 숫자도 지난주 답변 글과 맞는지
+5. 「인기 있다」「겹치는지 보라」고 말한 문장이 그 AI의 실제 답변에 그대로 있는지
 """
 import json
 import re
@@ -157,9 +158,19 @@ for q in DATA["questions"]:
                 if flat(h["quote"])[:60] not in raw.get(h["ai"], ""):
                     problems.append(f"[인용이 답변에 없음] {q['topic']} / {g['name']} / {reason} / {h['ai']}: {h['quote'][:50]}")
 
+said = 0
+for q in DATA["questions"]:
+    raw = {r["model_id"]: flat(re.sub(r"\]\([^)]*\)|\[\d+(?:,\s*\d+)*\]", "", r.get("response_text") or "")) for r in now[q["slug"]]["responses"]}
+    for kind, hs in q["said"].items():
+        for h in hs:
+            said += 1
+            if flat(h["quote"].strip("…")) not in raw.get(h["ai"], ""):
+                problems.append(f"[말한 문장이 답변에 없음] {q['topic']} / {kind} / {h['ai']}: {h['quote'][:50]}")
+
 print(f"2. 선물 {checked}개의 이번 주 추천 AI를 답변 글과 대조")
 print(f"3. 인용 {quotes}개를 답변 원문과 대조")
 print(f"4. 선물 {before_checked}개의 지난주 추천 AI를 지난주 답변 글과 대조")
+print(f"5. 인기·겹침을 말한 문장 {said}개를 답변 원문과 대조")
 kinds = {}
 for p in problems:
     kinds.setdefault(p.split("]")[0] + "]", []).append(p)

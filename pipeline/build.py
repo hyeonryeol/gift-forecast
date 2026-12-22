@@ -14,8 +14,10 @@ from .group import answered, build_groups, english_words, is_place, recommenders
 from .mention import mentioned_by
 from .reasons import _keys
 from .reasons import extract
+from .said import said
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "gifts.json"
+KAKAO = Path(__file__).with_name("kakao.json")
 MODEL_NAMES = {
     "openai/gpt-6-luna": "ChatGPT",
     "anthropic/claude-haiku-5.5": "Claude",
@@ -87,6 +89,7 @@ def build_question(now, before, details):
         "topic": TOPICS.get(now["question"]["slug"], ""),
         "answered": sorted(answered(now)),
         "answered_before": sorted(answered(before)),
+        "said": said(now),
         "gifts": gifts,
     }
 
@@ -100,6 +103,8 @@ def build(fresh=False):
         "questions": [build_question(now[s], before[s], details) for s in now],
         # 영어로 넣은 선물 이름을 한글로 읽어 찾도록 앱에 주는 낱말 사전 (GenRank 다른 표기에서 배운 것 + 손으로 넣은 것)
         "words": english_words(),
+        # 카카오톡 선물하기 공식 발표에서 손으로 옮긴 값 (출처 주소 포함)
+        "kakao": json.loads(KAKAO.read_text(encoding="utf-8")),
     }
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")

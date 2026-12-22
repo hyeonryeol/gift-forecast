@@ -30,6 +30,28 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "아기 옷 선물로 많이 언급되는 브랜드를 가격대와 스타일별로 정리했습니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "밍크뮤 (Mink Miu): 여아 옷으로 특히 인기가 많으며, 사랑스럽고 화사한 디자인(레이스, 리본 등)이 많습니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "예산과 원하는 스타일에 맞춰 고를 수 있도록 인기 브랜드들을 정리해 드립니다."
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "quote": "블루독베이비 | 귀엽고 다양한 디자인, 아들 선물로 인기 | 아들 선물이나 다양한 스타일 선호 시"
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "밍크뮤",
@@ -634,6 +656,28 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "…4종 세트가 12,900원으로 소개되어 있고, 산리오 시나모롤 쿠로미 마이멜로디 피규어세트 케이크 장식 생일선물도 생일 선물로 많이 찾습니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "실패 확률이 낮고 선물로 인기가 많은 대표적인 캐릭터 피규어 세트들을 추천해 드립니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "어린이 선물이나 디즈니 공주 시리즈를 좋아하는 분들에게 인기가 많습니다."
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "quote": "포켓몬스터 | 카드 수집 및 캐릭터 인기가 높음 | 다양한 연령대"
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "산리오",
@@ -1358,6 +1402,41 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "4~6세: 역할놀이 세트가 인기입니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "실패 확률을 줄이고 아이들에게 꾸준히 사랑받는 인기 장난감들을 연령대별/종류별로 추천해 드릴게요!"
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "quote": "티니핑과 헬로카봇이 인기 캐릭터로 소개됐어요."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "유아부터 초등학생까지 연령대별 난이도에 맞춰 고를 수 있어 실패 확률이 낮은 스테디셀러입니다."
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "quote": "가격대를 알려주시면 그에 맞는 인기 장난감으로 골라 드릴게요."
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "quote": "어린이날 선물로 인기 있는 장난감은 아이의 연령대와 관심사에 따라 다양하며, 특히 캐릭터 장난감, 조립 장난감, 체험형 장난감이 선호됩니다."
+     }
+    ],
+    "overlap": [],
+    "owned": [
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "quote": "3세 이상에게 선물한다면, 아이가 이미 가지고 있는 블록과 겹치지 않는지 확인해 보세요."
+     }
+    ]
+   },
    "gifts": [
     {
      "name": "레고",
@@ -1796,6 +1875,28 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "향 좋은 인기 제품 (가장 무난)"
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "핸드크림은 호불호가 갈리지 않고 센스 있는 '스몰 럭셔리' 선물로 인기가 아주 높습니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "탬버린즈 쉘 퍼퓸 핸드: 니치 향수 느낌의 향과 감각적인 패키지 덕분에 친구·지인 선물로 인기가 많아요."
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "quote": "선물하기 좋은 핸드크림은 예산대와 받는 분의 취향에 따라 다양한 인기 브랜드 제품들이 추천되고 있습니다."
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "록시땅",
@@ -2510,6 +2611,24 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "한방·기초 케어 (부모님 세대에 인기)"
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "장점: 화장대 위에 올려두었을 때 품격이 있어 보여 어머니 생신이나 명절 선물로 인기가 많습니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "부모님 세대에서 브랜드 인지도와 선물 상징성이 강해 기초 세트나 에센스·크림 구성으로 많이 꼽힙니다 ."
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "설화수",
@@ -3000,6 +3119,28 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "1~3만 원대 (지인·연인): 올리브영 기획 세트나 수입 초콜릿 박스가 해당되며, 가장 대중적이면서도 성의가 보이는 구간입니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "실패 없는 선택을 위해 카테고리별로 가장 인기 있고 평이 좋은 초콜릿들을 추천해 드립니다."
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "quote": "인기 대중 브랜드 초콜릿"
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "quote": "무난하고 대중적인 선물 | 페레로 로쉐 | 널리 알려져 있으며 무난한 선택지 | 일반적인 선물, 부담 없는 선택"
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "고디바",
@@ -3684,6 +3825,20 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "전자기기는 실용성이 높고 일상의 만족도를 크게 올려주기 때문에 선물용으로 인기가 아주 좋습니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "…CTOV2003: 클래식하고 고급스러운 메탈 디자인의 드롱기 제품으로, 신혼부부나 홈카페를 즐기는 분의 집들이 선물로 인기가 높습니다."
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "삼성",
@@ -4258,6 +4413,20 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "디올 미차, 루이비통 방도, 버버리 스키니, 구찌 넥 보우 등도 명품 스카프 선물로 많이 언급됩니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "추천 아이템: 미차(Mizza) 스카프 (목에 슬림하게 두르거나 가방 핸들에 감기 좋고, 선물용으로 가장 인기가 많은 스테디셀러입니다.)"
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "닥스",
@@ -4868,6 +5037,20 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "명절 선물로 전통주는 세련된 패키지와 훌륭한 맛, 그리고 이야깃거리를 모두 갖추고 있어 위스키나 와인 못지않게 인기가 높습니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "…선물 세트: 황토 토기에 담아 숙성한 40도 증류주로, 마시기 전 토기를 깨는 퍼포먼스가 있어 자리 분위기를 띄우는 선물로 인기가 있습니다."
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "안동소주",
@@ -5523,6 +5706,32 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "조니워커 블루 라벨: 20만 원 후반이며, 블렌디드 위스키 중 고급 선물로 많이 꼽힙니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "실패 확률을 줄이고 센스 있다는 소리를 들을 수 있도록 예산대별(입문자~프리미엄)로 가장 인기 있고 검증된 위스키들을 정리해 드립니다."
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "quote": "유명한 싱글몰트 브랜드를 선물하고 싶을 때 좋아요."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "조니워커 골드라벨 리저브: 대중적인 인지도와 선물용 체면이 좋아, 위스키를 자주 마시지 않는 상대에게도 부담이 적어요."
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "quote": "입문자/무난함 | 시바스 리갈 12년, 발렌타인 12년 | 부드럽고 균형 잡힌 맛, 대중적 인지도 | 위스키를 처음 접하는 분"
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "조니워커",
@@ -6286,6 +6495,24 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "싱가포르의 고급 티 명가 TWG의 그랜드 티 테이스터 컬렉션은 인기 티백 6종으로 구성한 세트입니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "…꿀배티, 달빛걷기, 동백꽃 티, 유자 얼그레이 등 호불호가 갈리지 않고 대중적으로 사랑받는 베스트셀러 10가지 맛이 정갈하게 들어있습니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "…선물 목적에 맞춰 고르기 좋은 프리미엄 티 선물세트 5가지를 TWG Tea 한국 공식몰과 오설록 공식몰 등의 인기 구성 위주로 엄선했습니다."
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "오설록",
@@ -6739,6 +6966,20 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "실패 확률이 적고 부모님 선물용으로 검증된 인기 와인들을 스타일별로 정리해 드립니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "한국 기준으로는 고기 요리나 명절·기념일 식탁에 잘 어울리는 레드 와인, 혹은 축하 분위기의 샴페인·스파클링이 무난하게 많이 선택됩니다."
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "모에 샹동 임페리얼",
@@ -7267,6 +7508,41 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "부모님 건강 선물로 최근 많이 언급되는 제품을 카테고리별로 정리했어요."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "부모님 건강 선물로 실패 없이 인기가 많은 제품들을 카테고리별로 정리해 드립니다."
+     },
+     {
+      "ai": "openai/gpt-6-luna",
+      "quote": "건강기능식품을 고른다면 홍삼·비타민·유산균이 대중적인 선택지입니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "충전식 온열 무선 공기압 무릎 마사지기: 오래 서 있거나 앉아 계신 부모님의 무릎·관절 피로를 풀어 주는 쪽으로 인기가 있어요."
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "quote": "부모님께 드릴 건강 선물로는 홍삼, 오메가3, 루테인 등 건강식품과 함께 안마기 같은 실용적인 건강 용품이 인기가 많습니다."
+     }
+    ],
+    "overlap": [],
+    "owned": [
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "…때는 식품의약품안전처 건강기능식품 인증 마크 여부를 먼저 확인하고, 기존에 드시는 처방약이 있다면 성분 중복이나 상호작용을 꼭 체크해 보세요."
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "quote": "부모님이 이미 드시는 영양제가 있다면 비타민 D나 아연처럼 겹치는 성분을 먼저 확인해 보세요."
+     }
+    ]
+   },
    "gifts": [
     {
      "name": "오므론 HEM-7156T",
@@ -7664,6 +7940,20 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "색상: 인테리어에 잘 어울리도록 화이트·그레이 톤 호텔수건세트가 집들이 선물로 많이 추천됩니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "특징: 프리미엄 타월 브랜드로 인기가 매우 높습니다."
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "송월타월",
@@ -8276,6 +8566,24 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "이딸라 가스테헬미 글라스: 이슬방울 패턴으로 유명한 스테디셀러라 물을 마셔도 예쁘고, 4만 원대입니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "특징: 시그니처 캔버스 백에 원하는 문구를 스탬핑해 주는 커스텀 서비스로 유명한 향기 브랜드입니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "브라운(Braun): 군더더기 없는 미니멀한 디자인의 벽시계·탁상시계가 유명해 거실이나 작업실 선물로 잘 어울립니다."
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "Ilkwang Lighting",
@@ -9248,6 +9556,24 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "2026년 겨울에는 반짝이면서 일상에서도 쓸 수 있는 주얼리가 특히 인기가 많습니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "실패 확률을 줄이고 만족도를 높일 수 있는 주얼리 종류별 특징과 인기 브랜드를 정리해 드립니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "팔찌 (레이어드·손목 둘레 고려): 시계나 다른 팔찌와 함께 착용하기 쉬운 얇은 체인·바 타입이 인기가 많습니다."
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "디디에두보",
@@ -9811,6 +10137,28 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "무료 각인 + 고급 케이스 볼펜(7천 원대): 7,900원의 가격에 무료 각인과 고급 케이스가 함께 제공되어 단체 답례품으로 많이 언급됩니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "…'성공', '응원', '배움' 등의 의미를 담고 있어 졸업, 취업, 승진, 입사 선물은 물론 격식 있는 비즈니스 선물로 아주 인기가 높습니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "파버카스텔 엠비션 만년필 (배나무 등 우드 라인): 클래식한 질감과 그립감이 특징이라 스승의 날이나 기념일 선물로 인기가 있습니다."
+     },
+     {
+      "ai": "serpapi/naver-ai-mode",
+      "quote": "실용적이고 인기 있는 필기구 추천"
+     }
+    ],
+    "overlap": [],
+    "owned": []
+   },
    "gifts": [
     {
      "name": "라미",
@@ -10467,6 +10815,33 @@
     "serpapi/naver-ai-mode",
     "serpapi/naver-ai-overview"
    ],
+   "said": {
+    "popular": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "부모님 선물로 많이 찾는 브랜드를 카테고리별로 정리했습니다."
+     },
+     {
+      "ai": "google/gemini-3.5-flash-lite",
+      "quote": "부모님들 사이에서 실패 확률이 낮고 가장 선호도가 높은 인기 브랜드들을 카테고리별로 정리해 드립니다."
+     },
+     {
+      "ai": "serpapi/google-ai-overview",
+      "quote": "아래에서 카테고리별 인기 브랜드와 대표 상품을 확인해 보세요."
+     },
+     {
+      "ai": "serpapi/naver-ai-overview",
+      "quote": "부모님께 드릴 선물로 인기 있는 브랜드는 건강식품, 패션 잡화, 가전제품 등 다양한 카테고리에서 추천되고 있습니다."
+     }
+    ],
+    "overlap": [],
+    "owned": [
+     {
+      "ai": "anthropic/claude-haiku-5.5",
+      "quote": "건강식품은 부모님이 평소 드시는 제품이나 복용 중인 약과 겹치지 않는지 확인하면 좋습니다."
+     }
+    ]
+   },
    "gifts": [
     {
      "name": "정관장",
@@ -11621,5 +11996,27 @@
   "withorganic": "위드오가닉",
   "zafferano": "자페라노",
   "zara": "자라"
+ },
+ "kakao": {
+  "title": "카카오톡 선물하기, 2026년 선물 트렌드 공개",
+  "url": "https://www.kakaocorp.com/page/detail/12233",
+  "published": "2026-12-18",
+  "period": "2026년 1월 1일~12월 15일",
+  "brands": [
+   {
+    "name": "정관장",
+    "fact": "남에게 보낸 배송상품 거래액 4위, 50대 이상이 가장 많이 보낸 브랜드"
+   },
+   {
+    "name": "탬버린즈",
+    "fact": "20대가 남에게 보낼 때 가장 많이 찾은 배송상품 브랜드"
+   }
+  ],
+  "busy_days": [
+   "빼빼로데이",
+   "스승의 날",
+   "추석",
+   "밸런타인데이"
+  ]
  }
 }

@@ -21,6 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tests
+      - run: node --test tests/test_app.mjs
       - run: node scripts/build_site.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

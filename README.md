@@ -32,7 +32,7 @@ node scripts/build_site.mjs          # dist/ 에 페이지 498장을 만든다 (
 python -m http.server 5194 --directory dist
 ```
 
-http://localhost:5194 를 연다. 테스트는 `python -m unittest discover -s tests`.
+http://localhost:5194 를 연다. 테스트는 `python -m unittest discover -s tests`와 `node --test tests/test_app.mjs`.
 
 ### 새 주 데이터로 바꾸기
 

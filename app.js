@@ -28,7 +28,12 @@ const COMMON = 3;   // AI 3곳 이상이 추천하면 뻔한 선물
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = s => String(s).toLowerCase().replace(/\(.*?\)/g, " ").replace(/[\s·.,'’&\-_/!]/g, "");
-const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1) - 0xAC00; return w + (c >= 0 && c < 11172 && c % 28 ? a : b) };
+// 받침이 있으면 a, 없으면 b. 끝의 괄호와 기호는 빼고 보고, 숫자와 영어는 소리로 짐작한다 (「루나2를」, 「Dior을」)
+const josa = (w, a, b) => {
+  const t = w.replace(/\([^)]*\)\s*$/, "").replace(/[^0-9a-z가-힣]+$/i, "") || w, end = t[t.length - 1], c = end.charCodeAt(0) - 0xAC00;
+  const closed = c >= 0 && c < 11172 ? c % 28 > 0 : /\d/.test(end) ? "013678".includes(end) : /[lmn]$/i.test(t) || /ng$/i.test(t) || /(^|[^A-Z])[A-Z]*R$/.test(t) || /[aeiou]or$/i.test(t);
+  return w + (closed ? a : b);
+};
 const weather = n => n >= 5 ? ["storm", "아주 뻔함"] : n >= COMMON ? ["rain", "뻔함"] : n === RARE ? ["cloudy", "조금 뻔함"] : ["clear", "안 뻔함"];
 const inOrder = ms => AIS.map(a => a[0]).filter(m => ms.includes(m));
 const sortReasons = rs => [...rs].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
@@ -69,7 +74,9 @@ async function load() {
     if (!res.ok) throw new Error(res.status);
     use(await res.json());
     clearTimeout(slow);
-    waiting ? find(waiting) : route();
+    const early = waiting;
+    route();
+    if (early) find(early);
   } catch (e) {
     clearTimeout(slow);
     DATA = null;
@@ -104,7 +111,7 @@ function alternatives(g, keep) {
     .filter(a => a.id !== g.id && a.by.length <= RARE && a.by.length < g.by.length)
     .map(a => ({ a, kept: reasonsOf(a).filter(r => keep.has(r)) }))
     .filter(x => x.kept.length)
-    .sort((x, y) => y.kept.length - x.kept.length || x.a.by.length - y.a.by.length || reasonsOf(y.a).length - reasonsOf(x.a).length)
+    .sort((x, y) => commonAnywhere(x.a) - commonAnywhere(y.a) || y.kept.length - x.kept.length || x.a.by.length - y.a.by.length || reasonsOf(y.a).length - reasonsOf(x.a).length)
     .slice(0, 6);
 }
 // 이 질문의 덜 뻔한 선물들이 가진 이유 (고르면 대안이 반드시 나오는 이유)
@@ -125,22 +132,23 @@ const T = {
   pen: "pens-writing-instruments-make-gifts-ko", parents: "products-best-general-2",
 };
 const GUESS = [
-  [/기프티콘|상품권|쿠폰|모바일\s*교환권|커피|카페|스타벅스|투썸|메가\s*커피|이디야|빽다방|컴포즈|라떼/, [T.tea, T.choco], ["부담 없는 가격", "무난함", "실용적"]],
-  [/케이크|케익|빵|베이커리|디저트|쿠키|마카롱|과자|사탕|젤리|떡|아이스크림|배스킨/, [T.choco, T.tea], ["맛·향", "부담 없는 가격", "포장"]],
-  [/꽃|화분|식물|디퓨저|캔들|향초|무드등|조명|액자|시계\s*인테리어/, [T.decor, T.hand], ["특별함", "포장", "맛·향"]],
+  [/기프티콘|상품권|쿠폰|모바일\s*교환권|커피|카페|스타벅스|투썸|메가\s*커피|이디야|빽다방|컴포즈|라떼|녹차|홍차|보이차|허브티|티백/, [T.tea, T.choco], ["부담 없는 가격", "무난함", "실용적"]],
+  [/케이크|케익|빵|베이커리|디저트|쿠키|마카롱|과자|사탕|젤리|떡|아이스크림|배스킨|초콜[릿렛]/, [T.choco, T.tea], ["맛·향", "부담 없는 가격", "포장"]],
+  [/꽃|화분|식물|디퓨저|캔들|향초|무드등|조명|액자|시계\s*인테리어|화병|꽃병|텀블러|머그|와인\s*잔/, [T.decor, T.hand], ["특별함", "포장", "맛·향"]],
   [/향수|바디|로션|립밤|립스틱|샴푸|입욕|핸드워시/, [T.hand, T.cos], ["맛·향", "고급스러움", "실용적"]],
-  [/스킨|에센스|크림|화장품|선크림|쿠션|앰플|세럼/, [T.cos, T.hand], ["고급스러움", "실용적", "이름값"]],
-  [/지갑|가방|벨트|넥타이|머플러|목도리|장갑|양말|모자|옷|패딩|니트|신발|운동화/, [T.scarf, T.parents], ["실용적", "고급스러움", "이름값"]],
-  [/반지|귀걸이|팔찌|목걸이|주얼리|시계/, [T.jewel, T.scarf], ["특별함", "고급스러움"]],
-  [/이어폰|헤드폰|스피커|충전기|보조배터리|태블릿|아이패드|워치|키보드|마우스|카메라|게임기|닌텐도|에어팟/, [T.elec], ["실용적", "특별함"]],
-  [/술|맥주|소주|막걸리|사케|하이볼|샴페인|양주|보드카|진\b/, [T.trad, T.whisky, T.wine], ["고급스러움", "맛·향", "포장"]],
+  [/스킨|에센스|(^|[^스])크림(?!빵)|화장품|선크림|쿠션|앰플|세럼/, [T.cos, T.hand], ["고급스러움", "실용적", "이름값"]],
+  [/스카프|지갑|가방|벨트|넥타이|머플러|목도리|장갑|양말|모자|옷(?!걸이|장)|패딩|니트|신발|운동화/, [T.scarf, T.parents], ["실용적", "고급스러움", "이름값"]],
+  [/반지|귀걸이|팔찌|목걸이|펜던트|주얼리|시계/, [T.jewel, T.scarf], ["특별함", "고급스러움"]],
+  [/스피커|턴테이블/, [T.elec, T.decor], ["실용적", "특별함"]],
+  [/이어폰|헤드폰|충전기|보조배터리|태블릿|아이패드|워치|키보드|마우스|카메라|게임기|닌텐도|에어팟|아이폰|휴대폰|스마트폰|노트북|청소기/, [T.elec], ["실용적", "특별함"]],
+  [/(^|[^예미마기무수화])술(?![관가사래])|맥주|소주|막걸리|사케|하이볼|샴페인|양주|보드카|(^|\s)진(\s|$)/, [T.trad, T.whisky, T.wine], ["고급스러움", "맛·향", "포장"]],
   [/홍삼|영양제|비타민|유산균|안마|마사지|혈압|건강|오메가|루테인/, [T.health, T.parents], ["건강", "실용적"]],
   [/인형|장난감|레고|블록|보드게임|퍼즐|피규어|캐릭터/, [T.toy, T.fig], ["아이 발달", "특별함"]],
-  [/아기|출산|돌잔치|돌\s*선물|백일|유아|신생아/, [T.baby, T.toy], ["실용적", "무난함"]],
+  [/아기|출산|돌잔치|돌\s*선물|백일|유아|신생아|내복|기저귀|젖병/, [T.baby, T.toy], ["실용적", "무난함"]],
   [/수건|타월|이불|침구|베개|잠옷|파자마|담요/, [T.towel, T.decor], ["실용적", "부담 없는 가격"]],
-  [/펜|볼펜|만년필|다이어리|노트|문구|필통/, [T.pen], ["실용적", "이름값"]],
-  [/한우|정육|고기|과일|선물\s*세트|햄|스팸|참치|김\b|굴비|견과/, [T.trad, T.tea, T.health], ["무난함", "포장", "고급스러움"]],
-  [/현금|용돈|돈/, [T.parents, T.health], ["무난함", "실용적"]],
+  [/펜(?!던트|션|스)|만년필|다이어리|노트(?!북)|문구|필통/, [T.pen], ["실용적", "이름값"]],
+  [/한우|정육|고기|과일|선물\s*세트|햄(?!스터|버거)|스팸|참치|(^|\s)김(\s|$)|굴비|견과/, [T.trad, T.tea, T.health], ["무난함", "포장", "고급스러움"]],
+  [/현금|용돈|세뱃돈|돈\s*(다발|봉투|꽃)|^돈$/, [T.parents, T.health], ["무난함", "실용적"]],
 ];
 function guess(word) {
   const topics = new Set(), reasons = new Set();
@@ -186,29 +194,75 @@ function reading(word) {
   });
   return hit ? out.join(" ") : "";
 }
+// 물건이 아니라 때·받는 사람·꾸밈말이라 검색에서 빼는 말 (「발렌타인데이 초콜릿」이 위스키 발렌타인으로 가지 않게)
+const PARENT = /시?부모님?|엄마|아빠|어머니|아버지|장인어른|장모님|할머니|할아버지|어버이날|효도/g;
+const NOT_THING = /[발밸](렌|런)타인\s*데이|화이트\s*데이|빼빼로\s*데이|크리스마스|성탄절|생일|생신|기념일|결혼|집들이|졸업|입학|추석|설날|명절|연말|새해|(여자|남자)\s*친구|여친|남친|친구|아내|남편|와이프|직장|상사|선생님|선물|세트|추천/g;
+// 이 말만 넣었으면 그 분야를 보여 준다
+const SAME = [
+  [/^초콜[릿렛]$/, T.choco], [/^handcream$/, T.hand], [/^(타올|타월)$/, T.towel], [/^(볼펜|만년필)$/, T.pen], [/^(목걸이|팔찌|반지|귀걸이|쥬얼리)$/, T.jewel],
+  [/^(차|녹차|홍차|티백)$/, T.tea], [/^막걸리$/, T.trad], [/^(화병|꽃병|오브제)$/, T.decor], [/^(영양제|비타민|건강식품)$/, T.health], [/^(안마의자|안마기|마사지기)$/, T.parents],
+];
 function search(word) {
   const r = reading(word);
   return findGift(word) || (r ? findGift(r) : null);
 }
+const topicBySlug = slug => DATA.questions.find(q => q.slug === slug);
+// 이름 뒤에 붙은 말이 물건을 가리키는가 (「애플워치」의 「워치」는 맞고 「닥스훈트」의 「훈트」는 아니다)
+const isThing = rest => /^(폰|티비|tv|냉장고|세탁기|백|티셔츠)/.test(rest) || guess(rest).topics.size > 0 || DATA.questions.some(q => rest.startsWith(norm(q.topic)));
+// 글에 나온 물건의 분야. 분야 이름이 그대로 나오면 그것이 먼저, 없으면 짐작
+function topicsIn(text) {
+  const named = DATA.questions.filter(q => norm(q.topic).length > 1 && text.includes(norm(q.topic))).map(q => q.slug);
+  return new Set([...named, ...guess(text).topics]);
+}
+// 입력에서 이름을 뺀 나머지가 다른 분야의 물건이면 그 선물이 아니다 (「샤넬 향수」는 스카프로 추천된 샤넬이 아니다)
+function fits(g, rest) {
+  const topics = topicsIn(rest);
+  return !topics.size || topics.has(g.q.slug) || g.q.slug === T.parents;
+}
 function findGift(word) {
+  const flat = t => t.toLowerCase().replace(/[\s·.,'’&\-_/!()]/g, "");
+  const plain = String(word).replace(/[발밸](렌|런)타인\s*데이|화이트\s*데이|빼빼로\s*데이/g, " ");
   // 「려 (국순당 증류식 소주)」처럼 괄호 밖이 한 글자면 괄호 속까지 본다
-  const w = norm(word).length >= 2 ? norm(word) : String(word).toLowerCase().replace(/[\s·.,'’&\-_/!()]/g, "");
-  if (w.length < 1) return null;
-  const keysOf = namesOf;
+  const short = norm(plain).length < 2, w = short ? flat(plain) : norm(plain);
+  if (!w) return null;
+  // 낱말이 시작하는 자리와 끝나는 자리
+  const starts = new Set(), ends = new Set();
+  let at = 0;
+  for (const t of (short ? plain : plain.replace(/\(.*?\)/g, " ")).split(/[\s·.,'’&\-_/!()]+/)) { starts.add(at); at += t.length; ends.add(at) }
   const best = list => list.sort((x, y) => y.score - x.score || y.g.by.length - x.g.by.length)[0];
-  // 1. 입력 안에 선물 이름이 들어 있으면 (「록시땅 핸드크림」 → 록시땅)
-  const inside = GIFTS.flatMap(g => keysOf(g).filter(k => w.includes(k)).map(k => ({ g, score: k.length })));
-  if (inside.length) return { gift: best(inside).g };
-  // 2. 분야 이름이면 (「핸드크림」)
-  const q = DATA.questions.find(q => q.topic && (w.includes(norm(q.topic)) || (w.length >= 2 && norm(q.topic).includes(w))));
+  // 같은 선물이 여러 분야에 있으면 가장 많이 추천된 쪽을 보여 준다 (정관장: 부모님 건강 2곳, 부모님 선물 6곳)
+  // 물건 이름도 넣었으면 그 물건의 분야가 먼저다 (디올 목걸이 → 주얼리의 디올)
+  const strongest = ({ g, k, rest }) => {
+    const main = [...topicsIn(w)][0], first = x => !!main && (x.q.slug === main || x.q.slug === T.parents);
+    return { gift: GIFTS.filter(x => namesOf(x).some(n => n === k || n === norm(g.name)) && fits(x, rest)).sort((x, y) => first(y) - first(x) || y.by.length - x.by.length)[0] || g };
+  };
+  // 1. 입력 안에 선물 이름이 들어 있으면 (「록시땅 핸드크림」 → 록시땅). 짧은 이름은 낱말 앞에서 시작하고 뒤에 물건 이름만 붙을 수 있다
+  const holds = k => {
+    for (let i = w.indexOf(k); i >= 0; i = w.indexOf(k, i + 1)) {
+      if (k.length > (/^[\x00-\x7f]+$/.test(k) ? 3 : 2)) return true;
+      if (starts.has(i) && (ends.has(i + k.length) || isThing(w.slice(i + k.length, Math.min(...[...ends].filter(e => e > i + k.length)))))) return true;
+    }
+    return false;
+  };
+  const inside = GIFTS.flatMap(g => namesOf(g).filter(holds).map(k => ({ g, k, score: k.length, rest: w.replace(k, " ").trim() }))).filter(x => fits(x.g, x.rest));
+  if (inside.length) return strongest(best(inside));
+  // 2. 분야 이름으로 끝나면 (「핸드크림」, 「호텔 수건」). 「와인잔」이나 「펜던트」는 아니다
+  const thing = flat(plain.replace(NOT_THING, " "));
+  const same = SAME.find(([re]) => re.test(thing));
+  const q = DATA.questions.find(q => norm(q.topic) === w) || (same && topicBySlug(same[1]))
+    || DATA.questions.find(q => q.topic && [...ends].some(e => w.slice(0, e).replace(/(선물)?(세트)?$/, "").endsWith(norm(q.topic)) || w.slice(0, e).endsWith(norm(q.topic))))
+    || (!thing.replace(PARENT, "") && thing ? topicBySlug(T.parents) : null)
+    || (thing.length >= 2 ? DATA.questions.find(q => norm(q.topic).includes(thing)) : null);
   if (q) return { topic: q };
   // 3. 선물 이름의 일부면 (「살루트」)
-  if (w.length >= 2) {
-    const part = GIFTS.flatMap(g => keysOf(g).filter(k => k.includes(w)).map(k => ({ g, score: -k.length })));
-    if (part.length) return { gift: best(part).g };
+  if (thing.length >= 2) {
+    const part = GIFTS.flatMap(g => namesOf(g).filter(k => k.includes(thing)).map(k => ({ g, k, score: -k.length, rest: "" })));
+    if (part.length) return strongest(best(part));
   }
   return null;
 }
+// 「생일선물」처럼 물건 이름이 없는 입력
+const noThing = word => !norm(String(word).replace(NOT_THING, " "));
 
 /* ---- 그림 ---- */
 const BODY = "M22 90Q100 66 178 90L187 168Q187 183 171 184L29 184Q13 183 13 168Z";
@@ -293,6 +347,10 @@ function bindSearch() {
 function find(w) {
   waiting = "";
   const hit = search(w);
+  if (!hit && noThing(w)) {
+    notice("<p>사려던 물건 이름을 넣어 주세요. 예: 록시땅 핸드크림, 와인, 스타벅스 기프티콘</p>");
+    return $("q") && $("q").focus();
+  }
   if (!hit) return go({ view: "none", word: w, keep: new Set(), topics: new Set(), from: null });
   hit.gift ? open(hit.gift) : go({ view: "topic", topic: hit.topic });
 }
@@ -369,10 +427,12 @@ function render() {
       return `<label class="${has ? "" : "add"}" style="--c:${COLOR[r]}"><span class="sw"></span><span><b>${esc(r)}</b><small>${say}</small></span>${rare ? "" : `<input type="checkbox" value="${esc(r)}" ${S.keep.has(r) ? "checked" : ""}>`}</label>`;
     };
     if (rare) {
-      P.innerHTML = `<h2>${g.by.length < RARE ? "이미 안 뻔한 선물이에요" : "이 정도면 덜 뻔한 선물이에요"}</h2><p class="hint">AI ${answeredCount(g)}곳 중 ${g.by.length}곳만 추천했어요.${own.length ? " AI가 이 선물을 고른 이유예요." : ""}</p>${diff}
+      const other = GIFTS.filter(x => x.q !== g.q && x.by.length >= COMMON && namesOf(x).some(n => namesOf(g).includes(n))).sort((a, b) => b.by.length - a.by.length)[0];
+      P.innerHTML = `<h2>${other ? `${esc(g.q.topic)} 분야에선 덜 뻔한 선물이에요` : g.by.length < RARE ? "이미 안 뻔한 선물이에요" : "이 정도면 덜 뻔한 선물이에요"}</h2><p class="hint">AI ${answeredCount(g)}곳 중 ${g.by.length}곳만 추천했어요.${own.length ? " AI가 이 선물을 고른 이유예요." : ""}</p>${diff}${other ? `<p class="diff">다른 분야에선 뻔해요: <a id="other" href="${esc(hrefOf({ view: "forecast", gift: other }))}">${esc(other.q.topic)} 질문에선 AI ${other.by.length}곳이 추천</a></p>` : ""}
       ${own.length ? `<fieldset class="why">${own.map(r => row(r, true)).join("")}</fieldset>` : `<p>AI가 이 선물을 고른 이유는 따로 말하지 않았어요.</p>`}
       <div class="do"><a class="main wide" id="buy" target="_blank" rel="noopener" href="${esc(kakao(g))}">${esc(g.name)}, 카카오톡 선물하기에서 찾기</a>
       <a class="plain" id="topic" href="${esc(hrefOf({ view: "topic", topic: g.q }))}">${esc(g.q.topic)} 분야 더 보기</a></div>${src([g.q])}`;
+      if (other) $("other").onclick = e => here(e) && open(other);
       $("topic").onclick = e => here(e) && go({ view: "topic", topic: g.q });
       return;
     }
@@ -384,7 +444,7 @@ function render() {
     ${!own.length && !extra.length ? `<p>이번 주엔 같은 분야에서 이유를 확인한 덜 뻔한 선물이 없어요.</p>` : `<button class="main wide" id="next" ${S.keep.size ? "" : "disabled"}>안 뻔한 선물 찾기</button>`}${src([g.q])}`;
     const label = () => { const b = $("next"); if (!b) return; b.disabled = !S.keep.size; b.textContent = S.keep.size ? "안 뻔한 선물 찾기" : "이유를 하나 이상 남겨 주세요" };
     label();
-    P.querySelectorAll("input").forEach(i => i.onchange = () => { i.checked ? S.keep.add(i.value) : S.keep.delete(i.value); stage(g, all, S.keep, $("scene").getAttribute("aria-label")); label() });
+    P.querySelectorAll("input").forEach(i => i.onchange = () => { i.checked ? S.keep.add(i.value) : S.keep.delete(i.value); stage(g, all, S.keep, $("scene").getAttribute("aria-label")); label(); remember(true) });
     if ($("next")) $("next").onclick = () => go({ view: "alts", pick: 0 });
     return;
   }
@@ -428,26 +488,27 @@ function render() {
 }
 
 function renderPick(sky, P) {
-  const common = guess(S.word).reasons;
+  const from = S.from, common = from ? new Set(reasonsOf(from)) : guess(S.word).reasons;
   sky.dataset.w = "clear";
   stage(null, [], new Set(), "구름 여섯 개. 구름 하나가 AI 한 곳");
-  $("verdict").textContent = "기록 없음";
-  $("sentence").textContent = `이번 주 AI 선물 답변엔 ${josa(S.word, "이", "가")} 없어요. 왜 골랐는지 알려 주면 비슷한데 안 뻔한 선물을 찾아 드릴게요.`;
+  $("verdict").textContent = from ? "다른 분야에서 찾기" : "기록 없음";
+  $("sentence").textContent = from ? `${josa(S.word, "은", "는")} ${from.q.topic} 질문에서 AI ${from.by.length}곳이 추천했어요. 지키고 싶은 이유를 고르면 다른 분야에서도 안 뻔한 선물을 찾아 드릴게요.` : `이번 주 AI 선물 답변엔 ${josa(S.word, "이", "가")} 없어요. 왜 골랐는지 알려 주면 비슷한데 안 뻔한 선물을 찾아 드릴게요.`;
   P.innerHTML = `${searchForm(S.word)}
   <h2>${esc(josa(S.word, "을", "를"))} 왜 골랐어요?</h2><p class="hint">지키고 싶은 이유를 골라 주세요. 이 이유를 가진 안 뻔한 선물을 ${DATA.questions.length}개 분야에서 찾아요.</p>
-  <fieldset class="why">${ORDER.map(r => `<label style="--c:${COLOR[r]}"><span class="sw"></span><span><b>${esc(r)}</b>${common.has(r) ? `<small>이런 선물에 흔한 이유</small>` : ""}</span><input type="checkbox" value="${esc(r)}" ${S.keep.has(r) ? "checked" : ""}></label>`).join("")}</fieldset>
+  <fieldset class="why">${ORDER.map(r => `<label style="--c:${COLOR[r]}"><span class="sw"></span><span><b>${esc(r)}</b>${common.has(r) ? `<small>${from ? "AI가 이 선물을 고른 이유" : "이런 선물에 흔한 이유"}</small>` : ""}</span><input type="checkbox" value="${esc(r)}" ${S.keep.has(r) ? "checked" : ""}></label>`).join("")}</fieldset>
   <p class="sub">분야 좁히기 (안 골라도 돼요)</p><p class="hint">고르면 그 분야에서만 찾아요. 안 고르면 전부에서 찾되, 비슷한 분야를 먼저 보여 줘요.</p>
   <ul class="topics">${DATA.questions.map(q => `<li><button type="button" data-t="${esc(q.slug)}" aria-pressed="${S.topics.has(q.slug)}">${esc(q.topic)}</button></li>`).join("")}</ul>
   <button class="main wide" id="find"></button>${src(DATA.questions)}`;
   bindSearch();
   const label = () => { const b = $("find"); b.disabled = !S.keep.size; b.textContent = S.keep.size ? "비슷한데 안 뻔한 선물 찾기" : "이유를 하나 이상 골라 주세요" };
   label();
-  P.querySelectorAll(".why input").forEach(i => i.onchange = () => { i.checked ? S.keep.add(i.value) : S.keep.delete(i.value); label() });
+  P.querySelectorAll(".why input").forEach(i => i.onchange = () => { i.checked ? S.keep.add(i.value) : S.keep.delete(i.value); label(); remember(true) });
   P.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
     const t = b.dataset.t; S.topics.has(t) ? S.topics.delete(t) : S.topics.add(t);
     b.setAttribute("aria-pressed", S.topics.has(t));
+    remember(true);
   });
-  $("find").onclick = () => go({ view: "similar", from: null, pick: 0 });
+  $("find").onclick = () => go({ view: "similar", pick: 0 });
 }
 
 function renderSimilar(sky, P) {
@@ -485,7 +546,7 @@ function renderSimilar(sky, P) {
   P.querySelectorAll(".alt").forEach((b, i) => b.onclick = () => { show(i); remember(true) });
   show(Math.min(S.pick, list.length - 1));
   $("cardb").onclick = () => card(base, list[S.pick].a, list[S.pick].kept, all);
-  $("re").onclick = () => go({ view: "none", from: null });
+  $("re").onclick = () => go({ view: "none" });
 }
 
 /* ---- 카드 ---- */
@@ -559,28 +620,30 @@ async function drawCard(g, a, kept, all) {
   let y = 190;
   x.font = `400 56px ${DISPLAY}`;
   for (const l of wrap(x, `${g.name} 대신`, MW, 2)) { x.fillText(l, L, y); y += 70 }
-  y += 22;
+  y += 40;
   x.font = `400 96px ${DISPLAY}`;
   for (const l of wrap(x, a.name, MW, 2)) { x.fillText(l, L, y); y += 106 }
   y += 4;
   const row = (gift) => {
     x.font = `600 28px ${BODYF}`; x.fillStyle = INK;
     const nm = gift.name.length > 22 ? gift.name.slice(0, 21) + "…" : gift.name;
-    x.fillText(gift.unknown ? `${nm}  이번 주 AI 선물 답변에 없음` : `${nm}  ${weather(gift.by.length)[1]} · AI ${gift.q.answered.length}곳 중 ${gift.by.length}곳 추천`, L, y);
+    x.fillText(gift.unknown ? `${nm}  이번 주 AI 선물 답변에 없음` : `${nm}  ${weather(gift.by.length)[1]} · AI ${gift.q.answered.length}곳 중 ${gift.by.length}곳 추천`, L, y, MW);
     y = pills(x, y + 18, gift.by, gift.q.answered) + 34;
   };
   row(g); row(a);
+  // 아래 글은 바닥에서부터 자리를 잡고, 보자기는 남은 칸에 맞춰 줄인다. 이름과 근거가 모두 길어도 겹치지 않는다
+  x.font = `400 27px ${BODYF}`;
+  const quote = q0 ? wrap(x, `${AI_NAME[q0.ai] || ""} “${q0.quote}”`, MW, 2) : [];
+  x.font = `600 38px ${BODYF}`;
+  const why = wrap(x, `지킨 이유: ${kept.join(", ")}`, MW, 2);
+  const quoteY = H - 106 - (quote.length - 1) * 40, whyY = quoteY - 54 - (why.length - 1) * 48;
+  const h = Math.min(385, whyY - 52 - (y - 10)), w = h * 420 / 385;
   const img = await svgImage(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 14 192 176" width="420" height="385">${bundle(all, new Set(kept))}</svg>`);
-  x.drawImage(img, (W - 420) / 2, y - 6, 420, 385);
-  y += 400;
-  x.fillStyle = INK; x.font = `600 38px ${BODYF}`;
-  x.fillText(`지킨 이유: ${kept.join(", ")}`, L, y);
-  y += 54;
-  const q = a.reasons[kept[0]] && a.reasons[kept[0]][0];
-  if (q) {
-    x.font = `400 27px ${BODYF}`;
-    for (const l of wrap(x, `${AI_NAME[q.ai] || ""} “${q.quote}”`, MW, 2)) { x.fillText(l, L, y); y += 40 }
-  }
+  x.drawImage(img, (W - w) / 2, y - 10 + (whyY - 52 - (y - 10) - h) / 2, w, h);
+  x.fillStyle = INK;
+  why.forEach((l, i) => x.fillText(l, L, whyY + i * 48));
+  x.font = `400 27px ${BODYF}`;
+  quote.forEach((l, i) => x.fillText(l, L, quoteY + i * 40));
   x.font = `400 22px ${BODYF}`; x.fillStyle = "#33465E";
   x.fillText(`${WEEK} 측정, 출처: GenRank.com. 뻔함은 AI 추천이 몰린 정도예요. 판매량·품질 순위가 아니에요.`, L, H - 58, MW);
   return c;
@@ -652,7 +715,7 @@ function hrefOf(s) {
       if (list[s.pick]) p.set("a", list[s.pick].a.name);
     }
   }
-  if (s.view === "none") p.set("s", s.word);
+  if (s.view === "none") { p.set("s", s.word); if (s.from) p.set("fq", s.from.q.slug) }
   if (s.view === "similar") {
     p.set("s", s.word); p.set("k", [...s.keep].join(","));
     if (s.topics.size) p.set("tp", [...s.topics].join(","));
@@ -684,9 +747,9 @@ function meta(s) {
   return { title: `${NAME}: 안 뻔한데 실용적인 선물`, description: `사려던 선물이 얼마나 뻔한지 AI 6곳의 추천으로 보고, 다들 그 선물을 사는 이유는 지키면서 덜 뻔한 선물로 바꿔 줍니다. ${tail}` };
 }
 function remember(replace) {
-  const h = hrefOf(S);
-  if (h === location.pathname + location.hash) return;
-  history[replace ? "replaceState" : "pushState"](null, "", h);
+  const h = hrefOf(S), same = h === location.pathname + location.hash;
+  // 고르는 중인 이유·분야는 주소에 없으니 기록에 같이 넣어, 뒤로 가기나 새로고침 뒤에도 남게 한다
+  history[replace || same ? "replaceState" : "pushState"]({ keep: [...S.keep], topics: [...S.topics] }, "", h);
 }
 function go(n) { S = { ...S, ...n }; render(); remember(false); scrollTo(0, 0) }
 function open(g) {
@@ -699,22 +762,24 @@ function route() {
   const [topicSlug, giftSlug] = decodeURIComponent(location.pathname).slice(decodeURIComponent(ROOT).length).replace(/index\.html$/, "").split("/");
   const topic = DATA.questions.find(q => q.slug === topicSlug);
   const gift = topic && giftSlug && GIFTS.find(x => x.q === topic && x.slug === giftSlug);
+  const kept = history.state && history.state.keep, reasons = rs => new Set(rs.filter(r => COLOR[r]));
+  const topicsOf = ts => new Set(ts.filter(topicBySlug));
+  const from = p.get("fq") ? GIFTS.find(x => x.q.slug === p.get("fq") && x.name === p.get("s")) || null : null;
   if (gift && p.get("k")) {
     const keep = new Set(p.get("k").split(",").filter(r => COLOR[r]));
     const pick = Math.max(0, alternatives(gift, keep).findIndex(x => x.a.name === p.get("a")));
     S = { ...S, ...base, view: "alts", gift, keep, pick };
   } else if (gift) {
-    S = { ...S, ...base, view: "forecast", gift, keep: new Set(reasonsOf(gift)) };
+    S = { ...S, ...base, view: "forecast", gift, keep: kept ? reasons(kept) : new Set(reasonsOf(gift)) };
   } else if (topic) {
     S = { ...S, ...base, view: "topic", topic };
   } else if (p.get("s") && p.get("k")) {
     const keep = new Set(p.get("k").split(",").filter(r => COLOR[r]));
-    const topics = new Set((p.get("tp") || "").split(",").filter(t => DATA.questions.some(q => q.slug === t)));
-    const from = p.get("fq") ? GIFTS.find(x => x.q.slug === p.get("fq") && x.name === p.get("s")) || null : null;
+    const topics = topicsOf((p.get("tp") || "").split(","));
     const pick = Math.max(0, similar(keep, topics, nearWord({ from, word: p.get("s") })).findIndex(x => x.a.name === p.get("a")));
     S = { ...S, ...base, view: "similar", word: p.get("s"), keep, topics, from, pick };
   } else if (p.get("s")) {
-    S = { ...S, ...base, view: "none", word: p.get("s"), keep: new Set(), topics: new Set(), from: null };
+    S = { ...S, ...base, view: "none", word: p.get("s"), keep: reasons(kept || []), topics: topicsOf((history.state && history.state.topics) || []), from };
   }
   else S = { ...S, ...base };
   render();

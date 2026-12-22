@@ -62,13 +62,13 @@ def get(path, *, cache=True, **params):
     return data
 
 
-def question_results(slugs, week=None):
-    """질문별 결과. week가 없으면 최신 주(여러 질문을 한 번에), 있으면 그 주(질문마다 한 번)."""
+def question_results(slugs, week=None, fresh=False):
+    """질문별 결과. week가 없으면 최신 주(여러 질문을 한 번에), 있으면 그 주(질문마다 한 번). fresh면 저장본을 안 쓴다."""
     if week is None:
         found = {}
         for start in range(0, len(slugs), 50):
             chunk = slugs[start:start + 50]
-            for item in get("/questions/results", slugs=",".join(chunk))["results"]:
+            for item in get("/questions/results", cache=not fresh, slugs=",".join(chunk))["results"]:
                 found[item["question"]["slug"]] = item
         return found
     return {slug: get(f"/questions/{slug}/results", week=week) for slug in slugs}

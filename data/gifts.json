@@ -39,6 +39,7 @@
       "minkmui",
       "밍크뮤"
      ],
+     "page": "밍크뮤",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -77,6 +78,7 @@
       "블루독베이비",
       "블루독블루독키즈"
      ],
+     "page": "블루독",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -119,6 +121,7 @@
       "베베드피노",
       "베베드피노키즈"
      ],
+     "page": "베베드피노",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -153,6 +156,7 @@
       "에뜨와",
       "에토와"
      ],
+     "page": "에뜨와-ettoi",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -180,6 +184,7 @@
       "moimoln",
       "모이몰른"
      ],
+     "page": "모이몰른",
      "by": [
       "anthropic/claude-haiku-5.5",
       "openai/gpt-6-luna",
@@ -219,6 +224,7 @@
       "슈슈앤크라",
       "슈앤크라"
      ],
+     "page": "슈슈앤크라",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
@@ -250,6 +256,7 @@
       "absorba",
       "압소바"
      ],
+     "page": "압소바",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -275,6 +282,7 @@
       "benebene",
       "베네베네"
      ],
+     "page": "베네베네",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite"
@@ -291,6 +299,7 @@
      "match": [
       "빌리"
      ],
+     "page": "빌리",
      "by": [
       "serpapi/naver-ai-mode",
       "serpapi/naver-ai-overview"
@@ -306,6 +315,7 @@
       "konny",
       "코니"
      ],
+     "page": "코니",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-overview"
@@ -348,6 +358,7 @@
      "match": [
       "리틀그로브"
      ],
+     "page": "리틀그로브",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -362,6 +373,7 @@
      "match": [
       "마롤로뜨"
      ],
+     "page": "마롤로뜨-유아-의류-브랜드",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -382,6 +394,7 @@
       "marlmarl",
       "마를마를"
      ],
+     "page": "마를마를",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -410,6 +423,7 @@
       "마리떼키즈",
       "마리떼프랑소와저버키즈"
      ],
+     "page": "마리떼키즈",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -422,6 +436,7 @@
      "match": [
       "밀크마일"
      ],
+     "page": "밀크마일",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -444,6 +459,7 @@
       "버버리칠드런",
       "버버리키즈"
      ],
+     "page": "버버리-키즈",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -458,6 +474,7 @@
      "match": [
       "빌리스토어"
      ],
+     "page": "빌리-스토어",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -473,6 +490,7 @@
       "petitbateau",
       "쁘띠바또"
      ],
+     "page": "쁘띠바또-petit-bateau",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -499,6 +517,7 @@
       "agabang",
       "아가방"
      ],
+     "page": "아가방",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -517,6 +536,7 @@
       "organicmom",
       "오가닉맘"
      ],
+     "page": "오가닉맘-organic-mom",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -536,6 +556,7 @@
      "match": [
       "자라베이비"
      ],
+     "page": "자라-베이비",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -555,6 +576,7 @@
      "match": [
       "폴로랄프로렌베이비"
      ],
+     "page": "폴로-랄프-로렌-베이비",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -570,6 +592,7 @@
      "match": [
       "프레젠트프로젝트"
      ],
+     "page": "프레젠트프로젝트",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -582,6 +605,7 @@
      "match": [
       "홀릭메이드"
      ],
+     "page": "홀릭메이드",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -630,6 +654,7 @@
       "산리오캐릭터즈피규어세트",
       "시나모롤쿠로미마이멜로디세트"
      ],
+     "page": "산리오-캐릭터즈-피규어-세트",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -680,6 +705,7 @@
       "포켓몬케이크피규어세트",
       "포켓몬피카츄와몬스터볼"
      ],
+     "page": "포켓몬",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -716,6 +742,7 @@
       "디즈니픽사토이스토리디럭스피규어세트",
       "팝마트디즈니곰돌이푸선물배달시리즈블라인드박스랜덤disneypooh피규어패키지"
      ],
+     "page": "디즈니-캐릭터-레고-세트",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
@@ -744,6 +771,7 @@
       "짱구아이언맨슈퍼맨배트맨토르피규어랜덤박스6종세트",
       "짱구피규어세트"
      ],
+     "page": "짱구-동물탈-4종-세트",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -782,6 +810,7 @@
       "치이카와피규어및하우스세트",
       "치이카와피규어세트"
      ],
+     "page": "치이카와-푸딩하우스-세트",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-mode",
@@ -812,6 +841,7 @@
       "레고설리마이크",
       "레고스타워즈executor슈퍼스타디스트로이어"
      ],
+     "page": "lego-설리-마이크",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview"
@@ -829,6 +859,7 @@
       "mymelody",
       "마이멜로디"
      ],
+     "page": "마이멜로디",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite"
@@ -849,6 +880,7 @@
       "반다이산리오캐릭터즈이불속친구들2탄미니피규어가챠전5종풀세트",
       "반다이치이카와캐릭터폰스마트스페셜세트"
      ],
+     "page": "반다이-치이카와-캐릭터-폰-스마트-스페셜-세트",
      "by": [
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-mode"
@@ -862,6 +894,7 @@
      "match": [
       "시나모롤"
      ],
+     "page": "시나모롤",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite"
@@ -883,6 +916,7 @@
       "캐치티니핑",
       "캐치티니핑프린세스다이아나핑스페셜캐리어세트"
      ],
+     "page": "캐치-티니핑-쥬얼스타",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/naver-ai-overview"
@@ -898,6 +932,7 @@
      "match": [
       "쿠로미"
      ],
+     "page": "쿠로미",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite"
@@ -913,6 +948,7 @@
      "match": [
       "해리포터"
      ],
+     "page": "해리-포터",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview"
@@ -928,6 +964,7 @@
       "원신",
       "젠신임팩트"
      ],
+     "page": "genshin-impact-2",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -947,6 +984,7 @@
      "match": [
       "hellokitty피규어8개세트"
      ],
+     "page": "hello-kitty-피규어-8개세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -969,6 +1007,7 @@
       "넨도로이드굿스마일컴퍼니",
       "넨도로이드세트"
      ],
+     "page": "nendoroid",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -988,6 +1027,7 @@
       "popmartthemonsterslabubu빅인투에너지시리즈봉제펜던트풀박스",
       "popmart헬로키티앤프렌즈스위트드림버블하우스시리즈씬세트피규어키링piece"
      ],
+     "page": "pop-mart-the-monsters-labubu-빅-인투-에너지-시리즈-봉제-펜던트-풀박스",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -1003,6 +1043,7 @@
       "demonslayer",
       "귀멸의칼날"
      ],
+     "page": "귀멸의-칼날-애니메이션",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1015,6 +1056,7 @@
      "match": [
       "대원미디어"
      ],
+     "page": "대원미디어",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1037,6 +1079,7 @@
       "디바핑",
       "디바핑피규어세트"
      ],
+     "page": "디바핑",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -1051,6 +1094,7 @@
      "match": [
       "라인프렌즈차량용11종"
      ],
+     "page": "라인프렌즈-차량용-11종",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -1065,6 +1109,7 @@
      "match": [
       "로이체"
      ],
+     "page": "로이체",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -1078,6 +1123,7 @@
       "rement",
       "리멘트"
      ],
+     "page": "리멘트",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1090,6 +1136,7 @@
      "match": [
       "몬스터주식회사"
      ],
+     "page": "몬스터-주식회사",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -1102,6 +1149,7 @@
      "match": [
       "몰랑플러피프렌즈세트피규어"
      ],
+     "page": "몰랑-플러피프렌즈-세트피규어",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -1121,6 +1169,7 @@
       "몰랑이10주년한정판피규어세트핑크에디션",
       "몰랑이피규어미니트리세트"
      ],
+     "page": "몰랑이-피규어-미니트리세트",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -1151,6 +1200,7 @@
       "뮤즈핑",
       "뮤즈핑피규어세트"
      ],
+     "page": "뮤즈핑",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -1166,6 +1216,7 @@
       "wcf",
       "스튜디오지브리월드콜렉터블피규어"
      ],
+     "page": "스튜디오-지브리-월드-콜렉터블-피규어-wcf",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1178,6 +1229,7 @@
      "match": [
       "유니콘과잠옷익명피규어세트"
      ],
+     "page": "유니콘과-잠옷익명-피규어세트",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -1190,6 +1242,7 @@
      "match": [
       "잔망루피피규어시즌3캐릭터소품미니피규어루피인형6종세트"
      ],
+     "page": "잔망루피-피규어-시즌3-캐릭터소품-미니피규어-루피인형-6종세트",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -1203,6 +1256,7 @@
       "jujutsukaisen",
       "주술회전"
      ],
+     "page": "주술회전",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1220,6 +1274,7 @@
       "진로두꺼비굿즈왕두꺼비와여친핑크두꺼비피규어커플",
       "진로두꺼비커플피규어"
      ],
+     "page": "진로두꺼비-커플-피규어",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -1232,6 +1287,7 @@
      "match": [
       "티니핑피규어세트"
      ],
+     "page": "티니핑-피규어-세트",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -1246,6 +1302,7 @@
      "match": [
       "폼폼푸린"
      ],
+     "page": "폼폼푸린",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1259,6 +1316,7 @@
       "wcf",
       "픽사월드콜렉터블피규어"
      ],
+     "page": "픽사-월드-콜렉터블-피규어-wcf",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1271,6 +1329,7 @@
      "match": [
       "흑발장발홍백동양풍광륜lbox전쌍파미쉬곡홍양춘캐릭터피규어세트"
      ],
+     "page": "흑발-장발-홍백-동양풍-광륜-lbox-전쌍-파미쉬-곡-홍양춘-캐릭터-피규어-세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -1336,6 +1395,7 @@
       "시티",
       "프렌즈"
      ],
+     "page": "레고",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -1393,6 +1453,7 @@
       "캐치티니핑",
       "캐치티니핑피규어하우스시리즈"
      ],
+     "page": "캐치-티니핑",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -1420,6 +1481,7 @@
       "헬로카봇본로봇자동차변신액션변신로봇",
       "헬로카봇시리즈"
      ],
+     "page": "헬로카봇",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -1441,6 +1503,7 @@
       "포켓몬카드",
       "포켓몬카드tcg메가확장팩30주년기념팩"
      ],
+     "page": "포켓몬-카드",
      "by": [
       "openai/gpt-6-luna",
       "serpapi/naver-ai-overview"
@@ -1458,6 +1521,7 @@
       "playdoh",
       "플레이도우"
      ],
+     "page": "플레이도우",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview"
@@ -1481,6 +1545,7 @@
      "match": [
       "spinmaster개비의집축하피규어"
      ],
+     "page": "spin-master-개비의-집-축하-피규어",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -1497,6 +1562,7 @@
       "개비의dollhouse",
       "개비의매직하우스"
      ],
+     "page": "gabby-s-dollhouse-animated-series",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -1512,6 +1578,7 @@
       "또봇",
       "또봇a변신로봇"
      ],
+     "page": "또봇",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -1526,6 +1593,7 @@
      "match": [
       "루나스토리병원놀이세트"
      ],
+     "page": "루나스토리-병원놀이-세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -1538,6 +1606,7 @@
      "match": [
       "말하는프린세스티니핑"
      ],
+     "page": "말하는-프린세스-티니핑",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -1550,6 +1619,7 @@
      "match": [
       "벨베이비자석블록"
      ],
+     "page": "벨베이비-자석-블록",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -1562,6 +1632,7 @@
      "match": [
       "부루마블"
      ],
+     "page": "부루마블",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1574,6 +1645,7 @@
      "match": [
       "스쿳앤라이드"
      ],
+     "page": "스쿳앤라이드",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1591,6 +1663,7 @@
       "스플렌더보드게임",
       "스플렌더일반판"
      ],
+     "page": "스플렌더",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1603,6 +1676,7 @@
      "match": [
       "아띠래빗실리콘스태킹컵"
      ],
+     "page": "아띠래빗-실리콘-스태킹컵",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -1615,6 +1689,7 @@
      "match": [
       "에센셜토이공룡피규어세트"
      ],
+     "page": "에센셜토이-공룡-피규어-세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -1627,6 +1702,7 @@
      "match": [
       "키저스빙글빙글스핀팝"
      ],
+     "page": "키저스-빙글빙글-스핀팝",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -1642,6 +1718,7 @@
       "파워레인저",
       "파워레인저애니멀포스"
      ],
+     "page": "파워레인저",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -1656,6 +1733,7 @@
      "match": [
       "프린세스캐치티니핑시크릿자석옷장"
      ],
+     "page": "프린세스-캐치-티니핑-시크릿-자석-옷장",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -1668,6 +1746,7 @@
      "match": [
       "하베브릭스멀티변신큐브"
      ],
+     "page": "하베브릭스-멀티-변신큐브",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -1688,6 +1767,7 @@
       "할리갈리보드게임",
       "할리갈리오리지널"
      ],
+     "page": "할리갈리",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -1738,6 +1818,7 @@
       "록시땅시어핸드크림듀오세트",
       "록시땅엑스퍼트핸드크림"
      ],
+     "page": "로시땅",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -1816,6 +1897,7 @@
       "이솝레저렉션아로마틱핸드밤",
       "이솝암스아웃스트레치드핸드밤트리오"
      ],
+     "page": "이솝",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -1891,6 +1973,7 @@
       "탬버린즈핸드크림000",
       "템버린즈"
      ],
+     "page": "탬버린즈",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -1963,6 +2046,7 @@
       "조말론런던핸드크림",
       "조말론론돈"
      ],
+     "page": "조말론",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview",
@@ -2018,6 +2102,7 @@
       "논픽션핸드크림50ml",
       "논픽션핸드크림립밤듀오세트"
      ],
+     "page": "논픽션-핸드크림",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -2042,6 +2127,7 @@
      "match": [
       "카모"
      ],
+     "page": "카모-향",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
@@ -2063,6 +2149,7 @@
       "메디플라워더시크릿가든5종쇼핑백",
       "메디플라워보니타가든핸드크림6종세트"
      ],
+     "page": "메디플라워-보니타가든-핸드크림-6종-세트",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/naver-ai-mode"
@@ -2093,6 +2180,7 @@
       "바이레도퍼퓸핸드크림",
       "바이레도핸드크림"
      ],
+     "page": "바이레도-라튤립",
      "by": [
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-overview"
@@ -2137,6 +2225,7 @@
      "match": [
       "샤넬라크렘망"
      ],
+     "page": "샤넬-라-크렘-망",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-mode"
@@ -2153,6 +2242,7 @@
      "match": [
       "젠틀나잇"
      ],
+     "page": "젠틀-나잇",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna"
@@ -2166,6 +2256,7 @@
      "match": [
       "뉴트로지나인텐스리페어시카핸드크림"
      ],
+     "page": "뉴트로지나-인텐스-리페어-시카-핸드크림",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -2187,6 +2278,7 @@
      "match": [
       "디올르밤"
      ],
+     "page": "디올-르-밤",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -2201,6 +2293,7 @@
      "match": [
       "르라보히노키핸드포마드"
      ],
+     "page": "르-라보-히노키-핸드-포마드",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -2213,6 +2306,7 @@
      "match": [
       "아비노스킨릴리프핸드크림"
      ],
+     "page": "아비노-스킨-릴리프-핸드크림",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -2233,6 +2327,7 @@
       "otherstories",
       "앤아더스토리즈"
      ],
+     "page": "앤아더스토리즈",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -2260,6 +2355,7 @@
      "match": [
       "유세린핸드크림5우레아"
      ],
+     "page": "유세린-핸드크림-5-우레아",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -2274,6 +2370,7 @@
      "match": [
       "일리윤세라마이드무향비건핸드크림"
      ],
+     "page": "일리윤-세라마이드-무향-비건-핸드크림",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -2291,6 +2388,7 @@
       "카밀",
       "카밀핸드앤네일크림클래식"
      ],
+     "page": "카밀",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -2313,6 +2411,7 @@
      "match": [
       "쿤달퓨어핸드크림50ml5종"
      ],
+     "page": "쿤달-퓨어-핸드크림-50ml-5종",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -2325,6 +2424,7 @@
      "match": [
       "퍼피누"
      ],
+     "page": "퍼피누",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -2342,6 +2442,7 @@
       "헉슬리모로칸가드너",
       "헉슬리트리오"
      ],
+     "page": "헉슬리-트리오",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -2378,6 +2479,7 @@
       "헤트라스5종세트",
       "헤트라스퍼퓸핸드크림50ml5개입세트"
      ],
+     "page": "헤트라스-5종-세트",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -2416,6 +2518,7 @@
       "sulwhasoo",
       "설화수"
      ],
+     "page": "설화수",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -2496,6 +2599,7 @@
       "iope",
       "아이오페"
      ],
+     "page": "iope",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -2524,6 +2628,7 @@
       "estelauder",
       "에스티로더"
      ],
+     "page": "estée-lauder",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -2555,6 +2660,7 @@
      "match": [
       "skii"
      ],
+     "page": "sk-ii",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -2581,6 +2687,7 @@
       "thehistoryofwhoo",
       "더후"
      ],
+     "page": "the-history-of-whoo",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -2616,6 +2723,7 @@
       "헤라",
       "헤라옴므"
      ],
+     "page": "헤라-옴므",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
@@ -2636,6 +2744,7 @@
       "skincarebrand",
       "한율"
      ],
+     "page": "hanyul-skincare-brand",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview"
@@ -2665,6 +2774,7 @@
      "match": [
       "ahc"
      ],
+     "page": "ahc",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -2696,6 +2806,7 @@
       "에스트라aestura",
       "에스트라에스트라"
      ],
+     "page": "aestura-2",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -2708,6 +2819,7 @@
      "match": [
       "centellian24"
      ],
+     "page": "centellian24-센텔리안24",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -2723,6 +2835,7 @@
       "닥터지",
       "닥터지포맨"
      ],
+     "page": "dr-g",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -2745,6 +2858,7 @@
      "match": [
       "sum37"
      ],
+     "page": "su-m37",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -2757,6 +2871,7 @@
      "match": [
       "다나한"
      ],
+     "page": "다나한",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -2773,6 +2888,7 @@
       "laprairie",
       "라프레리"
      ],
+     "page": "라프레리",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -2789,6 +2905,7 @@
       "로시땅",
       "록시땅"
      ],
+     "page": "로시땅",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -2814,6 +2931,7 @@
      "match": [
       "셀룸"
      ],
+     "page": "셀룸",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -2826,6 +2944,7 @@
      "match": [
       "순위드"
      ],
+     "page": "순위드",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -2838,6 +2957,7 @@
      "match": [
       "오휘"
      ],
+     "page": "오휘",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -2851,6 +2971,7 @@
       "innisfree",
       "이니스프리"
      ],
+     "page": "이니스프리",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -2901,6 +3022,7 @@
       "고디바프레스티지컬렉션",
       "벨기에고디바"
      ],
+     "page": "godiva-2",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -2970,6 +3092,7 @@
       "페레로로쉐",
       "페레로로쉐t24다이아몬드"
      ],
+     "page": "페레로-로쉐",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -3071,6 +3194,7 @@
       "로이즈말차생초콜릿",
       "로이즈오리지널생초콜릿"
      ],
+     "page": "로이스",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
@@ -3124,6 +3248,7 @@
       "피에르마르콜리니그랑크루셀렉션12피스",
       "피에르마르콜리니벨기에"
      ],
+     "page": "피에르-마르콜리니",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -3151,6 +3276,7 @@
       "길리안",
       "길리안템테이션"
      ],
+     "page": "길리안",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-overview"
@@ -3184,6 +3310,7 @@
       "김보람초콜릿두바이초콜릿",
       "김보람초콜릿직장인선물세트"
      ],
+     "page": "김보람-초콜릿",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-mode"
@@ -3205,6 +3332,7 @@
       "꼬모쎔쁘레그랑크뤼콜렉션하트초콜릿세트",
       "꼬모쎔쁘레시그니처초콜릿15입"
      ],
+     "page": "꼬모쎔쁘레-시그니처-초콜릿-15입",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/naver-ai-mode"
@@ -3243,6 +3371,7 @@
       "노이하우스트러플프랄린",
       "노이하우스프랄린트러플컬렉션"
      ],
+     "page": "neuhaus-2",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview"
@@ -3282,6 +3411,7 @@
       "린트린드볼",
       "린트슈프룽글리"
      ],
+     "page": "린트",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-mode"
@@ -3329,6 +3459,7 @@
       "메르시파이니스트셀렉션",
       "스톡메르시파이니스트초콜릿400g"
      ],
+     "page": "메르시-파이니스트-셀렉션",
      "by": [
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-overview"
@@ -3358,6 +3489,7 @@
       "부샤드72",
       "부샤드카라멜씨솔트"
      ],
+     "page": "부샤드-72",
      "by": [
       "serpapi/naver-ai-mode",
       "serpapi/naver-ai-overview"
@@ -3380,6 +3512,7 @@
      "match": [
       "누데이크"
      ],
+     "page": "누데이크",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -3399,6 +3532,7 @@
      "match": [
       "니블스수제초콜릿선물세트9가지맛"
      ],
+     "page": "니블스-수제-초콜릿-선물-세트-9가지-맛",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -3418,6 +3552,7 @@
       "도모리",
       "도모리크레미노피스타치오"
      ],
+     "page": "domori",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -3452,6 +3587,7 @@
       "리터스포트미니세트",
       "리터스포트큐브"
      ],
+     "page": "리터스포트",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -3465,6 +3601,7 @@
       "부보마카다미아초콜릿",
       "부보마카다미아초콜릿수제초콜릿선물마카담"
      ],
+     "page": "부보-마카다미아초콜릿",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -3485,6 +3622,7 @@
       "삐아프신사동가로수길신세계강남점",
       "피아프"
      ],
+     "page": "삐아프",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -3504,6 +3642,7 @@
      "match": [
       "찰리스페셜12구"
      ],
+     "page": "찰리스페셜-12구",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -3516,6 +3655,7 @@
      "match": [
       "테오브로마파베초콜릿4구"
      ],
+     "page": "테오브로마-파베초콜릿-4구",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -3578,6 +3718,7 @@
       "삼성전자65인치led4kuhdtvlh65behhlgfxkr",
       "삼성전자삼성포터블외장ssdt9파우치포함"
      ],
+     "page": "삼성",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -3651,6 +3792,7 @@
       "에어팟",
       "에어팟일반"
      ],
+     "page": "애플",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -3696,6 +3838,7 @@
       "소니그룹",
       "소니그룹corporation"
      ],
+     "page": "소니",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -3733,6 +3876,7 @@
       "jblflip6",
       "jblgo4"
      ],
+     "page": "jbl-go-4-2",
      "by": [
       "serpapi/naver-ai-mode",
       "serpapi/naver-ai-overview"
@@ -3760,6 +3904,7 @@
       "스위치2",
       "일반스위치"
      ],
+     "page": "닌텐도-스위치2",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-overview"
@@ -3790,6 +3935,7 @@
       "앤커",
       "앵커"
      ],
+     "page": "anker-consumer-electronics-brand",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -3804,6 +3950,7 @@
      "match": [
       "cybergpocket"
      ],
+     "page": "cyber-g-pocket",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -3816,6 +3963,7 @@
      "match": [
       "earfuntunepro"
      ],
+     "page": "earfun-tune-pro",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -3828,6 +3976,7 @@
      "match": [
       "elgatostreamdeckneo"
      ],
+     "page": "elgato-stream-deck-neo",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -3847,6 +3996,7 @@
       "stanbyme",
       "스탠바이미"
      ],
+     "page": "lg-스탠바이미",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -3861,6 +4011,7 @@
      "match": [
       "motorolarazr"
      ],
+     "page": "motorola-razr-2026-2",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -3880,6 +4031,7 @@
      "match": [
       "rayneogtmax"
      ],
+     "page": "rayneo-gt-max",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -3892,6 +4044,7 @@
      "match": [
       "rdewirelessmicro"
      ],
+     "page": "røde-wireless-micro",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -3911,6 +4064,7 @@
      "match": [
       "ugreenmagflowpro"
      ],
+     "page": "ugreen-magflow-pro",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -3923,6 +4077,7 @@
      "match": [
       "xiaomismartband11"
      ],
+     "page": "xiaomi-smart-band-11-regular-model",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -3936,6 +4091,7 @@
       "delonghi",
       "드롱기"
      ],
+     "page": "드롱기",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -3948,6 +4104,7 @@
      "match": [
       "마샬엠버튼3"
      ],
+     "page": "마샬-엠버튼-3",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -3960,6 +4117,7 @@
      "match": [
       "무아스23w플립스퀘어3in1무선충전무드등"
      ],
+     "page": "무아스-23w-플립스퀘어-3in1-무선충전-무드등",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -3972,6 +4130,7 @@
      "match": [
       "신지모루65wgan멀티충전기"
      ],
+     "page": "신지모루-65w-gan-멀티-충전기",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -3984,6 +4143,7 @@
      "match": [
       "아이코나빈티지전기토스터기ctov2003"
      ],
+     "page": "아이코나-빈티지-전기토스터기-ctov2003",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4003,6 +4163,7 @@
      "match": [
       "오디오테크니카"
      ],
+     "page": "오디오테크니카",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -4015,6 +4176,7 @@
      "match": [
       "오브룸테이블온푸드워머"
      ],
+     "page": "오브룸-테이블온-푸드워머",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4027,6 +4189,7 @@
      "match": [
       "오아렛츠플레이무선헤드폰"
      ],
+     "page": "오아-렛츠플레이-무선-헤드폰",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4046,6 +4209,7 @@
      "match": [
       "하만카돈루나2"
      ],
+     "page": "하만카돈-루나2",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -4065,6 +4229,7 @@
      "match": [
       "휴플러스무선온열눈마사지기"
      ],
+     "page": "휴플러스-무선-온열-눈마사지기",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4102,6 +4267,7 @@
       "닥스",
       "닥스슈즈"
      ],
+     "page": "닥스",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -4148,6 +4314,7 @@
       "에르메스",
       "헤르메스"
      ],
+     "page": "hermès",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -4184,6 +4351,7 @@
       "burberry",
       "버버리"
      ],
+     "page": "burberry",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -4212,6 +4380,7 @@
       "디올뷰티",
       "크리스챤디올"
      ],
+     "page": "dior",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -4241,6 +4410,7 @@
       "louisquatorze",
       "루이까또즈"
      ],
+     "page": "루이까또즈",
      "by": [
       "anthropic/claude-haiku-5.5",
       "openai/gpt-6-luna",
@@ -4272,6 +4442,7 @@
       "구찌",
       "구찌구찌"
      ],
+     "page": "gucci-2",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -4293,6 +4464,7 @@
       "lv",
       "루이비통"
      ],
+     "page": "루이-비통",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview",
@@ -4316,6 +4488,7 @@
       "세인트luxeux",
       "세인트luxure"
      ],
+     "page": "생럭슈",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -4364,6 +4537,7 @@
       "hazzys",
       "헤지스"
      ],
+     "page": "헤지스",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -4404,6 +4578,7 @@
       "페라가모",
       "페레가모"
      ],
+     "page": "페라가모",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite"
@@ -4424,6 +4599,7 @@
       "샤넬jewelry",
       "샤넬뷰티"
      ],
+     "page": "chanel-2",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4440,6 +4616,7 @@
       "coachcom",
       "코치"
      ],
+     "page": "coach",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4453,6 +4630,7 @@
       "helenkaminski",
       "헬렌카민스키"
      ],
+     "page": "helen-kaminski",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -4472,6 +4650,7 @@
      "match": [
       "jillstuartnewyork"
      ],
+     "page": "jillstuart-new-york-korean-fashion-brand",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -4488,6 +4667,7 @@
       "막스마라",
       "맥스마라"
      ],
+     "page": "max-mara",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -4501,6 +4681,7 @@
       "toryburch",
       "토리버치"
      ],
+     "page": "tory-burch-2",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4513,6 +4694,7 @@
      "match": [
       "wensli"
      ],
+     "page": "wensli",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -4525,6 +4707,7 @@
      "match": [
       "마르자쿠르키"
      ],
+     "page": "마르자-쿠르키",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -4538,6 +4721,7 @@
       "mollyne",
       "몰린"
      ],
+     "page": "몰린",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -4553,6 +4737,7 @@
      "match": [
       "블랭크인"
      ],
+     "page": "블랭크인",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -4566,6 +4751,7 @@
       "saintmei",
       "세인트메이"
      ],
+     "page": "세인트-메이",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4580,6 +4766,7 @@
       "아크네",
       "아크네스튜디오"
      ],
+     "page": "아크네-스튜디오",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -4592,6 +4779,7 @@
      "match": [
       "에스팀유"
      ],
+     "page": "에스팀유",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4604,6 +4792,7 @@
      "match": [
       "에트로"
      ],
+     "page": "에트로",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -4618,6 +4807,7 @@
      "match": [
       "쟈딕앤볼테르"
      ],
+     "page": "쟈딕앤볼테르",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -4635,6 +4825,7 @@
       "탠디",
       "텐디"
      ],
+     "page": "탠디",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -4648,6 +4839,7 @@
       "fendi",
       "펜디"
      ],
+     "page": "펜디",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4692,6 +4884,7 @@
       "안동소주특1호세트",
       "조옥화명인안동소주특3호"
      ],
+     "page": "안동소주",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -4738,6 +4931,7 @@
       "전주이강주",
       "전주이강주2병세트"
      ],
+     "page": "이강주",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -4759,6 +4953,7 @@
       "감홍로주",
       "감홍로화이트선물세트"
      ],
+     "page": "감홍로",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview"
@@ -4785,6 +4980,7 @@
       "백세고",
       "사시통음주"
      ],
+     "page": "국순당",
      "by": [
       "anthropic/claude-haiku-5.5",
       "openai/gpt-6-luna"
@@ -4818,6 +5014,7 @@
       "배상면주가느린마을홍시과실주세트",
       "배상면주가오매락세트"
      ],
+     "page": "배상면주가-오매락-세트",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview"
@@ -4844,6 +5041,7 @@
       "복순도가손막걸리935ml3병세트",
       "복순도가손막걸리선물세트"
      ],
+     "page": "복순도가-빨간쌀-막걸리",
      "by": [
       "serpapi/naver-ai-mode",
       "serpapi/naver-ai-overview"
@@ -4873,6 +5071,7 @@
       "삼양춘2병보자기세트",
       "삼양춘3병선물세트"
      ],
+     "page": "삼양춘-3병-선물세트",
      "by": [
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview"
@@ -4904,6 +5103,7 @@
       "솔송주",
       "프리미엄솔송주전용잔패키지"
      ],
+     "page": "솔송주",
      "by": [
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-overview"
@@ -4935,6 +5135,7 @@
       "오매락퍽",
       "오매락퍽선물세트"
      ],
+     "page": "오매락-퍽",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview"
@@ -4958,6 +5159,7 @@
       "고운달",
       "오미나라고운달오크선물세트"
      ],
+     "page": "고운달-오미나라",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -4973,6 +5175,7 @@
      "match": [
       "느린마을약주"
      ],
+     "page": "느린마을-약주",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -4987,6 +5190,7 @@
      "match": [
       "담솔솔송주녹파주선물세트"
      ],
+     "page": "담솔-솔송주-녹파주-선물세트-명인담은세트2호",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -4999,6 +5203,7 @@
      "match": [
       "대몽재1779"
      ],
+     "page": "대몽재-1779",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -5014,6 +5219,7 @@
      "match": [
       "댄싱사이더"
      ],
+     "page": "댄싱사이더",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -5039,6 +5245,7 @@
      "match": [
       "려25도"
      ],
+     "page": "려-국순당-증류식-소주",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -5060,6 +5267,7 @@
       "문배술명작세트",
       "문배술헤리티지세트"
      ],
+     "page": "문배술-40도",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -5083,6 +5291,7 @@
       "munbaeju",
       "문배주"
      ],
+     "page": "문배주",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -5098,6 +5307,7 @@
      "match": [
       "보해복분자주드림세트"
      ],
+     "page": "보해복분자주-드림세트",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -5110,6 +5320,7 @@
      "match": [
       "술샘그리움감사블루세트"
      ],
+     "page": "술샘-그리움-감사블루-세트",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -5129,6 +5340,7 @@
       "오미로제스파클링와인",
       "오미로제연"
      ],
+     "page": "오미로제-연",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -5150,6 +5362,7 @@
      "match": [
       "일엽편주약주"
      ],
+     "page": "일엽편주-약주",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -5162,6 +5375,7 @@
      "match": [
       "일품진로"
      ],
+     "page": "일품진로",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -5174,6 +5388,7 @@
      "match": [
       "전통주애선물세트3호"
      ],
+     "page": "전통주애-선물세트-3호",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -5186,6 +5401,7 @@
      "match": [
       "주류학개론pick익산꿀고구마소주리40리28세트"
      ],
+     "page": "주류학개론-pick-익산-꿀고구마-소주-리40-리28-세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -5198,6 +5414,7 @@
      "match": [
       "지평소주설선물세트"
      ],
+     "page": "지평소주-설-선물세트",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -5223,6 +5440,7 @@
       "한영석의청명주",
       "한영석청명주"
      ],
+     "page": "청명주",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -5237,6 +5455,7 @@
      "match": [
       "풍정사계춘하추동25도4종선물세트"
      ],
+     "page": "풍정사계-춘하추동25도-4종-선물세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -5262,6 +5481,7 @@
       "한산소곡주선물세트",
       "한산소곡주세트"
      ],
+     "page": "한산소곡주-선물세트",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -5325,6 +5545,7 @@
       "조니워커블랙라벨",
       "조니워커블랙라벨글라스패키지"
      ],
+     "page": "조니워커-18년",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -5405,6 +5626,7 @@
      "match": [
       "로얄살루트21년"
      ],
+     "page": "로얄-살루트-21년",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -5456,6 +5678,7 @@
       "발베니",
       "발베니더블우드12년"
      ],
+     "page": "발베니",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -5504,6 +5727,7 @@
      "match": [
       "조니워커블루라벨"
      ],
+     "page": "조니-워커-블루-라벨",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -5531,6 +5755,7 @@
       "글렌피딕15년",
       "글렌피딕21년"
      ],
+     "page": "글렌피딕-21년",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview",
@@ -5586,6 +5811,7 @@
       "맥캘란12년더블캐스크",
       "맥캘란18년셰리오크"
      ],
+     "page": "맥캘란",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -5613,6 +5839,7 @@
       "발렌타인17년",
       "발렌타인21년"
      ],
+     "page": "발렌타인-17년",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -5644,6 +5871,7 @@
      "match": [
       "글렌알라키12"
      ],
+     "page": "글렌알라키-12",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview"
@@ -5667,6 +5895,7 @@
      "match": [
       "탈리스커10년"
      ],
+     "page": "탈리스커-10년",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/naver-ai-overview"
@@ -5691,6 +5920,7 @@
       "chivasregal12",
       "시바스리갈12"
      ],
+     "page": "chivas-regal-12",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -5703,6 +5933,7 @@
      "match": [
       "glencairn4pack잔세트"
      ],
+     "page": "glencairn-4-pack-잔-세트",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -5722,6 +5953,7 @@
      "match": [
       "lagavulin16년"
      ],
+     "page": "lagavulin-16년",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -5735,6 +5967,7 @@
       "monkeyshoulder",
       "몽키숄더"
      ],
+     "page": "monkey-shoulder",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -5766,6 +5999,7 @@
      "match": [
       "russellsreserve10년"
      ],
+     "page": "russell-s-reserve-10년",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -5778,6 +6012,7 @@
      "match": [
       "seineparis크리스탈글라스no5텀블러글라스2p세트"
      ],
+     "page": "seine-paris-크리스탈-글라스-no-5-텀블러-글라스-2p세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -5790,6 +6025,7 @@
      "match": [
       "wildturkey101"
      ],
+     "page": "wild-turkey-101",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -5807,6 +6043,7 @@
       "글렌모렌지오리지널10년",
       "글렌모렌지오리지널12년"
      ],
+     "page": "글렌모랑지-오리지널-10년",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -5829,6 +6066,7 @@
       "글렌캐런위스키잔글라스크리스탈컷글렌캐런잔선물세트",
       "을로장생글렌캐런크리스탈컷위스키잔"
      ],
+     "page": "을로장생-글렌캐런-크리스탈-컷-위스키잔",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -5857,6 +6095,7 @@
      "match": [
       "달모어12년"
      ],
+     "page": "달모어-12년",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -5876,6 +6115,7 @@
      "match": [
       "러셀리저브싱글배럴"
      ],
+     "page": "러셀-리저브-싱글-배럴",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -5895,6 +6135,7 @@
      "match": [
       "아드벡10년"
      ],
+     "page": "아드벡-10년",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -5907,6 +6148,7 @@
      "match": [
       "오반14년"
      ],
+     "page": "오반-14년",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -5931,6 +6173,7 @@
       "이시즈카스템소주잔",
       "이시즈카스템소주잔68ml위스키사케잔집들이선물"
      ],
+     "page": "이시즈카-스템-소주잔",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -5945,6 +6188,7 @@
      "match": [
       "잭다니엘스올블랙"
      ],
+     "page": "잭-다니엘스-올-블랙",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -5963,6 +6207,7 @@
       "제임슨아이리시위스키",
       "제임슨오리지널"
      ],
+     "page": "제임슨-스탠다드",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -5982,6 +6227,7 @@
      "match": [
       "카발란솔리스트비노바리끄"
      ],
+     "page": "카발란-솔리스트-비노-바리끄",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -5994,6 +6240,7 @@
      "match": [
       "쿠플라트변색변온위스키잔"
      ],
+     "page": "쿠플라트-변색-변온-위스키잔",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -6008,6 +6255,7 @@
      "match": [
       "하이트진로골드황동잔"
      ],
+     "page": "하이트-진로-골드-황동잔",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -6065,6 +6313,7 @@
       "오설록프리미엄티컬렉션",
       "오설록한국"
      ],
+     "page": "osulloc",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -6135,6 +6384,7 @@
       "twg티버라이어티세트",
       "twg홀리데이아이스티티백세트"
      ],
+     "page": "twg-기프트-세트",
      "by": [
       "anthropic/claude-haiku-5.5",
       "openai/gpt-6-luna",
@@ -6172,6 +6422,7 @@
       "스미스티어소트먼트블랙세트",
       "스미스티티머그세트"
      ],
+     "page": "스미스티-시그니처-36",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -6196,6 +6447,7 @@
       "로얄오차드스페셜에디션20",
       "로얄오차드프리미엄티팟선물세트"
      ],
+     "page": "로얄오차드-버라이어티10",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/naver-ai-overview"
@@ -6229,6 +6481,7 @@
       "타바론우드박스세트",
       "타바론티"
      ],
+     "page": "타바론",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite"
@@ -6256,6 +6509,7 @@
       "티포르테솔스티스기프트세트",
       "티포르테프레젠테이션박스"
      ],
+     "page": "티포르테",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite"
@@ -6293,6 +6547,7 @@
       "포트넘앤메이슨클래식티백시기에스",
       "포트넘앤메이슨티앤비스킷선물세트"
      ],
+     "page": "포트넘-앤-메이슨-로열-블렌드",
      "by": [
       "serpapi/google-ai-overview",
       "serpapi/naver-ai-mode"
@@ -6314,6 +6569,7 @@
      "name": "T12",
      "also_called": [],
      "match": [],
+     "page": "t12",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6324,6 +6580,7 @@
      "name": "T6",
      "also_called": [],
      "match": [],
+     "page": "t6",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6336,6 +6593,7 @@
      "match": [
       "버라이어티t세트"
      ],
+     "page": "버라이어티-t세트",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6348,6 +6606,7 @@
      "match": [
       "스티븐스미스티메이커"
      ],
+     "page": "스티븐-스미스-티메이커",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6373,6 +6632,7 @@
       "쌍계명차티버라이어티세트",
       "쌍계명차프리미엄오마주티마스터60티백차선물세트우전홍차전통차"
      ],
+     "page": "쌍계명차-큐브우드-16p",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -6401,6 +6661,7 @@
       "티트라블렌딩컬렉션",
       "티트라아뜰리에컬렉션"
      ],
+     "page": "티트라-블렌딩-컬렉션",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -6416,6 +6677,7 @@
      "match": [
       "포이티플라워티북7종꽃차선물세트보자기노리개포장"
      ],
+     "page": "포이티-플라워티북-7종-꽃차-선물세트-보자기-노리개-포장",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -6428,6 +6690,7 @@
      "match": [
       "폰티시그니처3종기프트세트"
      ],
+     "page": "폰티-시그니처-3종-기프트-세트",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -6447,6 +6710,7 @@
      "match": [
       "프레즌테이션티테이스팅"
      ],
+     "page": "프레즌테이션-티-테이스팅",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6482,6 +6746,7 @@
      "match": [
       "모에샹동임페리얼"
      ],
+     "page": "모에-샹동-임페리얼",
      "by": [
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview"
@@ -6495,6 +6760,7 @@
      "match": [
       "몬테스알파카베르네소비뇽"
      ],
+     "page": "몬테스-알파-카베르네-소비뇽",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/naver-ai-mode"
@@ -6511,6 +6777,7 @@
      "match": [
       "1865까베르네소비뇽"
      ],
+     "page": "1865-까베르네-소비뇽",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -6523,6 +6790,7 @@
      "match": [
       "joshcellarscabernetsauvignon"
      ],
+     "page": "josh-cellars-cabernet-sauvignon",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -6535,6 +6803,7 @@
      "match": [
       "그랜드토카이토카이에데스사모로드니"
      ],
+     "page": "그랜드-토카이-토카이-에데스-사모로드니",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -6556,6 +6825,7 @@
      "match": [
       "꼬주뒤론"
      ],
+     "page": "꼬주-뒤-론",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6568,6 +6838,7 @@
      "match": [
       "돈나푸가타벨아사이"
      ],
+     "page": "돈나푸가타-벨아사이",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -6587,6 +6858,7 @@
      "match": [
       "돔페리스"
      ],
+     "page": "돔-페리스",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6599,6 +6871,7 @@
      "match": [
       "로버트몬다비"
      ],
+     "page": "로버트-몬다비",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -6611,6 +6884,7 @@
      "match": [
       "루체"
      ],
+     "page": "루체-와인",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -6630,6 +6904,7 @@
      "match": [
       "마르데프라데스알바리노아틀란티코"
      ],
+     "page": "마르-데-프라데스-알바리노-아틀란티코",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -6644,6 +6919,7 @@
      "match": [
       "마르껫데리스칼"
      ],
+     "page": "마르껫-데-리스칼",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -6669,6 +6945,7 @@
      "match": [
       "마크크레덴바이스크레망달자스"
      ],
+     "page": "마크-크레덴바이스-크레망-달자스",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -6685,6 +6962,7 @@
       "무가레세르바",
       "보데가스무가무가레세르바"
      ],
+     "page": "무가-레세르바",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -6706,6 +6984,7 @@
      "match": [
       "바롱드로칠드사가알뽀이약"
      ],
+     "page": "바롱-드-로칠드-사가-알-뽀이약",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -6720,6 +6999,7 @@
      "match": [
       "베라몬테레세르바카버네소비뇽"
      ],
+     "page": "베라몬테-레세르바-카버네-소비뇽",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -6732,6 +7012,7 @@
      "match": [
       "벨라비스타프란치아코르타알마그랑퀴베"
      ],
+     "page": "벨라비스타-프란치아코르타-알마-그랑-퀴베",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -6747,6 +7028,7 @@
       "villamaria",
       "빌라마리아"
      ],
+     "page": "빌라-마리아",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6762,6 +7044,7 @@
       "샤또샤스스플린",
       "샤또샤스스플린2023"
      ],
+     "page": "샤또-샤스-스플린",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -6776,6 +7059,7 @@
      "match": [
       "샤또네프뒤파프"
      ],
+     "page": "샤또네프-뒤-파프",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -6797,6 +7081,7 @@
      "match": [
       "알타비스타"
      ],
+     "page": "알타비스타",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6810,6 +7095,7 @@
       "andrclouet",
       "앙드레클루에"
      ],
+     "page": "앙드레-클루에",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6825,6 +7111,7 @@
       "오린스위프트",
       "오린스위프트앱스트랙트2023"
      ],
+     "page": "오린-스위프트",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6839,6 +7126,7 @@
      "match": [
       "이스까이"
      ],
+     "page": "이스까이",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -6851,6 +7139,7 @@
      "match": [
       "조쉬셀러노스코스트리저브까베르네소비뇽"
      ],
+     "page": "조쉬-셀러-노스코스트-리저브-까베르네-소비뇽",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -6863,6 +7152,7 @@
      "match": [
       "치안티클라시코리제르바"
      ],
+     "page": "치안티-클라시코-리제르바",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6875,6 +7165,7 @@
      "match": [
       "칼레라센트럴코스트피노누아"
      ],
+     "page": "칼레라-센트럴-코스트-피노-누아",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -6891,6 +7182,7 @@
       "케이머스",
       "케이머스나파밸리카베르네소비뇽"
      ],
+     "page": "케이머스",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6905,6 +7197,7 @@
      "match": [
       "트리벤토"
      ],
+     "page": "트리벤토",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6917,6 +7210,7 @@
      "match": [
       "파이퍼하이직"
      ],
+     "page": "파이퍼-하이직",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -6929,6 +7223,7 @@
      "match": [
       "프레스코발디"
      ],
+     "page": "프레스코발디",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -6943,6 +7238,7 @@
       "감싸주는날한산소곡주세트",
       "한산소곡주"
      ],
+     "page": "한산소곡주-감싸주는날-등-패키지",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -6978,6 +7274,7 @@
      "match": [
       "오므론hem7156t"
      ],
+     "page": "오므론-hem-7156t",
      "by": [
       "anthropic/claude-haiku-5.5",
       "openai/gpt-6-luna"
@@ -7019,6 +7316,7 @@
       "정관장홍삼톤골드",
       "홍삼정에브리타임"
      ],
+     "page": "정관장-홍삼톤골드",
      "by": [
       "anthropic/claude-haiku-5.5",
       "openai/gpt-6-luna"
@@ -7051,6 +7349,7 @@
      "match": [
       "164루테인지아잔틴에이엑스gr"
      ],
+     "page": "164-루테인지아잔틴-에이엑스-gr",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -7074,6 +7373,7 @@
       "고려은단퓨어밀크씨슬",
       "고려은단프로바이오틱스유산균스페셜핏"
      ],
+     "page": "고려은단-퓨어-밀크씨슬",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7095,6 +7395,7 @@
      "match": [
       "뉴트리원라이프올인원영양제mvpo4in1"
      ],
+     "page": "뉴트리원라이프-올인원-영양제-mvpo-4in1",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -7117,6 +7418,7 @@
       "락토핏생유산균골드",
       "종근당건강락토핏골드"
      ],
+     "page": "락토핏-골드",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -7148,6 +7450,7 @@
      "match": [
       "바른삼연구소산양삼장뇌삼"
      ],
+     "page": "바른삼연구소-산양삼-장뇌삼",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -7167,6 +7470,7 @@
      "match": [
       "브루아오로엑스트라버진올리브오일"
      ],
+     "page": "브루아오로-엑스트라버진-올리브오일",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -7186,6 +7490,7 @@
      "match": [
       "비비랩유기농올리브레몬듀얼샷선물세트"
      ],
+     "page": "비비랩-유기농-올리브레몬-듀얼샷-선물세트",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -7205,6 +7510,7 @@
      "match": [
       "삼성갤럭시워치fe"
      ],
+     "page": "삼성-갤럭시워치-fe",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -7219,6 +7525,7 @@
      "match": [
       "서울대위바이옴두뇌엔닥터ps맥스플러스포스파티딜세린분말"
      ],
+     "page": "서울대-위바이옴-두뇌엔-닥터ps-맥스플러스-포스파티딜세린-분말",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7233,6 +7540,7 @@
      "match": [
       "세노비스마그네슘"
      ],
+     "page": "세노비스-마그네슘",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7245,6 +7553,7 @@
      "match": [
       "아임비타이뮨샷"
      ],
+     "page": "아임비타-이뮨샷",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7264,6 +7573,7 @@
      "match": [
       "원스데일리실버50대플러스"
      ],
+     "page": "원스데일리-실버-50대-플러스",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7276,6 +7586,7 @@
      "match": [
       "종근당건강아임비타멀티비타민이뮨샷"
      ],
+     "page": "종근당건강-아임비타-멀티비타민-이뮨샷",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7295,6 +7606,7 @@
       "주영엔에스관절엔콘드로이친1200소연골유래",
       "주영엔에스뼈엔엠비피"
      ],
+     "page": "주영엔에스-뼈엔-엠비피",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7316,6 +7628,7 @@
      "match": [
       "커클랜드성인멀티비타민젤리구미"
      ],
+     "page": "커클랜드-성인-멀티비타민-젤리-구미",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -7380,6 +7693,7 @@
       "송월호텔컬렉션",
       "송월호텔컬렉션220g5장"
      ],
+     "page": "송월타올",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -7454,6 +7768,7 @@
       "기라로쉬고급뱀부타올체크스트라이프집들이기념답례품수건4매세트",
       "기라로쉬수피마호텔타올세트"
      ],
+     "page": "기라로쉬-40수-베이지-세트",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview",
@@ -7501,6 +7816,7 @@
       "테리파머호텔수건200g세트",
       "테리파머호텔수건세트"
      ],
+     "page": "테리파머-10장-세트",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -7550,6 +7866,7 @@
       "코토나핸드타월32세트",
       "코토나홈바디타월"
      ],
+     "page": "코토나-수건세트",
      "by": [
       "serpapi/naver-ai-mode",
       "serpapi/naver-ai-overview"
@@ -7599,6 +7916,7 @@
       "크로커다일팔레트수건5장선물세트",
       "크로커다일팔레트호텔수건40수세트"
      ],
+     "page": "크로커다일-워너비-3종-세트",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite"
@@ -7619,6 +7937,7 @@
       "lunoo40수오코텍스인증수건",
       "lunoo40수타월"
      ],
+     "page": "lunoo-40수-타월",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -7647,6 +7966,7 @@
       "thetowelbrotherhood",
       "twb"
      ],
+     "page": "twb-the-towel-brotherhood",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -7659,6 +7979,7 @@
      "match": [
       "더착한수건5장세트"
      ],
+     "page": "더착한-수건-5장-세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7673,6 +7994,7 @@
      "match": [
       "더클린3매세트"
      ],
+     "page": "더클린-3매-세트",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -7692,6 +8014,7 @@
       "디어리얼밀크티4장세트",
       "디어리얼밀크티먼지없는고급호텔수건타올집들이선물세트스트라이프체크4pn배송"
      ],
+     "page": "디어리얼-밀크티-4장-세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7706,6 +8029,7 @@
      "match": [
       "라라센트누베라뱀부타올세트"
      ],
+     "page": "라라센트-누베라-뱀부타올-세트",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -7725,6 +8049,7 @@
      "match": [
       "라우디40수수건세트4종"
      ],
+     "page": "라우디-40수-수건세트-4종-페이스-2-미니-2",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -7737,6 +8062,7 @@
      "match": [
       "리락쿠마세면타월3장"
      ],
+     "page": "리락쿠마-세면타월-3장",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7749,6 +8075,7 @@
      "match": [
       "모누그램"
      ],
+     "page": "모누그램",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -7761,6 +8088,7 @@
      "match": [
       "모모리에x유시은호텔수건10개입"
      ],
+     "page": "모모리에-x-유시은-호텔-수건-10개입",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -7780,6 +8108,7 @@
      "match": [
       "얀다이드듀오세트"
      ],
+     "page": "얀-다이드-듀오-세트",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -7792,6 +8121,7 @@
      "match": [
       "연화삼월40수10장세트"
      ],
+     "page": "연화삼월-40수-10장-세트",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -7811,6 +8141,7 @@
      "match": [
       "이마바리타월"
      ],
+     "page": "이마바리-타월",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -7830,6 +8161,7 @@
      "match": [
       "캘리코튼수피마타월"
      ],
+     "page": "캘리코튼-수피마-타월",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -7860,6 +8192,7 @@
       "코튼클라우드에어코튼40수코마사200g고중량호텔수건10장세트",
       "코튼클라우드에어코튼40수코마사220g호텔수건고중량타올선물5장세트"
      ],
+     "page": "코튼클라우드-에어코튼-40수-코마사-200g-고중량-호텔-수건-10장-세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7881,6 +8214,7 @@
      "match": [
       "클라우망익스클루시브에디션고급호텔수건선물세트"
      ],
+     "page": "클라우망-익스클루시브-에디션-고급-호텔-수건-선물-세트",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -7893,6 +8227,7 @@
      "match": [
       "클라우망1981"
      ],
+     "page": "클라우망1981",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -7912,6 +8247,7 @@
      "match": [
       "파브리카사하라패턴타올세트"
      ],
+     "page": "파브리카-사하라-패턴-타올-세트",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -7950,6 +8286,7 @@
       "ilkwanglighting",
       "일광전구"
      ],
+     "page": "ilkwang-lighting",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite"
@@ -7975,6 +8312,7 @@
       "lexon",
       "렉슨"
      ],
+     "page": "lexon-french-design-brand",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview"
@@ -8001,6 +8339,7 @@
       "아고",
       "아고lighting"
      ],
+     "page": "ago-lighting",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -8021,6 +8360,7 @@
       "hetras",
       "헤트라스"
      ],
+     "page": "hetras",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -8049,6 +8389,7 @@
       "liminsys",
       "림인시스"
      ],
+     "page": "liminsys",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -8062,6 +8403,7 @@
       "marshall",
       "마샬"
      ],
+     "page": "marshall",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -8075,6 +8417,7 @@
       "nohainmal",
       "노흐아인말"
      ],
+     "page": "nohainmal",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -8087,6 +8430,7 @@
      "match": [
       "qed"
      ],
+     "page": "q-e-d",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -8102,6 +8446,7 @@
       "씨흐트루동",
       "트루동"
      ],
+     "page": "trudon",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -8122,6 +8467,7 @@
       "kwangjuyo",
       "광주요"
      ],
+     "page": "광주요",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -8151,6 +8497,7 @@
       "granhand",
       "그랑핸드"
      ],
+     "page": "그랑핸드",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -8192,6 +8539,7 @@
       "thebound",
       "더바운드"
      ],
+     "page": "더바운드-홈-데코-브랜드",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8214,6 +8562,7 @@
       "decoview",
       "데코뷰"
      ],
+     "page": "데코뷰",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -8239,6 +8588,7 @@
      "match": [
       "디브스튜디오"
      ],
+     "page": "디브스튜디오",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -8253,6 +8603,7 @@
      "match": [
       "디얼"
      ],
+     "page": "디얼",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -8267,6 +8618,7 @@
       "딥디크",
       "딥티크"
      ],
+     "page": "딥티크",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8279,6 +8631,7 @@
      "match": [
       "로즐린"
      ],
+     "page": "로즐린",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8294,6 +8647,7 @@
       "루이스폴센",
       "루이폴센"
      ],
+     "page": "루이스폴센",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -8306,6 +8660,7 @@
      "match": [
       "르웨이"
      ],
+     "page": "르웨이",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -8320,6 +8675,7 @@
      "match": [
       "르웨이lway"
      ],
+     "page": "르웨이-lway",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -8334,6 +8690,7 @@
      "match": [
       "리콜렉트"
      ],
+     "page": "리콜렉트",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -8346,6 +8703,7 @@
      "match": [
       "베짓"
      ],
+     "page": "베짓",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -8368,6 +8726,7 @@
       "braun",
       "브라운"
      ],
+     "page": "브라운",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -8389,6 +8748,7 @@
      "match": [
       "브랜드엘"
      ],
+     "page": "브랜드엘-조명-브랜드",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -8403,6 +8763,7 @@
       "빌레로이보흐",
       "빌레로이앤보흐"
      ],
+     "page": "빌레로이앤보흐",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -8417,6 +8778,7 @@
      "match": [
       "소리잔"
      ],
+     "page": "소리잔",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -8431,6 +8793,7 @@
      "match": [
       "스내피커들"
      ],
+     "page": "스내피커들",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -8445,6 +8808,7 @@
       "아르떼미데",
       "아르테미데"
      ],
+     "page": "아르테미데",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -8462,6 +8826,7 @@
       "archiver",
       "아카이버"
      ],
+     "page": "아카이버-archiver",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8477,6 +8842,7 @@
       "eggboy",
       "에그보이"
      ],
+     "page": "에그보이",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8492,6 +8858,7 @@
       "odense",
       "오덴세"
      ],
+     "page": "오덴세",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -8520,6 +8887,7 @@
       "olod",
       "오로드"
      ],
+     "page": "오로드",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -8540,6 +8908,7 @@
       "ototo",
       "오토토"
      ],
+     "page": "오토토",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -8553,6 +8922,7 @@
       "warmgreytail",
       "웜그레이테일"
      ],
+     "page": "웜그레이테일",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -8578,6 +8948,7 @@
       "이도도자기",
       "이도포터리"
      ],
+     "page": "이도도자기",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -8606,6 +8977,7 @@
       "이라",
       "이탈라"
      ],
+     "page": "이딸라",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8635,6 +9007,7 @@
       "asop",
       "이솝"
      ],
+     "page": "이솝",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8650,6 +9023,7 @@
       "zarahome",
       "자라홈"
      ],
+     "page": "zara-home",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -8663,6 +9037,7 @@
       "zafferano",
       "자페라노"
      ],
+     "page": "자페라노",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8679,6 +9054,7 @@
      "match": [
       "퀄리"
      ],
+     "page": "퀄리-리빙-소품-브랜드",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -8693,6 +9069,7 @@
       "enamelwarebrand",
       "크로우캐년"
      ],
+     "page": "크로우캐년",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8708,6 +9085,7 @@
      "match": [
       "파르베샵"
      ],
+     "page": "파르베샵",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8722,6 +9100,7 @@
       "polaat홈",
       "폴라앳홈"
      ],
+     "page": "폴라앳홈",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -8742,6 +9121,7 @@
       "printbakery",
       "프린트베이커리"
      ],
+     "page": "프린트-베이커리",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -8754,6 +9134,7 @@
      "match": [
       "피콕서울"
      ],
+     "page": "피콕-서울",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -8773,6 +9154,7 @@
      "match": [
       "핀카"
      ],
+     "page": "핀카",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -8786,6 +9168,7 @@
       "hay",
       "헤이"
      ],
+     "page": "헤이",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -8807,6 +9190,7 @@
      "match": [
       "호야"
      ],
+     "page": "호야-조명-시리즈",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -8820,6 +9204,7 @@
       "hotel827",
       "호텔파리칠"
      ],
+     "page": "호텔파리칠",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -8834,6 +9219,7 @@
      "match": [
       "희녹"
      ],
+     "page": "희녹",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -8874,6 +9260,7 @@
       "디디에두보",
       "디디에두보미스두더블디목걸이"
      ],
+     "page": "didier-dubot",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
@@ -8898,6 +9285,7 @@
       "스톤헨지유락네크리스",
       "유락네크리스"
      ],
+     "page": "유락-네크리스",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -8927,6 +9315,7 @@
       "티파니앤코",
       "티파앤코"
      ],
+     "page": "티파니",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview",
@@ -8969,6 +9358,7 @@
       "카르티에",
       "카르티에까르띠에"
      ],
+     "page": "cartier-2",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview"
@@ -9001,6 +9391,7 @@
       "알함브라시리즈",
       "알함브라컬렉션"
      ],
+     "page": "반클리프아펠",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview"
@@ -9025,6 +9416,7 @@
       "불리",
       "불조"
      ],
+     "page": "불가리",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview"
@@ -9057,6 +9449,7 @@
       "스와로브스키kr",
       "스왈로브스키"
      ],
+     "page": "스와로브스키",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/google-ai-overview"
@@ -9090,6 +9483,7 @@
       "제이에스티나",
       "제이에스티나제이에스티나"
      ],
+     "page": "j-estina",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -9105,6 +9499,7 @@
       "lloyd",
       "로이드"
      ],
+     "page": "lloyd",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -9121,6 +9516,7 @@
       "오스트합",
       "오에스티"
      ],
+     "page": "ost",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -9140,6 +9536,7 @@
      "match": [
       "t스마일"
      ],
+     "page": "t스마일",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -9154,6 +9551,7 @@
      "match": [
       "가네시18k시그니처클래식3목걸이"
      ],
+     "page": "가네시-18k-시그니처클래식3-목걸이",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9168,6 +9566,7 @@
      "match": [
       "골드앤디어물방울귀걸이"
      ],
+     "page": "골드앤디어-물방울-귀걸이",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9187,6 +9586,7 @@
      "match": [
       "디어링탄생석반지"
      ],
+     "page": "디어링-탄생석-반지",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9208,6 +9608,7 @@
       "디올뷰티",
       "크리스챤디올"
      ],
+     "page": "dior",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -9222,6 +9623,7 @@
      "match": [
       "마스미아눈꽃팔찌"
      ],
+     "page": "마스미아-눈꽃-팔찌",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9243,6 +9645,7 @@
       "베키오제인로즈14k귀걸이",
       "베키오주얼리러빙물방울목걸이"
      ],
+     "page": "베키오-마이-스퀘어",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9257,6 +9660,7 @@
      "match": [
       "비마이러브"
      ],
+     "page": "비-마이-러브",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -9270,6 +9674,7 @@
       "bzero1",
       "비제로원"
      ],
+     "page": "비제로원-b-zero1",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -9283,6 +9688,7 @@
       "chaumet",
       "쇼메"
      ],
+     "page": "쇼메",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -9295,6 +9701,7 @@
      "match": [
       "에르메스minipoph펜던트"
      ],
+     "page": "에르메스-mini-pop-h-펜던트",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -9308,6 +9715,7 @@
       "orak",
       "오락멍심목걸이"
      ],
+     "page": "오락-orak-멍심-목걸이",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -9333,6 +9741,7 @@
      "match": [
       "윗치비쥬테니스큐빅14k반지"
      ],
+     "page": "윗치비쥬-테니스-큐빅-14k-반지",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9345,6 +9754,7 @@
      "match": [
       "제이로사커플링"
      ],
+     "page": "제이로사-커플링",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9357,6 +9767,7 @@
      "match": [
       "주리에떼14k핑크골드하트목걸이"
      ],
+     "page": "주리에떼-14k-핑크골드-하트-목걸이",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9371,6 +9782,7 @@
      "match": [
       "하트태그"
      ],
+     "page": "하트-태그",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -9429,6 +9841,7 @@
       "사파리",
       "알스타"
      ],
+     "page": "라미",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -9500,6 +9913,7 @@
       "제트스트림프라임3색다기능볼펜",
       "프라임"
      ],
+     "page": "제트스트림-프라임",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -9575,6 +9989,7 @@
       "파이롯트프릭션3색볼펜",
       "파일럿"
      ],
+     "page": "파일럿",
      "by": [
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview",
@@ -9641,6 +10056,7 @@
       "파커조터",
       "파커조터오리지널"
      ],
+     "page": "파커",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -9695,6 +10111,7 @@
       "몽블랑마이스터스튁",
       "몽블랑마이스터스튁149"
      ],
+     "page": "몽블랑",
      "by": [
       "google/gemini-3.5-flash-lite",
       "serpapi/naver-ai-overview"
@@ -9726,6 +10143,7 @@
      "match": [
       "s20각인필기구"
      ],
+     "page": "s20-2",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -9740,6 +10158,7 @@
      "match": [
       "동아스피디볼"
      ],
+     "page": "동아-스피디볼-0-5mm",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -9764,6 +10183,7 @@
       "몽크로스각인볼펜",
       "몽크로스기프트볼펜"
      ],
+     "page": "몽크로스-각인-볼펜",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -9791,6 +10211,7 @@
      "match": [
       "사라사클립05mm"
      ],
+     "page": "사라사-클립-0-5mm",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -9803,6 +10224,7 @@
      "match": [
       "쉐퍼레가시만년필"
      ],
+     "page": "쉐퍼-레가시-만년필",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -9815,6 +10237,7 @@
      "match": [
       "알파겔"
      ],
+     "page": "알파겔",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -9833,6 +10256,7 @@
       "워터맨",
       "워터맨엑스퍼트"
      ],
+     "page": "워터맨",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -9845,6 +10269,7 @@
      "match": [
       "쥬스업3색"
      ],
+     "page": "쥬스업-3색",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9872,6 +10297,7 @@
       "카웨코스포츠만년필",
       "카웨코알블랙"
      ],
+     "page": "kaweco",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -9894,6 +10320,7 @@
      "match": [
       "카카오프렌즈피규어멀티볼펜"
      ],
+     "page": "카카오프렌즈-피규어-멀티-볼펜",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9917,6 +10344,7 @@
       "파비아카스텔",
       "파이버카스텔"
      ],
+     "page": "그라프-폰-파버카스텔",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -9935,6 +10363,7 @@
       "프릭션",
       "프릭션슬림3색4색"
      ],
+     "page": "프릭션",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9949,6 +10378,7 @@
      "match": [
       "피에르가르뎅쥬피터은장"
      ],
+     "page": "피에르가르뎅-쥬피터-은장",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -9966,6 +10396,7 @@
       "하비브라운수제우드볼펜",
       "하비브라운우드볼펜"
      ],
+     "page": "하비브라운-우드볼펜",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -9988,6 +10419,7 @@
       "hemisphere",
       "헤미스피어"
      ],
+     "page": "헤미스피어",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -10003,6 +10435,7 @@
       "호버펜20",
       "호버펜20인터스텔라에디션"
      ],
+     "page": "호버펜2-0",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -10044,6 +10477,7 @@
       "kgc인삼공사브랜드",
       "정관장"
      ],
+     "page": "정관장-kgc인삼공사-브랜드",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -10130,6 +10564,7 @@
       "sulwhasoo",
       "설화수"
      ],
+     "page": "설화수",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -10182,6 +10617,7 @@
       "구찌",
       "구찌구찌"
      ],
+     "page": "gucci-2",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -10202,6 +10638,7 @@
       "닥스",
       "닥스슈즈"
      ],
+     "page": "닥스",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -10221,6 +10658,7 @@
      "match": [
       "풀리오"
      ],
+     "page": "풀리오",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite",
@@ -10239,6 +10677,7 @@
       "hazzys",
       "헤지스"
      ],
+     "page": "헤지스",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna",
@@ -10256,6 +10695,7 @@
      "name": "K2",
      "also_called": [],
      "match": [],
+     "page": "k2",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna"
@@ -10278,6 +10718,7 @@
       "삼성electronics",
       "삼성전자"
      ],
+     "page": "samsung-electronics-2",
      "by": [
       "anthropic/claude-haiku-5.5",
       "google/gemini-3.5-flash-lite"
@@ -10292,6 +10733,7 @@
       "thehistoryofwhoo",
       "더후"
      ],
+     "page": "the-history-of-whoo",
      "by": [
       "google/gemini-3.5-flash-lite",
       "openai/gpt-6-luna"
@@ -10316,6 +10758,7 @@
       "montblanc",
       "몽블랑"
      ],
+     "page": "몽블랑",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/naver-ai-overview"
@@ -10332,6 +10775,7 @@
       "ceragem",
       "세라젬"
      ],
+     "page": "세라젬",
      "by": [
       "openai/gpt-6-luna",
       "serpapi/google-ai-overview"
@@ -10351,6 +10795,7 @@
       "kolonsports",
       "코오롱스포츠"
      ],
+     "page": "코오롱스포츠",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview"
@@ -10379,6 +10824,7 @@
       "kojima",
       "코지마"
      ],
+     "page": "코지마-안마의자-브랜드",
      "by": [
       "anthropic/claude-haiku-5.5",
       "openai/gpt-6-luna"
@@ -10400,6 +10846,7 @@
       "페라가모",
       "페레가모"
      ],
+     "page": "페라가모",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/naver-ai-overview"
@@ -10415,6 +10862,7 @@
      "match": [
       "폴로랄프로렌"
      ],
+     "page": "폴로-랄프-로렌",
      "by": [
       "anthropic/claude-haiku-5.5",
       "serpapi/google-ai-overview"
@@ -10431,6 +10879,7 @@
       "burberry",
       "버버리"
      ],
+     "page": "burberry",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -10445,6 +10894,7 @@
      "match": [
       "cj웰케어"
      ],
+     "page": "cj웰케어",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -10458,6 +10908,7 @@
       "dongkookpharm",
       "동국제약"
      ],
+     "page": "dongkook-pharm",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -10471,6 +10922,7 @@
       "dyson",
       "다이슨"
      ],
+     "page": "dyson-2",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -10486,6 +10938,7 @@
       "에르메스",
       "헤르메스"
      ],
+     "page": "hermès",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -10501,6 +10954,7 @@
       "iope",
       "아이오페"
      ],
+     "page": "iope",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -10519,6 +10973,7 @@
       "lg전자",
       "thinq"
      ],
+     "page": "lg전자",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -10532,6 +10987,7 @@
       "oa",
       "오아"
      ],
+     "page": "oa",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -10548,6 +11004,7 @@
       "스케처스",
       "스케쳐스"
      ],
+     "page": "skechers",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -10563,6 +11020,7 @@
       "goyard",
       "고야드"
      ],
+     "page": "고야드",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -10578,6 +11036,7 @@
      "match": [
       "광동제약"
      ],
+     "page": "광동제약",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -10590,6 +11049,7 @@
      "match": [
       "네이처가든"
      ],
+     "page": "네이처가든",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -10602,6 +11062,7 @@
      "match": [
       "네이처리퍼블릭"
      ],
+     "page": "네이처리퍼블릭",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -10618,6 +11079,7 @@
       "노스페이스공식몰",
       "더노스페이스"
      ],
+     "page": "노스페이스",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -10630,6 +11092,7 @@
      "match": [
       "녹십자웰빙"
      ],
+     "page": "녹십자웰빙",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -10643,6 +11106,7 @@
       "discovery",
       "디스커버리"
      ],
+     "page": "디스커버리",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -10658,6 +11122,7 @@
       "lv",
       "루이비통"
      ],
+     "page": "루이-비통",
      "by": [
       "serpapi/naver-ai-overview"
      ],
@@ -10673,6 +11138,7 @@
      "match": [
       "메디큐브"
      ],
+     "page": "메디큐브",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -10688,6 +11154,7 @@
       "멜킨스포츠",
       "멜킨스포츠스포츠"
      ],
+     "page": "멜킨스포츠",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -10702,6 +11169,7 @@
       "바디프랜드",
       "바디프렌드"
      ],
+     "page": "바디프랜드",
      "by": [
       "openai/gpt-6-luna"
      ],
@@ -10727,6 +11195,7 @@
      "match": [
       "발란스핏"
      ],
+     "page": "발란스핏-마사지기-브랜드",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -10741,6 +11210,7 @@
       "vinpol",
       "빈폴"
      ],
+     "page": "빈폴",
      "by": [
       "serpapi/google-ai-overview"
      ],
@@ -10755,6 +11225,7 @@
       "오므론",
       "옴론"
      ],
+     "page": "오므론",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -10767,6 +11238,7 @@
      "match": [
       "정원삼"
      ],
+     "page": "정원삼",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -10781,6 +11253,7 @@
       "zespa",
       "제스파"
      ],
+     "page": "제스파",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -10793,6 +11266,7 @@
      "match": [
       "참다한"
      ],
+     "page": "참다한",
      "by": [
       "serpapi/naver-ai-mode"
      ],
@@ -10812,6 +11286,7 @@
      "match": [
       "클로버"
      ],
+     "page": "클로버",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -10825,6 +11300,7 @@
       "tumi",
       "투미"
      ],
+     "page": "투미",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -10838,6 +11314,7 @@
       "prada",
       "프라다"
      ],
+     "page": "프라다",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],
@@ -10853,6 +11330,7 @@
       "hera",
       "헤라"
      ],
+     "page": "hera",
      "by": [
       "google/gemini-3.5-flash-lite"
      ],
@@ -10868,6 +11346,7 @@
       "hutech",
       "휴테크"
      ],
+     "page": "휴테크",
      "by": [
       "anthropic/claude-haiku-5.5"
      ],

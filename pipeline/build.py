@@ -1,10 +1,12 @@
 """받아 둔 데이터로 앱이 읽을 파일(data/gifts.json)을 만든다.
 
     python -m pipeline.build          # cache/ 에 받아 둔 것만 쓴다 (키 필요 없음)
+    python -m pipeline.build --new    # 최신 주를 API에서 다시 받는다 (GENRANK_API_KEY 필요)
 
 파일에는 계산한 값과 짧은 근거 문장만 넣는다. 답변 전문과 받은 원본은 넣지 않는다.
 """
 import json
+import sys
 from pathlib import Path
 
 from .fetch import answered_entities, fetch
@@ -47,8 +49,15 @@ TOPICS = {
 }
 
 
+def genrank_page(group, slugs):
+    """이 선물의 GenRank.com 브랜드·제품 페이지 이름 (www.genrank.com/ko-kr/e/<여기>). 화면 이름과 같은 것을 먼저 쓴다."""
+    ids = sorted(group["ids"], key=lambda i: (group["id_names"][i] != group["name"], len(group["id_names"][i]), i))
+    return next((slugs[i] for i in ids if slugs.get(i)), "")
+
+
 def build_question(now, before, details):
     entities = answered_entities([now, before])
+    slugs = {e["id"]: e.get("slug") for e in entities}
     groups = build_groups(entities, details)
     reasons = extract(now, groups, details)
     keys = _keys(groups, details)
@@ -63,6 +72,7 @@ def build_question(now, before, details):
             "also_called": [n for n in group["names"] if n != group["name"]][:6],
             # 같은 물건인지 맞춰 볼 비교용 표기 (GenRank 다른 표기 포함: Hermès ↔ 에르메스, Nintendo Switch ↔ 닌텐도 스위치)
             "match": sorted(keys[gid]),
+            "page": genrank_page(group, slugs),
             "by": sorted(by),
             "before": sorted(recommenders(before, group) | mentioned_by(before, keys[gid])),
             "reasons": {
@@ -81,8 +91,8 @@ def build_question(now, before, details):
     }
 
 
-def build():
-    week, now, before, details = fetch()
+def build(fresh=False):
+    week, now, before, details = fetch(fresh)
     data = {
         "week": week,
         "source": "GenRank.com",
@@ -97,6 +107,6 @@ def build():
 
 
 if __name__ == "__main__":
-    data = build()
+    data = build(fresh="--new" in sys.argv)
     gifts = [g for q in data["questions"] for g in q["gifts"]]
     print(f"{data['week']} 주: 질문 {len(data['questions'])}개, 선물 {len(gifts)}개 → {OUT}")

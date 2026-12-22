@@ -22,9 +22,9 @@ def previous_week(week):
     return (datetime.date.fromisoformat(week) - datetime.timedelta(days=7)).isoformat()
 
 
-def fetch():
+def fetch(fresh=False):
     slugs = question_slugs()
-    now = genrank.question_results(slugs)
+    now = genrank.question_results(slugs, fresh=fresh)
     weeks = {item["week_start"] for item in now.values()}
     if len(weeks) != 1:
         raise genrank.GenRankError(f"질문마다 측정 주가 달라요: {sorted(weeks)}")

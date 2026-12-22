@@ -1,0 +1,125 @@
+// 배포할 사이트(dist/)를 만든다: 처음 화면, 질문 18개, 선물마다 내용이 이미 들어 있는 HTML 한 장씩.
+//
+//   node scripts/build_site.mjs
+//
+// 화면을 그리는 코드는 app.js 하나뿐이다. 여기서는 아주 작은 가짜 document를 주고 app.js를 그대로 돌려
+// 나온 글자를 index.html 틀에 끼워 넣는다. 그래서 미리 만든 화면과 브라우저 화면이 어긋나지 않는다.
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = path.join(HERE, "dist");
+const SITE = (process.env.SITE_URL || "https://hyeonryeol.github.io/gift-forecast/").replace(/\/*$/, "/");
+const read = f => fs.readFileSync(path.join(HERE, f), "utf8");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---- app.js를 돌릴 가짜 document ---- */
+function element() {
+  const classes = new Set(), attrs = {};
+  return {
+    innerHTML: "", textContent: "", className: "", hidden: false, dataset: {}, attrs, classes,
+    classList: { toggle: (c, on) => on ? classes.add(c) : classes.delete(c) },
+    setAttribute: (k, v) => { attrs[k] = v }, getAttribute: k => attrs[k] ?? null,
+    querySelectorAll: () => [], insertAdjacentHTML() {}, remove() {},
+  };
+}
+const els = {}, get = id => els[id] ??= element();
+let clouds = [];
+const context = vm.createContext({
+  document: { documentElement: { dataset: { root: "/" } }, getElementById: get, querySelectorAll: q => q === ".cloud" ? clouds : [], title: "" },
+  location: { href: SITE, pathname: "/", hash: "" },
+  history: { pushState() {}, replaceState() {} },
+  addEventListener() {}, scrollTo() {}, setTimeout: () => 0, clearTimeout() {},
+  fetch: () => new Promise(() => {}),  // 데이터는 아래에서 직접 넣는다
+  URL, URLSearchParams, console,
+});
+const run = code => vm.runInContext(code, context);
+run(read("app.js"));
+clouds = run("AIS.map(a => a[0])").map(ai => Object.assign(element(), { dataset: { ai } }));
+context.INPUT = read("data/gifts.json");
+run("use(JSON.parse(INPUT))");
+
+function render(state) {
+  context.STATE = state;
+  run("S = { ...S, gift: null, topic: null, keep: new Set(), pick: 0, ...STATE() }; render()");
+  let scene = get("scene").innerHTML;
+  for (const c of clouds) scene = scene.replace(`class="cloud" data-ai="${c.dataset.ai}"`, `class="${["cloud", ...c.classes].join(" ")}" data-ai="${c.dataset.ai}"`);
+  scene = scene.replace(/(<g id="gift"[^>]*>)<\/g>/, (_, open) => open + get("gift").innerHTML + "</g>");
+  return { view: get("app").className, back: !get("back").hidden, sky: get("sky").dataset.w, verdict: get("verdict").textContent, sentence: get("sentence").textContent, label: get("scene").attrs["aria-label"] || "", scene, panel: get("panel").innerHTML, meta: run("meta(S)") };
+}
+
+/* ---- 틀에 끼워 넣기 ---- */
+const template = read("index.html");
+function put(html, from, to) {
+  if (html.split(from).length !== 2) throw new Error(`index.html에서 바꿀 자리를 못 찾음: ${from}`);
+  return html.replace(from, () => to);
+}
+function page(p, { url, root, image }) {
+  // app.js는 사이트 맨 위를 "/"로 알고 링크를 만들었다. 이 페이지 깊이에 맞는 상대 주소로 바꾼다
+  const relink = html => html.replace(/href="\/(?!\/)/g, `href="${root}`);
+  const og = `<link rel="canonical" href="${esc(url)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(run("NAME"))}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="${esc(p.meta.title)}">
+<meta property="og:description" content="${esc(p.meta.description)}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:image" content="${esc(image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>`;
+  let h = template;
+  h = put(h, `<html lang="ko">`, `<html lang="ko" data-root="${root}">`);
+  h = h.replace(/<title>.*<\/title>/, () => `<title>${esc(p.meta.title)}</title>`);
+  h = h.replace(/<meta name="description" content=".*">/, () => `<meta name="description" content="${esc(p.meta.description)}">`);
+  h = put(h, "</head>", og);
+  h = put(h, `href="app.css"`, `href="${root}app.css"`);
+  h = put(h, `src="app.js"`, `src="${root}app.js"`);
+  h = put(h, `id="app" class="home"`, `id="app" class="${p.view}"`);
+  h = put(h, `data-w="clear"`, `data-w="${p.sky}"`);
+  if (p.back) h = put(h, `type="button" hidden>처음으로`, `type="button">처음으로`);
+  h = h.replace(/(<h1 id="verdict">).*(<\/h1><p id="sentence">).*(<\/p><\/div>)/, (_, a, b, c) => a + esc(p.verdict) + b + esc(p.sentence) + c);
+  h = h.replace(/(<svg class="scene" [^>]*)><\/svg>/, (_, a) => `${a} aria-label="${esc(p.label)}">${p.scene}</svg>`);
+  h = h.replace(/<main class="panel" id="panel">.*<\/main>/, () => `<main class="panel" id="panel" data-ready="1">${relink(p.panel)}</main>`);
+  return h;
+}
+function write(file, text) {
+  const to = path.join(OUT, file);
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.writeFileSync(to, text);
+}
+
+/* ---- 만들기 ---- */
+fs.rmSync(OUT, { recursive: true, force: true });
+for (const f of ["app.css", "app.js", "data/gifts.json"]) write(f, read(f));
+if (fs.existsSync(path.join(HERE, "og"))) fs.cpSync(path.join(HERE, "og"), path.join(OUT, "og"), { recursive: true });
+const picture = (...names) => {  // 선물 그림이 없으면 그 질문 그림, 그것도 없으면 처음 화면 그림
+  const file = names.find(n => fs.existsSync(path.join(HERE, "og", n + ".png"))) || "home";
+  return SITE + encodeURI(`og/${file}.png`);
+};
+const questions = JSON.parse(context.INPUT).questions, urls = [];
+const add = (dir, p, image) => {
+  const url = SITE + encodeURI(dir);
+  write(dir + "index.html", page(p, { url, root: "../".repeat(dir.split("/").length - 1) || "./", image }));
+  urls.push(url);
+};
+add("", render(() => ({ view: "home" })), picture("home"));
+questions.forEach((q, qi) => {
+  add(`${q.slug}/`, render(() => run(`({ view: "topic", topic: DATA.questions[${qi}] })`)), picture(q.slug));
+  q.gifts.forEach((g, gi) => {
+    const p = render(() => run(`(() => { const gift = GIFTS.find(x => x.id === ${JSON.stringify(`${q.slug}/${gi}`)}); return { view: "forecast", gift, keep: new Set(reasonsOf(gift)) } })()`));
+    const slug = run(`DATA.questions[${qi}].gifts[${gi}].slug`);
+    add(`${q.slug}/${slug}/`, p, picture(`${q.slug}--${slug}`, q.slug));
+  });
+});
+const week = JSON.parse(context.INPUT).week;
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${esc(u)}</loc><lastmod>${week}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+// 지난주에 있던 선물이 이번 주 답변에서 빠지면 그 주소는 없어진다. 빈 화면 대신 돌아갈 길을 준다
+const base = new URL(SITE).pathname;
+write("404.html", `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>없는 페이지 | ${run("NAME")}</title><link rel="stylesheet" href="${base}app.css"></head><body><main class="panel"><h1>이 선물은 이번 주 기록에 없어요</h1><p class="hint">매주 다시 재기 때문에, AI가 더는 추천하지 않는 선물은 페이지가 사라져요.</p><p><a href="${base}">처음 화면에서 다시 찾기</a></p></main></body></html>\n`);
+write(".nojekyll", "");
+console.log(`dist/ 에 페이지 ${urls.length}장`);

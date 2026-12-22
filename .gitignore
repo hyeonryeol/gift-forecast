@@ -5,3 +5,4 @@ cache/
 __pycache__/
 api키.txt
 *api*key*
+dist/

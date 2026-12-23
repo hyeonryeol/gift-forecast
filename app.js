@@ -279,7 +279,7 @@ function bundle(reasons, on) {
   <g stroke="${SEAM}" stroke-width="2" stroke-linejoin="round"><path class="patch" fill="${k}" d="M94 77C66 75 38 59 27 26C61 24 92 44 100 70Z"/><path class="patch" fill="${k}" d="M106 77C132 74 158 60 173 21C139 22 108 43 100 70Z"/><path class="patch" fill="${k}" d="M85 68Q100 58 115 67Q121 84 101 89Q79 85 85 68Z"/></g>`;
 }
 // 카톡 칸은 카카오톡 선물하기 교환권 순위에 있는 선물(스타벅스 기프티콘)에서만 나온다
-if (!$("scene").innerHTML.trim()) $("scene").innerHTML = AIS.map(([k, n]) => `<div class="lane" data-ai="${k}"><b>${n.replace(/ (?=[^ ]+$)/, "<br>")}</b></div>`).join("") + `<div class="lane-kakao" id="kakao"><b>카톡<br>선물하기</b></div><svg id="gift" viewBox="4 14 192 176" aria-hidden="true"></svg>`;
+if (!$("scene").innerHTML.trim()) $("scene").innerHTML = AIS.map(([k, n]) => `<div class="lane" data-ai="${k}"><b>${n.replace(/ (?=[^ ]+$)/, "<br>")}</b></div>`).join("") + `<div class="lane-kakao" id="kakao"><b>카톡<br>선물하기</b></div><svg id="gift" viewBox="4 14 192 176" preserveAspectRatio="xMidYMax" aria-hidden="true"></svg>`;
 
 // 긴 선물 이름은 제목을 작게
 function title(text) { $("verdict").textContent = text; $("verdict").classList.toggle("long", text.length > 9) }

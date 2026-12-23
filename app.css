@@ -34,7 +34,7 @@ i{font-style:normal}
 .scene>.lane-kakao{flex-grow:0;padding:0;transition:flex-grow .5s,background-color .5s}
 .scene>.lane-kakao.wet{flex-grow:1.2;padding:10px 2px}
 .scene>.lane-kakao:not(.wet) b{display:none}
-#gift{position:absolute;left:50%;bottom:-3px;width:min(56%,250px);transform:translateX(-50%)}
+#gift{position:absolute;left:50%;bottom:-3px;width:min(56%,250px);height:calc(100% - 45px);transform:translateX(-50%)}
 .patch{transition:fill .5s}
 @keyframes fall{from{background-position-y:0}to{background-position-y:118px}}
 
@@ -172,7 +172,7 @@ dialog::backdrop{background:rgba(20,36,58,.62)}
   .scene>div,.scene>.lane-kakao.wet{padding-top:16px}
   .scene>.wet::after{inset-block-start:58px}
   .scene b{font-size:13.5px}
-  #gift{width:min(58%,360px,62vh)}
+  #gift{width:min(58%,360px);height:calc(100% - 56px)}
   .panel{margin:0;padding:58px 48px 80px;max-width:640px}
 }
 @media (max-width:380px){

@@ -26,7 +26,7 @@ const MORE = [
   ["기록 없는 선물", `find("메가커피 쿠폰")`],
   ["AI가 한 말 펼치기", `go({ view: "home", gift: null, topic: null }); document.querySelectorAll("details").forEach(d => d.open = true)`],
 ];
-// 화면 밖으로 나간 요소와, 44px보다 낮은 단추
+// 화면 밖으로 나간 요소, 44px보다 낮은 단추, 그림에 가린 AI 이름
 const MEASURE = `
   const out = [], W = document.documentElement.clientWidth;
   if (document.documentElement.scrollWidth > W) out.push("화면이 옆으로 밀림 " + document.documentElement.scrollWidth);
@@ -37,6 +37,8 @@ const MEASURE = `
     if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline" && e.clientWidth) out.push("글이 칸을 넘음 " + name);
     if (e.matches("button, .main, .plain") && r.height < 43.5) out.push("낮은 단추 " + name + " " + Math.round(r.height));
   }
+  const names = [...document.querySelectorAll(".scene b")].map(b => b.getBoundingClientRect().bottom), top = $("gift").getBoundingClientRect().top;
+  if (Math.max(...names) > top + 1) out.push("보자기가 AI 이름을 덮음 " + Math.round(Math.max(...names) - top));
   return [...new Set(out)];`;
 
 const server = await serve(path.join(HERE, "dist"));

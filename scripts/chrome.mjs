@@ -60,10 +60,11 @@ export async function chrome({ width, height, scale = 1, mobile = false }) {
     },
     async close() {
       const gone = new Promise(ok => child.once("exit", ok));
-      await send("Browser.close").catch(() => {});
+      send("Browser.close").catch(() => {});  // 답을 주기 전에 꺼질 수 있어서 꺼지는 것만 기다린다
       await gone;
       await new Promise(r => setTimeout(r, 300));
-      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+      // 윈도우가 파일을 늦게 놓아줄 때가 있다. 임시 폴더라 못 지워도 일은 끝난 것으로 본다
+      await fs.promises.rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }).catch(() => {});
     },
   };
 }

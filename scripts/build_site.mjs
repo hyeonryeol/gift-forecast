@@ -26,9 +26,9 @@ function element() {
   };
 }
 const els = {}, get = id => els[id] ??= element();
-let clouds = [];
+let lanes = [];
 const context = vm.createContext({
-  document: { documentElement: { dataset: { root: "/" } }, getElementById: get, querySelectorAll: q => q === ".cloud" ? clouds : [], title: "" },
+  document: { documentElement: { dataset: { root: "/" } }, getElementById: get, querySelectorAll: q => q === ".lane" ? lanes : [], title: "" },
   location: { href: SITE, pathname: "/", hash: "" },
   history: { pushState() {}, replaceState() {} },
   addEventListener() {}, scrollTo() {}, setTimeout: () => 0, clearTimeout() {},
@@ -37,7 +37,7 @@ const context = vm.createContext({
 });
 const run = code => vm.runInContext(code, context);
 run(read("app.js"));
-clouds = run("AIS.map(a => a[0])").map(ai => Object.assign(element(), { dataset: { ai } }));
+lanes = run("AIS.map(a => a[0])").map(ai => Object.assign(element(), { dataset: { ai } }));
 context.INPUT = read("data/gifts.json");
 run("use(JSON.parse(INPUT))");
 
@@ -45,9 +45,9 @@ function render(state) {
   context.STATE = state;
   run("S = { ...S, gift: null, topic: null, keep: new Set(), pick: 0, ...STATE() }; render()");
   let scene = get("scene").innerHTML;
-  for (const c of clouds) scene = scene.replace(`class="cloud" data-ai="${c.dataset.ai}"`, `class="${["cloud", ...c.classes].join(" ")}" data-ai="${c.dataset.ai}"`);
-  scene = scene.replace(/(<g id="gift"[^>]*>)<\/g>/, (_, open) => open + get("gift").innerHTML + "</g>");
-  return { view: get("app").className, back: !get("back").hidden, sky: get("sky").dataset.w, verdict: get("verdict").textContent, sentence: get("sentence").textContent, label: get("scene").attrs["aria-label"] || "", scene, panel: get("panel").innerHTML, meta: run("meta(S)") };
+  for (const c of lanes) scene = scene.replace(`class="lane" data-ai="${c.dataset.ai}"`, `class="${["lane", ...c.classes].join(" ")}" data-ai="${c.dataset.ai}"`);
+  scene = scene.replace(/(<svg id="gift"[^>]*>)<\/svg>/, (_, open) => open + get("gift").innerHTML + "</svg>");
+  return { view: get("app").className, back: !get("back").hidden, ask: get("ask").innerHTML, verdict: get("verdict").textContent, sentence: get("sentence").textContent, label: get("scene").attrs["aria-label"] || "", scene, panel: get("panel").innerHTML, meta: run("meta(S)") };
 }
 
 /* ---- 틀에 끼워 넣기 ---- */
@@ -79,10 +79,10 @@ function page(p, { url, root, image }) {
   h = put(h, `href="app.css"`, `href="${root}app.css"`);
   h = put(h, `src="app.js"`, `src="${root}app.js"`);
   h = put(h, `id="app" class="home"`, `id="app" class="${p.view}"`);
-  h = put(h, `data-w="clear"`, `data-w="${p.sky}"`);
+  h = put(h, `id="ask"></div>`, `id="ask">${p.ask}</div>`);
   if (p.back) h = put(h, `type="button" hidden>처음으로`, `type="button">처음으로`);
   h = h.replace(/(<h1 id="verdict">).*(<\/h1><p id="sentence">).*(<\/p><\/div>)/, (_, a, b, c) => a + esc(p.verdict) + b + esc(p.sentence) + c);
-  h = h.replace(/(<svg class="scene" [^>]*)><\/svg>/, (_, a) => `${a} aria-label="${esc(p.label)}">${p.scene}</svg>`);
+  h = h.replace(/(<div class="scene" [^>]*)><\/div>/, (_, a) => `${a} aria-label="${esc(p.label)}">${p.scene}</div>`);
   h = h.replace(/<main class="panel" id="panel">.*<\/main>/, () => `<main class="panel" id="panel" data-ready="1">${relink(p.panel)}</main>`);
   return h;
 }
@@ -120,6 +120,6 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 // 지난주에 있던 선물이 이번 주 답변에서 빠지면 그 주소는 없어진다. 빈 화면 대신 돌아갈 길을 준다
 const base = new URL(SITE).pathname;
-write("404.html", `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>없는 페이지 | ${run("NAME")}</title><link rel="stylesheet" href="${base}app.css"></head><body><main class="panel"><h1>이 선물은 이번 주 기록에 없어요</h1><p class="hint">매주 다시 재기 때문에, AI가 더는 추천하지 않는 선물은 페이지가 사라져요.</p><p><a href="${base}">처음 화면에서 다시 찾기</a></p></main></body></html>\n`);
+write("404.html", `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>없는 페이지 | ${run("NAME")}</title><link rel="stylesheet" href="${base}app.css"></head><body><main class="panel"><h1>이 선물은 이번 주 기록에 없어요</h1><p>매주 다시 재기 때문에, AI가 더는 추천하지 않는 선물은 페이지가 사라져요.</p><p><a href="${base}">처음 화면에서 다시 찾기</a></p></main></body></html>\n`);
 write(".nojekyll", "");
 console.log(`dist/ 에 페이지 ${urls.length}장`);

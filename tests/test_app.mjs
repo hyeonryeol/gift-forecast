@@ -136,7 +136,7 @@ test("적어 둔 선물은 주가 바뀌면 뻔해졌는지 견준다", () => {
   run(`saveGift(GIFTS.find(g => g.name === "조말론"), { name: "설날", date: "2027-02-07", buy: "2027-01-31" })`);
   assert.equal(run("saved().length"), 1);
   assert.match(run(`savedSection("2026-12-22")`), /D-47/);
-  assert.match(run(`savedSection("2026-12-22")`), /12월 27일\(일\) 주에 다시 재면/);
+  assert.match(run(`savedSection("2026-12-22")`), /12월 27일\(일\) 주에 다시 재요/);
   assert.equal(run(`savedSection("2027-02-08")`), "");
   const say = (n, by) => run(`since({ week: "2026-12-13", n: V[0] }, V[1] === null ? undefined : { by: Array(V[1]).fill("x") })`, [n, by]);
   assert.match(say(1, 4), /이제 뻔해졌어요/);
@@ -156,10 +156,10 @@ test("AI가 말하지 않은 것은 답 수를 그대로 센다", () => {
   data.kakao = { url: "https://x", period: "2026년", brands: [{ name: "정관장", fact: "4위" }], busy_days: [] };
   const { run } = app({ data });
   assert.deepEqual({ ...run("findings()") }, { answers: 78, popular: 2, overlap: 0, owned: 0 });
-  assert.match(run("foundSection()"), /비구름은 2개, <\/span><span>우산 챙기라는 말은 0번/);
-  assert.match(run("foundSection()"), /정관장<\/a> AI 6곳 추천/);
+  assert.match(run("foundSection()"), /남들과 겹칠 수 있다고 알려 준 AI는 없었어요/);
+  assert.match(run("foundSection()"), /정관장<\/a><small>AI 6곳 추천/);
   data.questions[0].said.overlap = [{ ai: AIS[0], quote: "겹칠 수 있어요" }];
-  assert.match(app({ data }).run("foundSection()"), /알려 준 답은 1편뿐이에요/);
+  assert.match(app({ data }).run("foundSection()"), /알려 준 답은 1편뿐이에요<\/h2>/);
 });
 
 test("카카오톡 교환권 순위는 교환권을 넣었을 때만 보인다", () => {

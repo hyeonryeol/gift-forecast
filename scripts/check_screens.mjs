@@ -40,48 +40,55 @@ const MEASURE = `
   return [...new Set(out)];`;
 
 const server = await serve(path.join(HERE, "dist"));
-const page = await chrome({ width: 390, height: 844, mobile: true });
-const size = (width, scale = 1) => page.send("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: scale, mobile: width < 700 });
-const show = async code => {
-  await page.goto(server.url);
-  await page.run(`localStorage.clear(); ${wait} ${code}; await new Promise(r => setTimeout(r, 60));`);
-};
-let bad = 0;
-try {
-  for (const width of WIDTHS) {
-    await size(width);
+const size = (page, width, scale = 1) => page.send("Emulation.setDeviceMetricsOverride", { width, height: 844, deviceScaleFactor: scale, mobile: width < 700 });
+const show = (page, code) => page.run(`localStorage.clear(); if ($("dlg").open) $("dlg").close(); scrollTo(0, 0); ${wait} ${code}; await new Promise(r => setTimeout(r, 60));`);
+async function browser(work) {
+  const page = await chrome({ width: 390, height: 844, mobile: true });
+  try { await page.goto(server.url); return await work(page) } finally { await page.close() }
+}
+// 브라우저 세 개가 폭을 두 개씩 나눠 맡고, 하나는 그림을 찍는다
+const measure = widths => browser(async page => {
+  const out = [];
+  await page.run(`const s = document.createElement("style"); s.textContent = "*{transition:none!important}"; document.head.append(s)`);
+  for (const width of widths) {
+    await size(page, width);
     for (const [name, code] of [...SCREENS, ...MORE]) {
-      await show(code);
-      for (const p of await page.run(MEASURE)) { bad++; console.log(`${width}px ${name}: ${p}`) }
+      await show(page, code);
+      for (const p of await page.run(MEASURE)) out.push(`${width}px ${name}: ${p}`);
     }
   }
-  console.log(`화면 ${SCREENS.length + MORE.length}개를 폭 ${WIDTHS.join(", ")}px에서 잼: 문제 ${bad}건`);
-
-  await size(390, 2);
+  return out;
+});
+const draw = () => browser(async page => {
+  await size(page, 390, 2);
   const shots = [];
   for (const [name, code, scroll] of SCREENS) {
-    await show(code);
+    await show(page, code);
     await page.run(typeof scroll === "string" ? `document.querySelector(${JSON.stringify(scroll)}).scrollIntoView(); scrollBy(0, -16)` : `scrollTo(0, ${scroll || 0})`);
-    await page.run(`await new Promise(r => setTimeout(r, 900))`);  // 비와 색이 바뀌는 움직임이 끝날 때까지
+    await page.run(`await new Promise(r => setTimeout(r, 700))`);  // 색이 바뀌는 움직임이 끝날 때까지
     shots.push([name, (await page.send("Page.captureScreenshot", { format: "png" })).data]);
   }
   const png = await page.run(`
     const shots = ${JSON.stringify(shots)}, w = 390, h = 844, gap = 36, top = 58, c = document.createElement("canvas"), x = c.getContext("2d");
     c.width = gap + 3 * (w + gap); c.height = 2 * (top + h) + gap * 2;
-    x.fillStyle = "#DDE7ED"; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = "#C9D3DB"; x.fillRect(0, 0, c.width, c.height);
     await document.fonts.load('600 24px "IBM Plex Sans KR"', shots.map(s => s[0]).join(""));
     for (const [i, [name, data]] of shots.entries()) {
       const left = gap + (i % 3) * (w + gap), y = Math.floor(i / 3) * (top + h + gap / 2) + top;
       const img = new Image(); img.src = "data:image/png;base64," + data; await img.decode();
       x.fillStyle = "#14243A"; x.font = '600 24px "IBM Plex Sans KR","Malgun Gothic",sans-serif'; x.fillText((i + 1) + ". " + name, left, y - 18);
-      x.save(); x.beginPath(); x.roundRect(left, y, w, h, 22); x.clip(); x.drawImage(img, left, y, w, h); x.restore();
+      x.save(); x.beginPath(); x.rect(left, y, w, h); x.clip(); x.drawImage(img, left, y, w, h); x.restore();
     }
     return c.toDataURL("image/png").split(",")[1];`);
   fs.mkdirSync(path.join(HERE, "docs"), { recursive: true });
   fs.writeFileSync(path.join(HERE, "docs", "screens.png"), Buffer.from(png, "base64"));
-  console.log("docs/screens.png");
+});
+try {
+  const [a, b, c] = await Promise.all([measure(WIDTHS.slice(0, 2)), measure(WIDTHS.slice(2, 4)), measure(WIDTHS.slice(4)), draw()]);
+  const bad = [...a, ...b, ...c];
+  bad.forEach(x => console.log(x));
+  console.log(`화면 ${SCREENS.length + MORE.length}개를 폭 ${WIDTHS.join(", ")}px에서 잼: 문제 ${bad.length}건\ndocs/screens.png`);
+  process.exitCode = bad.length ? 1 : 0;
 } finally {
-  await page.close();
   server.close();
 }
-process.exitCode = bad ? 1 : 0;

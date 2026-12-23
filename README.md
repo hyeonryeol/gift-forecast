@@ -19,6 +19,27 @@ AI 추천에 없는 선물은 왜 골랐는지 물어보고, 같은 이유를 �
 
 많이 추천된 선물을 1등으로 보여 주는 순위표가 아니다. 추천이 몰린 정도는 「뻔함」을 재는 데만 쓰고, 결과로는 그 반대쪽 선물을 보여 준다.
 
+## 실행 방법
+
+추가로 설치할 패키지는 없다. Python 3.10 이상과 Node.js 22 이상이 필요하다.
+
+```sh
+node scripts/build_site.mjs          # dist/ 에 페이지 498장을 만든다 (API 키 필요 없음)
+python -m http.server 5194 --directory dist
+```
+
+http://localhost:5194 를 연다. 테스트는 `python -m unittest discover -s tests`와 `node --test tests/test_app.mjs`.
+
+## 쓴 GenRank.com API
+
+| 경로 | 쓰는 곳 |
+|---|---|
+| `GET /api/v2/questions/results?slugs=…` | 선물 질문 18개의 이번 주 답변. 추천한 AI와 이유, 「인기 있다」고 한 답과 겹침을 알려 준 답을 여기서 뽑는다 |
+| `GET /api/v2/questions/{slug}/results?week=…` | 지난주 답변. 「지난주보다 2곳 늘었어요」 |
+| `GET /api/v2/entities/{id}` | 브랜드의 다른 표기. 「로시땅」과 「록시땅」을 하나로 묶는다 |
+
+화면의 숫자 옆에는 그 숫자가 나온 GenRank.com 질문 페이지와 브랜드 페이지 링크, 측정 주가 붙는다.
+
 ## 휴대폰 화면
 
 ![처음 화면, 아주 뻔한 선물, 덜 뻔한 선물 고르기, 줄 날 정하기, 적어 둔 선물, AI가 말해 주지 않은 것](docs/screens.png)
@@ -35,18 +56,7 @@ AI 추천에 없는 선물은 왜 골랐는지 물어보고, 같은 이유를 �
 - 6곳이 모두 추천한 선물은 록시땅, 설화수, 닥스, 오설록, 정관장 5개다.
 - 3곳 이상이 추천한 「뻔한 선물」은 71개다. 그중 46개는 같은 분야 안에 같은 이유를 가진 덜 뻔한 선물이 있다.
 
-## 실행 방법
-
-추가로 설치할 패키지는 없다. Python 3.10 이상과 Node.js 22 이상이 필요하다.
-
-```sh
-node scripts/build_site.mjs          # dist/ 에 페이지 498장을 만든다 (API 키 필요 없음)
-python -m http.server 5194 --directory dist
-```
-
-http://localhost:5194 를 연다. 테스트는 `python -m unittest discover -s tests`와 `node --test tests/test_app.mjs`.
-
-### 새 주 데이터로 바꾸기
+## 새 주 데이터로 바꾸기
 
 GenRank.com은 일주일에 한 번 다시 잰다. 새 주가 나오면 아래를 차례로 돌린다. 키는 환경변수로만 읽는다.
 
@@ -61,16 +71,6 @@ node scripts/check_screens.mjs                       # 화면 재기, docs/scree
 ```
 
 한 번 받은 응답은 `cache/raw/`에 저장해 같은 요청을 다시 보내지 않는다. `--new`를 붙이면 최신 주만 새로 받는다.
-
-## 쓴 GenRank.com API
-
-| 경로 | 쓰는 곳 |
-|---|---|
-| `GET /api/v2/questions/results?slugs=…` | 선물 질문 18개의 이번 주 답변. 추천한 AI와 이유, 「인기 있다」고 한 답과 겹침을 알려 준 답을 여기서 뽑는다 |
-| `GET /api/v2/questions/{slug}/results?week=…` | 지난주 답변. 「지난주보다 2곳 늘었어요」 |
-| `GET /api/v2/entities/{id}` | 브랜드의 다른 표기. 「로시땅」과 「록시땅」을 하나로 묶는다 |
-
-화면의 숫자 옆에는 그 숫자가 나온 GenRank.com 질문 페이지와 브랜드 페이지 링크, 측정 주가 붙는다.
 
 ## 만든 방법
 

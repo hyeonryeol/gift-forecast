@@ -35,7 +35,6 @@ const josa = (w, a, b) => {
   return w + (closed ? a : b);
 };
 const howCommon = n => n >= 5 ? "아주 뻔함" : n >= COMMON ? "뻔함" : n === RARE ? "조금 뻔함" : "안 뻔함";
-const inOrder = ms => AIS.map(a => a[0]).filter(m => ms.includes(m));
 const sortReasons = rs => [...rs].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
 
 let DATA = null, GIFTS = [], WEEK = "";

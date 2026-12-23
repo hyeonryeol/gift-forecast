@@ -2,6 +2,8 @@
 
 **내일 선물을 사야 해서 「핸드크림이면 무난하겠지」 하고 결제하려던 사람이, 그 선물의 좋은 점은 그대로 가진 덜 뻔한 선물을 찾는 웹앱.**
 
+**써 보기: https://hyeonryeol.github.io/gift-forecast/**
+
 ![록시땅 핸드크림은 AI 6곳이 모두 추천한 아주 뻔한 선물](og/beauty-bath-best-hand-cream--록시땅.png)
 
 [GenRank.com](https://www.genrank.com/ko-kr) 개발·영상 공모전 2027 개발 트랙 출품작. 데이터 출처: GenRank.com

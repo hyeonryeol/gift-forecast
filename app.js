@@ -21,6 +21,9 @@ const COLOR = {
   "실용적": "#2F62A3", "특별함": "#6C4E9B", "포장": "#D96C32", "맛·향": "#A8B545",
   "건강": "#3C7F4E", "아이 발달": "#96704B",
 };
+// 천 조각 색과, 그 위에 얹을 체크 표시 색 (밝은 천에는 짙은 표시)
+const PALE = ["무난함", "이름값", "부담 없는 가격", "맛·향"];
+const dye = r => `--c:${COLOR[r]};--k:${PALE.includes(r) ? "#14243A" : "#fff"}`;
 const ORDER = Object.keys(COLOR);
 const RARE = 2;     // AI 2곳 이하가 추천하면 덜 뻔한 선물
 const COMMON = 3;   // AI 3곳 이상이 추천하면 뻔한 선물
@@ -599,7 +602,7 @@ function render() {
     const row = r => {
       const qs = g.reasons[r] || [];
       const say = qs.length ? `${esc(AI_NAME[qs[0].ai] || "")} “${esc(qs[0].quote)}”${qs.length > 1 ? ` 외 ${qs.length - 1}곳` : ""}` : "";
-      return `<label style="--c:${COLOR[r]}"><span><b>${esc(r)}</b>${say ? `<small>${say}</small>` : ""}</span>${rare ? "" : `<input type="checkbox" value="${esc(r)}" ${S.keep.has(r) ? "checked" : ""}>`}</label>`;
+      return `<label style="${dye(r)}"><span><b>${esc(r)}</b>${say ? `<small>${say}</small>` : ""}</span>${rare ? "" : `<input type="checkbox" value="${esc(r)}" ${S.keep.has(r) ? "checked" : ""}>`}</label>`;
     };
     if (rare) {
       const other = GIFTS.filter(x => x.q !== g.q && x.by.length >= COMMON && namesOf(x).some(n => namesOf(g).includes(n))).sort((a, b) => b.by.length - a.by.length)[0];
@@ -677,7 +680,7 @@ function renderPick(P) {
   $("sentence").textContent = from ? `${josa(S.word, "은", "는")} ${from.q.topic} 질문에서 AI ${from.by.length}곳이 추천했어요.` : sent ? `${josa(sent.name, "은", "는")} 2026년 카톡 선물하기에서 남에게 보낸 교환권 거래액 ${sent.rank}위예요. 이번 주 AI 6곳의 추천엔 없었어요.` : `이번 주 AI 선물 답변엔 ${josa(S.word, "이", "가")} 없어요. 고른 이유로 비슷한 선물을 찾아 드릴게요.`;
   P.innerHTML = `${sent ? `<p class="at">출처: ${kakaoSource()}</p>` : ""}
   <h2>어떤 점이 좋아서 골랐어요?</h2>
-  <fieldset class="why">${[...ORDER.filter(r => common.has(r)), ...ORDER.filter(r => !common.has(r))].map(r => `<label style="--c:${COLOR[r]}"><span><b>${esc(r)}</b></span><input type="checkbox" value="${esc(r)}" ${S.keep.has(r) ? "checked" : ""}></label>`).join("")}</fieldset>
+  <fieldset class="why">${[...ORDER.filter(r => common.has(r)), ...ORDER.filter(r => !common.has(r))].map(r => `<label style="${dye(r)}"><span><b>${esc(r)}</b></span><input type="checkbox" value="${esc(r)}" ${S.keep.has(r) ? "checked" : ""}></label>`).join("")}</fieldset>
   <details class="narrow" ${S.topics.size ? "open" : ""}><summary>분야 좁히기</summary><ul>${DATA.questions.map(q => `<li><button type="button" data-t="${esc(q.slug)}" aria-pressed="${S.topics.has(q.slug)}">${esc(q.topic)}</button></li>`).join("")}</ul></details>
   <button class="main wide" id="find"></button>${src(DATA.questions)}`;
   const label = () => { const b = $("find"); b.disabled = !S.keep.size; b.textContent = S.keep.size ? "안 뻔한 선물 찾기" : "이유를 하나 이상 골라 주세요" };

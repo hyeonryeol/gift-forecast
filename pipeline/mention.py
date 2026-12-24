@@ -55,18 +55,19 @@ def found(line, key):
 URL = re.compile(r"https?://\S+|\(?\b[\w.-]+\.(?:com|co\.kr|kr|net|org|io|jp)\b[^\s)]*\)?")
 
 
+def first_line(text, keys):
+    """글에서 이름(keys 중 하나)이 처음 나온 줄 번호. 없으면 None."""
+    keys = [k for k in keys if len(k) >= 2 and not k.isdigit()]
+    for n, raw in enumerate((text or "").splitlines()):
+        line = clean(URL.sub(" ", raw))  # 링크 주소 속 글자(stonehenge.co.kr)는 이름이 아니다
+        if line and not NEGATIVE.search(line) and any(found(line, k) for k in keys):
+            return n
+    return None
+
+
 def mentioned_by(result, keys):
     """답변 글에 이름(keys 중 하나)이 나온 AI(model_id) 집합. 답변이 실패한 AI는 세지 않는다."""
-    keys = [k for k in keys if len(k) >= 2 and not k.isdigit()]
-    out = set()
-    for response in result.get("responses") or []:
-        if response.get("status") != "ok":
-            continue
-        for raw in (response.get("response_text") or "").splitlines():
-            line = clean(URL.sub(" ", raw))  # 링크 주소 속 글자(stonehenge.co.kr)는 이름이 아니다
-            if not line or NEGATIVE.search(line):
-                continue
-            if any(found(line, k) for k in keys):
-                out.add(response["model_id"])
-                break
-    return out
+    return {
+        r["model_id"] for r in result.get("responses") or []
+        if r.get("status") == "ok" and first_line(r.get("response_text"), keys) is not None
+    }

@@ -11,22 +11,28 @@ const HERE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const WIDTHS = [320, 360, 390, 430, 768, 1280];
 const wait = `while (!DATA) await new Promise(r => setTimeout(r, 30)); await document.fonts.ready;`;
 const COMMON_GIFT = `GIFTS.filter(g => g.by.length >= COMMON && reasonsOf(g).length > 2 && alternatives(g, new Set(reasonsOf(g))).length > 2).sort((a, b) => b.by.length - a.by.length || (b.name === "록시땅") - (a.name === "록시땅"))[0]`;
+const WRAPPED = `const g = ${COMMON_GIFT}, x = alternatives(g, new Set(reasonsOf(g)))[0]; go({ view: "wrapped", opened: false, wrap: { q: x.a.q.slug, n: x.a.name, to: "엄마", say: "다들 주는 선물 말고, 따로 골라 봤어요.", k: x.kept } })`;
 const SCREENS = [
-  ["처음 화면", `go({ view: "home", gift: null, topic: null })`],
-  ["아주 뻔한 선물", `open(${COMMON_GIFT})`],
+  ["흔드는 중", `open(${COMMON_GIFT}); shake(); step(); clearTimeout(timer)`],
+  ["다 맞히면 아주 뻔함", `open(${COMMON_GIFT})`],
   ["이유는 지키고 덜 뻔하게", `const g = ${COMMON_GIFT}; go({ view: "alts", gift: g, keep: new Set(reasonsOf(g)), pick: 0 })`, 200],
   ["줄 날 정하기", `const g = ${COMMON_GIFT}; go({ view: "alts", gift: g, keep: new Set(reasonsOf(g)), pick: 0 }); $("when").click(); document.querySelectorAll("[data-day]")[1].click()`],
-  ["적어 둔 선물", `const g = ${COMMON_GIFT}, a = alternatives(g, new Set(reasonsOf(g)))[0].a; const d = comingDays(ymd(new Date()), 2)[1]; saveGift(a, { ...d, buy: buyDay(ymd(new Date()), d.date, 7) }); go({ view: "home", gift: null, topic: null })`, 380],
-  ["AI가 말해 주지 않은 것", `go({ view: "home", gift: null, topic: null })`, ".found"],
+  ["적어 둔 선물", `const g = ${COMMON_GIFT}, a = alternatives(g, new Set(reasonsOf(g)))[0].a; const d = comingDays(ymd(new Date()), 2)[1]; saveGift(a, { ...d, buy: buyDay(ymd(new Date()), d.date, 7) }); go({ view: "home", gift: null, topic: null })`, ".mine"],
+  ["보자기에 싸서 링크로 보내기", WRAPPED],
+  ["받은 사람이 풀면", `${WRAPPED}; $("untie").click()`],
+  ["맨 위 말고 맨 끝", `go({ view: "home", gift: null, topic: null })`, ".order"],
 ];
 const MORE = [
+  ["처음 화면", `go({ view: "home", gift: null, topic: null })`],
+  ["보자기에 싸는 창", `const g = ${COMMON_GIFT}; go({ view: "alts", gift: g, keep: new Set(reasonsOf(g)), pick: 0 }); $("wrap").click()`],
+  ["준 선물", `store([{ q: "x", name: "록시땅", n: 6, week: "2026-01-04", day: "어버이날", date: "2026-05-08", buy: "2026-05-01", who: "엄마" }]); go({ view: "home", gift: null, topic: null })`],
   ["분야", `go({ view: "topic", topic: DATA.questions[0] })`],
   ["덜 뻔한 선물", `open(GIFTS.find(g => g.by.length === 1 && reasonsOf(g).length))`],
   ["카톡 교환권 순위에 있는 선물", `find("스타벅스 기프티콘")`],
   ["기록 없는 선물", `find("메가커피 쿠폰")`],
   ["AI가 한 말 펼치기", `go({ view: "home", gift: null, topic: null }); document.querySelectorAll("details").forEach(d => d.open = true)`],
 ];
-// 화면 밖으로 나간 요소, 44px보다 낮은 단추, 그림에 가린 AI 이름
+// 화면 밖으로 나간 요소, 44px보다 낮은 단추, 그림에 가린 AI의 답
 const MEASURE = `
   const out = [], W = document.documentElement.clientWidth;
   if (document.documentElement.scrollWidth > W) out.push("화면이 옆으로 밀림 " + document.documentElement.scrollWidth);
@@ -37,8 +43,8 @@ const MEASURE = `
     if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline" && e.clientWidth) out.push("글이 칸을 넘음 " + name);
     if (e.matches("button, .main, .plain") && r.height < 43.5) out.push("낮은 단추 " + name + " " + Math.round(r.height));
   }
-  const names = [...document.querySelectorAll(".scene b")].map(b => b.getBoundingClientRect().bottom), top = $("gift").getBoundingClientRect().top;
-  if (Math.max(...names) > top + 1) out.push("보자기가 AI 이름을 덮음 " + Math.round(Math.max(...names) - top));
+  const names = [...document.querySelectorAll(".scene b, .try small")].map(b => b.getBoundingClientRect().bottom), top = $("gift").getBoundingClientRect().top;
+  if (Math.max(...names) > top + 1) out.push("보자기가 AI의 답을 덮음 " + Math.round(Math.max(...names) - top));
   return [...new Set(out)];`;
 
 const server = await serve(path.join(HERE, "dist"));
@@ -46,12 +52,13 @@ const size = (page, width, scale = 1) => page.send("Emulation.setDeviceMetricsOv
 const show = (page, code) => page.run(`localStorage.clear(); if ($("dlg").open) $("dlg").close(); scrollTo(0, 0); ${wait} ${code}; await new Promise(r => setTimeout(r, 60));`);
 async function browser(work) {
   const page = await chrome({ width: 390, height: 844, mobile: true });
+  // 움직임을 줄인 기기로 열어, 저절로 흔들지 않고 결과만 나오게 한다
+  await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   try { await page.goto(server.url); return await work(page) } finally { await page.close() }
 }
 // 브라우저 세 개가 폭을 두 개씩 나눠 맡고, 하나는 그림을 찍는다
 const measure = widths => browser(async page => {
   const out = [];
-  await page.run(`const s = document.createElement("style"); s.textContent = "*{transition:none!important}"; document.head.append(s)`);
   for (const width of widths) {
     await size(page, width);
     for (const [name, code] of [...SCREENS, ...MORE]) {
@@ -72,11 +79,11 @@ const draw = () => browser(async page => {
   }
   const png = await page.run(`
     const shots = ${JSON.stringify(shots)}, w = 390, h = 844, gap = 36, top = 58, c = document.createElement("canvas"), x = c.getContext("2d");
-    c.width = gap + 3 * (w + gap); c.height = 2 * (top + h) + gap * 2;
+    c.width = gap + 4 * (w + gap); c.height = Math.ceil(shots.length / 4) * (top + h) + gap * 2;
     x.fillStyle = "#C9D3DB"; x.fillRect(0, 0, c.width, c.height);
     await document.fonts.load('600 24px "IBM Plex Sans KR"', shots.map(s => s[0]).join(""));
     for (const [i, [name, data]] of shots.entries()) {
-      const left = gap + (i % 3) * (w + gap), y = Math.floor(i / 3) * (top + h + gap / 2) + top;
+      const left = gap + (i % 4) * (w + gap), y = Math.floor(i / 4) * (top + h + gap / 2) + top;
       const img = new Image(); img.src = "data:image/png;base64," + data; await img.decode();
       x.fillStyle = "#14243A"; x.font = '600 24px "IBM Plex Sans KR","Malgun Gothic",sans-serif'; x.fillText((i + 1) + ". " + name, left, y - 18);
       x.save(); x.beginPath(); x.rect(left, y, w, h); x.clip(); x.drawImage(img, left, y, w, h); x.restore();

@@ -77,8 +77,8 @@ def said(result):
 if __name__ == "__main__":
     from .fetch import fetch
 
-    week, now, before, _ = fetch()
-    for label, items in ((week, now), ("지난주", before)):
+    week, now, past, _ = fetch()
+    for label, items in ((week, now), ("지난주", past[0])):
         answers = [(s, r) for s, i in items.items() for r in i["responses"] if r.get("status") == "ok"]
         found = {s: said(i) for s, i in items.items()}
         print(f"\n{label}: 답 {len(answers)}편, " + ", ".join(f"{k} {sum(len(f[k]) for f in found.values())}편" for k in ("popular", "overlap", "owned")))

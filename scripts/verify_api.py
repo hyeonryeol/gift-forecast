@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from pipeline import genrank  # noqa: E402
-from pipeline.fetch import previous_week, question_slugs  # noqa: E402
+from pipeline.fetch import question_slugs, weeks_before  # noqa: E402
 from pipeline.reasons import clean  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,7 +51,7 @@ slugs = question_slugs()
 
 # 1. 새로 받은 것과 저장해 둔 것
 cached_now = genrank.question_results(slugs)
-cached_before = genrank.question_results(slugs, week=previous_week(DATA["week"]))
+cached_before = genrank.question_results(slugs, week=weeks_before(DATA["week"], 1)[0])
 if fresh:
     now = {}
     got = genrank.get("/questions/results", cache=False, slugs=",".join(slugs))["results"]
@@ -108,7 +108,7 @@ def group_keys(group, names_by_id):
 checked = quotes = before_checked = 0
 for q in DATA["questions"]:
     result, last = now[q["slug"]], cached_before[q["slug"]]
-    if last["week_start"] != previous_week(DATA["week"]):
+    if last["week_start"] != weeks_before(DATA["week"], 1)[0]:
         problems.append(f"[지난주 주 다름] {q['slug']}: {last['week_start']}")
     answered = sorted(r["model_id"] for r in result["responses"] if r.get("status") == "ok")
     if answered != sorted(q["answered"]):

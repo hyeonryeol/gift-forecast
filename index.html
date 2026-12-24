@@ -14,13 +14,21 @@
 <div id="app" class="home">
   <header class="sky">
     <div class="bar"><span>그거 말고</span><button class="back" id="back" type="button" hidden>처음으로</button></div>
-    <div class="say" aria-live="polite"><h1 id="verdict">안 뻔한데 실용적인 선물</h1><p id="sentence">사려던 선물을 넣으면, 좋은 점은 지키고 덜 뻔한 선물로 바꿔 드려요.</p></div>
+    <div class="say" aria-live="polite"><h1 id="verdict">흔들면 다 아는 선물, 그거&nbsp;말고</h1><p id="sentence">사려던 선물을 넣고 흔들어 보세요. AI 6곳이 알아맞히면 뻔한 선물이에요. 좋은 점은 지키고 덜 뻔한 선물로 바꿔 드려요.</p></div>
     <div class="ask" id="ask"></div>
-    <div class="scene" id="scene" role="img"></div>
+    <div class="scene" id="scene" role="group"></div>
   </header>
   <main class="panel" id="panel"><p class="state">이번 주 데이터를 불러오는 중이에요.</p></main>
 </div>
 <dialog id="dlg" aria-label="선물 카드"></dialog>
-<script src="app.js"></script>
+<script src="js/gifts.js"></script>
+<script src="js/search.js"></script>
+<script src="js/shake.js"></script>
+<script src="js/findings.js"></script>
+<script src="js/buy.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/wrap.js"></script>
+<script src="js/card.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

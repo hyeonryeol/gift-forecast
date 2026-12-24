@@ -2,8 +2,9 @@
 //
 //   node scripts/build_site.mjs
 //
-// 화면을 그리는 코드는 app.js 하나뿐이다. 여기서는 아주 작은 가짜 document를 주고 app.js를 그대로 돌려
+// 화면을 그리는 코드는 js/ 하나뿐이다. 여기서는 아주 작은 가짜 document를 주고 그 코드를 그대로 돌려
 // 나온 글자를 index.html 틀에 끼워 넣는다. 그래서 미리 만든 화면과 브라우저 화면이 어긋나지 않는다.
+// 스타일(app.css)은 페이지마다 <style>로 넣어, 첫 화면이 다른 파일을 기다리지 않게 한다.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -15,14 +16,14 @@ const SITE = (process.env.SITE_URL || "https://hyeonryeol.github.io/gift-forecas
 const read = f => fs.readFileSync(path.join(HERE, f), "utf8");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-/* ---- app.js를 돌릴 가짜 document ---- */
+/* ---- 앱 코드를 돌릴 가짜 document ---- */
 function element() {
   const classes = new Set(), attrs = {};
   return {
     innerHTML: "", textContent: "", className: "", hidden: false, dataset: {}, attrs, classes,
     classList: { toggle: (c, on) => on ? classes.add(c) : classes.delete(c) },
     setAttribute: (k, v) => { attrs[k] = v }, getAttribute: k => attrs[k] ?? null,
-    querySelectorAll: () => [], insertAdjacentHTML() {}, remove() {},
+    querySelector: () => null, querySelectorAll: () => [], insertAdjacentHTML() {}, remove() {},
   };
 }
 const els = {}, get = id => els[id] ??= element();
@@ -36,8 +37,9 @@ const context = vm.createContext({
   URL, URLSearchParams, console,
 });
 const run = code => vm.runInContext(code, context);
-run(read("app.js"));
-lanes = run("AIS.map(a => a[0])").map(ai => Object.assign(element(), { dataset: { ai } }));
+const template = read("index.html"), SCRIPTS = [...template.matchAll(/<script src="(js\/[a-z]+\.js)">/g)].map(m => m[1]);
+SCRIPTS.forEach(f => run(read(f)));
+lanes = run("AIS.map(a => a[0])").map(ai => { const said = element(); return Object.assign(element(), { dataset: { ai }, said, querySelector: () => said }) });
 context.INPUT = read("data/gifts.json");
 run("use(JSON.parse(INPUT))");
 
@@ -45,13 +47,13 @@ function render(state) {
   context.STATE = state;
   run("S = { ...S, gift: null, topic: null, keep: new Set(), pick: 0, ...STATE() }; render()");
   let scene = get("scene").innerHTML;
-  for (const c of lanes) scene = scene.replace(`class="lane" data-ai="${c.dataset.ai}"`, `class="${["lane", ...c.classes].join(" ")}" data-ai="${c.dataset.ai}"`);
+  for (const c of lanes) scene = scene.replace(new RegExp(`class="lane" data-ai="${c.dataset.ai.replace(/[./]/g, "\\$&")}"(>.*?<p class="try">)`), (_, name) => `class="${["lane", ...c.classes].join(" ")}" data-ai="${c.dataset.ai}"${name}${c.said.innerHTML}`);
   scene = scene.replace(/(<svg id="gift"[^>]*>)<\/svg>/, (_, open) => open + get("gift").innerHTML + "</svg>");
   return { view: get("app").className, back: !get("back").hidden, ask: get("ask").innerHTML, verdict: get("verdict").textContent, sentence: get("sentence").textContent, label: get("scene").attrs["aria-label"] || "", scene, panel: get("panel").innerHTML, meta: run("meta(S)") };
 }
 
 /* ---- 틀에 끼워 넣기 ---- */
-const template = read("index.html");
+const css = read("app.css").replace(/\/\*[^]*?\*\//g, "").replace(/\n\s*/g, "\n").trim();
 function put(html, from, to) {
   if (html.split(from).length !== 2) throw new Error(`index.html에서 바꿀 자리를 못 찾음: ${from}`);
   return html.replace(from, () => to);
@@ -76,8 +78,8 @@ function page(p, { url, root, image }) {
   h = h.replace(/<title>.*<\/title>/, () => `<title>${esc(p.meta.title)}</title>`);
   h = h.replace(/<meta name="description" content=".*">/, () => `<meta name="description" content="${esc(p.meta.description)}">`);
   h = put(h, "</head>", og);
-  h = put(h, `href="app.css"`, `href="${root}app.css"`);
-  h = put(h, `src="app.js"`, `src="${root}app.js"`);
+  h = put(h, `<link rel="stylesheet" href="app.css">`, `<style>\n${css}\n</style>`);
+  h = h.replace(/src="js\//g, `src="${root}js/`);
   h = put(h, `id="app" class="home"`, `id="app" class="${p.view}"`);
   h = put(h, `id="ask"></div>`, `id="ask">${p.ask}</div>`);
   if (p.back) h = put(h, `type="button" hidden>처음으로`, `type="button">처음으로`);
@@ -94,7 +96,7 @@ function write(file, text) {
 
 /* ---- 만들기 ---- */
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const f of ["app.css", "app.js", "data/gifts.json"]) write(f, read(f));
+for (const f of ["app.css", ...SCRIPTS, "data/gifts.json"]) write(f, read(f));
 if (fs.existsSync(path.join(HERE, "og"))) fs.cpSync(path.join(HERE, "og"), path.join(OUT, "og"), { recursive: true });
 const picture = (...names) => {  // 선물 그림이 없으면 그 질문 그림, 그것도 없으면 처음 화면 그림
   const file = names.find(n => fs.existsSync(path.join(HERE, "og", n + ".png"))) || "home";

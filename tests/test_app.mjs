@@ -1,4 +1,4 @@
-// app.js의 검색·조사·주소를 브라우저 없이 검사한다: node --test tests/test_app.mjs
+// js/의 검색·흔들어 맞히기·보자기 링크·달력을 브라우저 없이 검사한다: node --test tests/test_app.mjs
 // 선물 데이터는 매주 바뀌므로, 실제 데이터 대신 작은 가짜 데이터를 넣는다.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -10,7 +10,10 @@ const gift = (name, n, match = [], reasons = ["실용적"]) => ({
   name, also_called: [], match, page: "x", by: AIS.slice(0, n), before: [],
   reasons: Object.fromEntries(reasons.map(r => [r, [{ ai: AIS[0], quote: "근거 문장" }]])),
 });
-const question = (slug, topic, gifts) => ({ slug, topic, question: topic + " 추천", answered: AIS, answered_before: AIS, gifts });
+const question = (slug, topic, gifts) => ({
+  slug, topic, question: topic + " 추천", answered: AIS, answered_before: AIS, gifts,
+  guesses: Object.fromEntries(AIS.map(ai => [ai, gifts.flatMap((g, i) => g.by.includes(ai) ? [i] : [])])),
+});
 const DATA = {
   week: "2026-12-20", words: {},
   questions: [
@@ -30,16 +33,19 @@ const DATA = {
   ],
 };
 
+// index.html에 적힌 차례 그대로 돌린다
+const read = f => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
+const SCRIPTS = [...read("index.html").matchAll(/<script src="(js\/[a-z]+\.js)">/g)].map(m => m[1]);
 function app({ hash = "", state = null, data = DATA, storage } = {}) {
   const els = {};
-  const element = () => ({ innerHTML: "", textContent: "", className: "", dataset: {}, classList: { toggle() {} }, setAttribute() {}, getAttribute: () => null, querySelectorAll: () => [], insertAdjacentHTML() {}, remove() {}, focus() {} });
+  const element = () => ({ innerHTML: "", textContent: "", className: "", dataset: {}, classList: { toggle() {} }, setAttribute() {}, getAttribute: () => null, querySelector: () => null, querySelectorAll: () => [], insertAdjacentHTML() {}, remove() {}, focus() {} });
   const context = vm.createContext({
     document: { documentElement: { dataset: { root: "/" } }, getElementById: id => els[id] ??= element(), querySelectorAll: () => [], title: "" },
     location: { href: "http://x/", pathname: "/", hash },
     history: { state, pushState() {}, replaceState() {} },
-    localStorage: storage, addEventListener() {}, scrollTo() {}, setTimeout: () => 0, clearTimeout() {}, fetch: () => new Promise(() => {}), URL, URLSearchParams,
+    localStorage: storage, addEventListener() {}, scrollTo() {}, setTimeout: () => 0, clearTimeout() {}, fetch: () => new Promise(() => {}), URL, URLSearchParams, btoa, atob, TextEncoder, TextDecoder,
   });
-  vm.runInContext(fs.readFileSync(new URL("../app.js", import.meta.url), "utf8"), context);
+  for (const f of SCRIPTS) vm.runInContext(read(f), context, { filename: f });
   context.INPUT = JSON.stringify(data);
   vm.runInContext("use(JSON.parse(INPUT))", context);
   return { els, run: (code, value) => { context.V = value; return vm.runInContext(code, context) } };
@@ -137,7 +143,7 @@ test("적어 둔 선물은 주가 바뀌면 뻔해졌는지 견준다", () => {
   assert.equal(run("saved().length"), 1);
   assert.match(run(`savedSection("2026-12-22")`), /D-47/);
   assert.match(run(`savedSection("2026-12-22")`), /12월 27일\(일\) 주에 다시 재요/);
-  assert.equal(run(`savedSection("2027-02-08")`), "");
+  assert.doesNotMatch(run(`savedSection("2027-02-08")`), /적어 둔 선물/);
   const say = (n, by) => run(`since({ week: "2026-12-13", n: V[0] }, V[1] === null ? undefined : { by: Array(V[1]).fill("x") })`, [n, by]);
   assert.match(say(1, 4), /이제 뻔해졌어요/);
   assert.match(say(1, 2), /조금 뻔해졌어요/);
@@ -171,4 +177,80 @@ test("카카오톡 교환권 순위는 교환권을 넣었을 때만 보인다",
   for (const [w, n] of [["배민 상품권", 2], ["배민", 2], ["신세계상품권", 3], ["이마트 상품권", 3], ["투썸플레이스 기프티콘", 4], ["올리브영 기프트카드", 5]]) assert.equal(rank(w), n, w);
   for (const w of ["스타벅스 텀블러", "올리브영 핸드크림", "이마트 와인", "투썸 케이크", "메가커피 기프티콘", "록시땅"]) assert.equal(rank(w), undefined, w);
   assert.equal(app().run("voucher(V)", "스타벅스"), null);
+});
+
+/* ---- 흔들어 맞히기 ---- */
+const SHAKE = structuredClone(DATA);
+// 핸드크림: ChatGPT는 록시땅을 첫 번째로, 클로드는 두 번째로 말했고 나머지는 말하지 않았다
+SHAKE.questions[0] = question("beauty-bath-best-hand-cream", "핸드크림", [gift("록시땅", 2), gift("조말론 (향)", 6)]);
+SHAKE.questions[0].guesses = { ...SHAKE.questions[0].guesses, [AIS[0]]: [0, 1], [AIS[1]]: [1, 0] };
+test("흔들 때마다 AI가 말한 순서대로 대고, 맞히면 몇 번 만인지 적는다", () => {
+  const { run } = app({ data: SHAKE });
+  const say = (ai, round) => run("(t => [!!t.hit, t.text, t.note].join())(tryOf(GIFTS[0], V[0], V[1]))", [ai, round]);
+  assert.equal(say(AIS[0], 1), "true,록시땅,한 번에");
+  assert.equal(say(AIS[1], 1), "false,조말론?,");
+  assert.equal(say(AIS[1], 2), "true,록시땅,2번 만에");
+  assert.equal(say(AIS[2], 2), "false,…,");
+  assert.equal(say(AIS[2], 3), "false,조말론?,못 맞힘");
+  assert.equal(run("shakesFor(GIFTS[0])"), 3);
+});
+test("AI마다 말한 순서에는 그 AI가 추천한 선물이 빠짐없이 한 번씩 있다", () => {
+  const data = JSON.parse(read("data/gifts.json"));
+  for (const q of data.questions) for (const ai of q.answered) {
+    const said = q.gifts.flatMap((g, i) => g.by.includes(ai) ? [i] : []);
+    assert.deepEqual([...q.guesses[ai]].sort((a, b) => a - b), said, `${q.slug} ${ai}`);
+  }
+});
+test("맨 먼저 말한 선물과 맨 끝에 말한 선물은 답 수로 평균을 낸다", () => {
+  const data = structuredClone(DATA);
+  data.order = [{ week: "2026-12-20", answers: 108, places: { 1: [10, 30], 2: [10, 10], last: [10, 5] } }, { week: "2026-12-13", answers: 108, places: { 1: [30, 50], 2: [10, 10], last: [10, 15] } }];
+  const { run } = app({ data });
+  assert.equal(run("orderSums().place(1)"), 2);
+  assert.equal(run(`orderSums().place("last")`), 1);
+  assert.equal(run("orderSums().always"), true);
+  assert.match(run("orderSection()"), /12월 13일 주부터 2주, 선물 질문 13개에 AI 6곳이 한 답 216편/);
+  assert.equal(app().run("orderSection()"), "");
+});
+
+/* ---- 보자기에 싸서 보내기 ---- */
+test("보자기 링크는 한글과 기호를 그대로 옮기고, 망가진 링크에도 멈추지 않는다", () => {
+  const { run } = app();
+  const w = { q: "beauty-bath-best-hand-cream", n: "조말론", to: "엄마", say: "생일 축하해! <b>&\"❤️\"</b>", k: ["실용적", "포장"] };
+  const link = run("wrapHref(V)", w);
+  assert.match(link, /^\/#w=[\w-]+$/);
+  assert.deepEqual(JSON.parse(run("JSON.stringify(unpack(V))", link.split("=")[1])), w);
+  for (const bad of ["", "%%%", "e30", "bnVsbA"]) assert.equal(run("unpack(V)", bad), null, bad);
+});
+test("보자기 링크를 열면 풀기 전에는 선물 이름을 보여 주지 않는다", () => {
+  const link = app().run("wrapHref(V)", { q: "beauty-bath-best-hand-cream", n: "조말론", to: "엄마", say: "<b>축하해</b>", k: ["실용적"] });
+  const { run, els } = app({ hash: link.slice(1) });
+  run("route()");
+  const seen = () => [els.verdict, els.sentence, els.panel, els.scene].map(e => e.textContent + e.innerHTML).join(" ");
+  assert.equal(els.verdict.textContent, "엄마에게 온 선물");
+  assert.doesNotMatch(seen(), /조말론/);
+  assert.equal(run("tryOf(wrappedGift(S.wrap), V).text", AIS[0]), "쉿!");
+  els.untie.onclick();
+  assert.equal(els.verdict.textContent, "조말론");
+  assert.match(els.sentence.textContent, /축하해/);
+  assert.doesNotMatch(els.panel.innerHTML, /<b>축하해/);
+});
+test("기록에서 빠진 선물이 든 보자기도 풀린다", () => {
+  const link = app().run("wrapHref(V)", { q: "없는-질문", n: "<i>없는 선물</i>", to: "", say: "", k: [] });
+  const { run, els } = app({ hash: link.slice(1) });
+  run("route()");
+  assert.equal(els.verdict.textContent, "선물이 왔어요");
+  els.untie.onclick();
+  assert.equal(els.verdict.textContent, "<i>없는 선물</i>");
+  assert.doesNotMatch(els.panel.innerHTML, /<i>없는/);
+});
+test("줄 날이 지난 선물은 「준 선물」로 남고, 또 고르면 알려 준다", () => {
+  const { run } = app({ storage: memory() });
+  run(`saveGift(GIFTS.find(g => g.name === "조말론"), { name: "어버이날", date: "2026-05-08", buy: "2026-05-01", who: "엄마" })`);
+  assert.match(run(`savedSection("2026-12-24")`), /준 선물<\/h2>[^]*조말론[^]*엄마에게 어버이날 5월 8일\(금\)/);
+  assert.equal(run(`gaveNote(GIFTS.find(g => g.name === "조말론"), "2026-12-24")`), "2026년 어버이날에 엄마에게 준 선물이에요.");
+  assert.equal(run(`gaveNote(GIFTS.find(g => g.name === "록시땅"), "2026-12-24")`), "");
+});
+test("선물 날 알림은 두 주 앞이고, 두 주가 안 남았으면 내일", () => {
+  assert.equal(run(`remindOf({ name: "설날", date: "2027-02-07" }, "2026-12-24").start`), "20270124T090000");
+  assert.equal(run(`remindOf({ name: "설날", date: "2027-02-07" }, "2027-02-01").start`), "20270202T090000");
 });

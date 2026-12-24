@@ -16,6 +16,7 @@ const question = (slug, topic, gifts) => ({
 });
 const DATA = {
   week: "2026-12-20", words: {},
+  asked: { weeks: 6, from: "2026-11-15", answers: 648, questions: 18, known: [["홍삼", 73, 63], ["안마의자", 21, 31], ["지갑", 22, 47]], everyday: [["슬리퍼", 3, 34], ["돋보기", 0, 0], ["장화", 0, 0]] },
   questions: [
     question("beauty-bath-best-hand-cream", "핸드크림", [gift("록시땅", 6), gift("조말론", 4)]),
     question("beauty-best-general-4", "부모님 화장품", [gift("로시땅", 1, ["록시땅"])]),
@@ -36,21 +37,21 @@ const DATA = {
 // index.html에 적힌 차례 그대로 돌린다
 const read = f => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const SCRIPTS = [...read("index.html").matchAll(/<script src="(js\/[a-z]+\.js)">/g)].map(m => m[1]);
-function app({ hash = "", state = null, data = DATA, storage } = {}) {
+function app({ hash = "", path = "/", state = null, data = DATA, storage, share, ready = true } = {}) {
   const els = {};
   const element = () => ({ innerHTML: "", textContent: "", className: "", dataset: {}, classList: { toggle() {} }, setAttribute() {}, getAttribute: () => null, querySelector: () => null, querySelectorAll: () => [], insertAdjacentHTML() {}, remove() {}, focus() {} });
   const context = vm.createContext({
     document: { documentElement: { dataset: { root: "/" } }, getElementById: id => els[id] ??= element(), querySelectorAll: () => [], title: "" },
-    location: { href: "http://x/", pathname: "/", hash },
+    location: { href: "http://x/", pathname: path, hash }, navigator: share ? { share: async o => { share.push(o) } } : {},
     history: { state, pushState() {}, replaceState() {} },
     localStorage: storage, addEventListener() {}, scrollTo() {}, setTimeout: () => 0, clearTimeout() {}, fetch: () => new Promise(() => {}), URL, URLSearchParams, btoa, atob, TextEncoder, TextDecoder,
   });
   for (const f of SCRIPTS) vm.runInContext(read(f), context, { filename: f });
   context.INPUT = JSON.stringify(data);
-  vm.runInContext("use(JSON.parse(INPUT))", context);
+  if (ready) vm.runInContext("use(JSON.parse(INPUT))", context);
   return { els, run: (code, value) => { context.V = value; return vm.runInContext(code, context) } };
 }
-const { run } = app();
+const { run } = app(), run0 = run;
 const found = word => run(`(() => { const h = search(V); return !h ? null : h.gift ? h.gift.q.topic + " > " + h.gift.name : h.topic.topic })()`, word);
 
 test("선물 이름으로 찾는다", () => {
@@ -217,13 +218,13 @@ test("보자기 링크는 한글과 기호를 그대로 옮기고, 망가진 링
   const { run } = app();
   const w = { q: "beauty-bath-best-hand-cream", n: "조말론", to: "엄마", say: "생일 축하해! <b>&\"❤️\"</b>", k: ["실용적", "포장"] };
   const link = run("wrapHref(V)", w);
-  assert.match(link, /^\/#w=[\w-]+$/);
+  assert.match(link, /^\/gift\/#w=[\w-]+$/);
   assert.deepEqual(JSON.parse(run("JSON.stringify(unpack(V))", link.split("=")[1])), w);
   for (const bad of ["", "%%%", "e30", "bnVsbA"]) assert.equal(run("unpack(V)", bad), null, bad);
 });
 test("보자기 링크를 열면 풀기 전에는 선물 이름을 보여 주지 않는다", () => {
   const link = app().run("wrapHref(V)", { q: "beauty-bath-best-hand-cream", n: "조말론", to: "엄마", say: "<b>축하해</b>", k: ["실용적"] });
-  const { run, els } = app({ hash: link.slice(1) });
+  const { run, els } = app({ hash: link.slice(link.indexOf("#")) });
   run("route()");
   const seen = () => [els.verdict, els.sentence, els.panel, els.scene].map(e => e.textContent + e.innerHTML).join(" ");
   assert.equal(els.verdict.textContent, "엄마에게 온 선물");
@@ -236,7 +237,7 @@ test("보자기 링크를 열면 풀기 전에는 선물 이름을 보여 주지
 });
 test("기록에서 빠진 선물이 든 보자기도 풀린다", () => {
   const link = app().run("wrapHref(V)", { q: "없는-질문", n: "<i>없는 선물</i>", to: "", say: "", k: [] });
-  const { run, els } = app({ hash: link.slice(1) });
+  const { run, els } = app({ hash: link.slice(link.indexOf("#")) });
   run("route()");
   assert.equal(els.verdict.textContent, "선물이 왔어요");
   els.untie.onclick();
@@ -253,4 +254,101 @@ test("줄 날이 지난 선물은 「준 선물」로 남고, 또 고르면 알�
 test("선물 날 알림은 두 주 앞이고, 두 주가 안 남았으면 내일", () => {
   assert.equal(run(`remindOf({ name: "설날", date: "2027-02-07" }, "2026-12-24").start`), "20270124T090000");
   assert.equal(run(`remindOf({ name: "설날", date: "2027-02-07" }, "2027-02-01").start`), "20270202T090000");
+});
+
+/* ---- 뭐 들었게요? 빈 보자기를 보내고, 맞히고, 돌아온 답에서 고르기 ---- */
+const SAID = { said: { 63: "홍삼 홍삼을 세트", 5: "양말 양말과", 2: "장갑이 가죽 가방 아가방은 모자장수", 1: "차 차세트 차이 의자에" } };
+const asking = (o = {}) => { const a = app(o); a.run("useWords(V)", SAID); return a };
+const hashOf = link => link.slice(link.indexOf("#"));
+test("빈 보자기: 흔들어야 맞힐 칸이 나오고, 세 번 맞히면 풀려서 답을 보낸다", () => {
+  const share = [], { run, els } = app({ path: "/guess/", hash: hashOf(run0("boxHref(V)", { to: "엄마" })), ready: false, share });
+  assert.equal(els.verdict.textContent, "엄마, 뭐 들었게요?");
+  assert.equal(els.ask.innerHTML, "");
+  assert.equal(els.back.hidden, true);
+  for (const [i, word] of ["홍삼", "슬리퍼", "꽃"].entries()) {
+    run("quietUntil = 0; shake(); stopShake()");
+    assert.match(els.ask.innerHTML, /id="guess"/);
+    els.word.value = word;
+    els.guess.onsubmit({ preventDefault() {} });
+    assert.equal(run("S.tries.length"), i + 1);
+    assert.equal(els.ask.innerHTML, "");
+  }
+  assert.equal(els.verdict.textContent, "비어 있어요");
+  els.reply.onclick();
+  assert.equal(share.length, 1);
+  assert.deepEqual(JSON.parse(run("JSON.stringify(openTold(V))", share[0].url.split("#t=")[1])), { to: "엄마", said: ["홍삼", "슬리퍼", "꽃"], demo: false });
+});
+test("물건이 아닌 답과 벌써 말한 답은 세지 않는다", () => {
+  const { run, els } = app({ path: "/guess/" });
+  run("early(); heard()");
+  const say = word => { els.word.value = word; els.guess.onsubmit({ preventDefault() {} }) };
+  for (const word of ["아무거나", "필요 없어", "몰라", "선물", "!!", "없어", "괜찮아", "우리 아들 얼굴", ""]) { say(word); assert.equal(run("S.tries.length"), 0, word) }
+  assert.match(els.hint.textContent, /우리 아들 얼굴/);
+  say("슬리퍼"); run("heard()"); say("슬 리퍼");
+  assert.equal(run("S.tries.length"), 1);
+  for (const word of ["사과", "비밀번호 자물쇠", "너구리 라면", "마음에 드는 가방"]) assert.equal(run("notGift(V)", word), false, word);
+});
+test("돌아온 답 중에서 AI가 한 번도 안 말한 것을 고른다", () => {
+  const link = run0("toldHref(V)", { to: "엄마", said: ["홍삼", "양말", "돋보기"] }), { run, els } = asking({ path: "/told/", hash: hashOf(link), storage: memory() });
+  run("route()");
+  assert.equal(els.verdict.textContent, "돋보기");
+  assert.match(els.sentence.textContent, /엄마가 말했고, AI 6곳은 한 번도 안 말한/);
+  assert.match(els.panel.innerHTML, /돋보기[^]*AI는 말 안 함[^]*양말[^]*AI 2곳이 말함[^]*홍삼[^]*AI 6곳이 말함/);
+  assert.match(els.panel.innerHTML, /gift\.kakao\.com[^"]*%EB%8F%8B%EB%B3%B4%EA%B8%B0/);
+  run("render()");
+  assert.equal(run("toldList().length"), 1);
+  assert.match(run("toldSection()"), /엄마[^]*홍삼, 양말, 돋보기/);
+});
+test("맞힌 선물을 싸서 보내면 받는 사람이 말한 세 가지가 나오고, AI가 못 맞혔다고 하지 않는다", () => {
+  const w = { q: "", n: "홍삼", to: "엄마", say: "맞혔어요!", k: [], said: ["홍삼", "양말", "<b>돋보기</b>"] }, link = run0("wrapHref(V)", w);
+  assert.deepEqual(JSON.parse(run0("JSON.stringify(unpack(V))", link.split("#w=")[1])), w);
+  const { run, els } = app({ path: "/gift/", hash: hashOf(link) });
+  run("route()");
+  assert.match(els.sentence.textContent, /^말한 것 중 하나가 들었어요/);
+  assert.equal(run("inside"), null);
+  assert.equal(run("three.some(x => x.hit)"), false);
+  els.untie.onclick();
+  assert.equal(els.verdict.textContent, "홍삼");
+  assert.equal(run("three.map(x => x.hit ? 1 : 0).join()"), "1,0,0");
+});
+test("모두 AI도 말한 것이면 가장 적게 말한 것을 고르고 그렇게 적는다", () => {
+  const { run, els } = asking({ hash: hashOf(run0("toldHref(V)", { to: "", said: ["홍삼", "장갑", "양말"] })) });
+  run("route()");
+  assert.equal(els.verdict.textContent, "장갑");
+  assert.match(els.sentence.textContent, /^받는 사람이 맞힌 건 모두 AI도 말한 선물/);
+  run("S.choose = 0; render()");
+  assert.match(els.sentence.textContent, /AI 6곳이 말한 선물이에요/);
+});
+test("맞힌 말에서 물건만 골라 AI 답과 견준다", () => {
+  const { run } = asking(), n = word => run("saidBy(V).by.length", word);
+  for (const [word, thing] of [["따뜻한 털 양말 두 켤레요", "따뜻한 털 양말"], ["홍삼 선물세트", "홍삼"], ["양말세트", "양말"], ["차", "차"], ["담요", "담요"], ["슬리퍼 아니야?", "슬리퍼"], ["꽃 선물", "꽃"], ["선물", "선물"]]) assert.equal(run("thingOf(V)", word), thing, word);
+  for (const [word, count] of [["홍삼 선물세트", 6], ["따뜻한 양말 두 켤레요", 2], ["가죽장갑", 1], ["슬리퍼", 2], ["모자", 1], ["차", 1], ["담요", 0], ["돋보기", 0], ["Dior", 4], ["디올", 4], ["텃밭 의자", 0]]) assert.equal(n(word), count, word);
+  assert.equal(run("saidNote(saidBy(V))", "털 양말"), "양말은 AI 2곳이 말함");
+  assert.equal(run("saidNote(saidBy(V))", "홍삼"), "AI 6곳이 말함");
+});
+test("망가진 링크와 태그가 든 링크에도 멈추지 않고, 이름과 답은 글자로만 보인다", () => {
+  for (const bad of ["", "%%%", "e30", "bnVsbA", "MTIz"]) { assert.equal(run0("openTold(V)", bad), null, bad); assert.ok(run0("(b => !b || b.to === '')(openBox(V))", bad), bad) }
+  assert.equal(app({ path: "/guess/", hash: "#b=%%%", ready: false }).els.verdict.textContent, "뭐 들었게요?");
+  const { run, els } = asking({ hash: hashOf(run0("toldHref(V)", { to: "<b>엄마</b>", said: ["<img src=x>", "홍삼", "양말", "네 번째", "a".repeat(99)] })) });
+  run("route()");
+  assert.equal(run("S.told.said.length"), 3);
+  assert.doesNotMatch(els.panel.innerHTML + run("toldSection()"), /<img|<b>엄마/);
+  const box = app({ path: "/guess/", hash: hashOf(run0("boxHref(V)", { to: "<i>엄마는 아주 긴 이름</i>" })), ready: false });
+  assert.doesNotMatch(box.els.panel.innerHTML + box.els.ask.innerHTML, /<i>/);
+});
+test("처음 화면의 예시와 집에서 쓰는 물건은 데이터의 답 수 그대로", () => {
+  const { run, els } = asking();
+  run("route()");
+  assert.match(els.panel.innerHTML, /엄마가 홍삼, 안마의자, 돋보기라고 맞혔다면, 돋보기를 골라 드려요/);
+  assert.match(els.panel.innerHTML, /돋보기를 말한 AI는 없었어요[^]*답 648편 중 73편에 홍삼이 나와요[^]*물건 3가지도 찾아봤더니, 2가지는 한 번도/);
+  assert.equal(run(`openTold(V).demo`, run("toldHref(sampleTold())").split("#t=")[1]), true);
+});
+test("화면과 데이터가 같은 규칙으로 낱말을 찾는다", () => {
+  const py = read("pipeline/words.py").match(/TAIL = \(([^]*?)\)\.split/)[1].replace(/["\n]/g, " ").trim().split(/\s+/).sort();
+  assert.deepEqual([...run0("[...TAIL]")].sort(), py);
+  const { run } = app({ data: JSON.parse(read("data/gifts.json")) });
+  assert.equal(JSON.parse(read("data/words.json")).week, run("DATA.week"));
+  run("useWords(V)", JSON.parse(read("data/words.json")));
+  // AI가 말한 물건은 미리 센 값과 어긋나지 않고, 한 번도 안 나온 물건은 낱말에서도 안 나온다
+  for (const [word, n, bits] of [...run("DATA.asked.known"), ...run("DATA.asked.everyday")]) assert.deepEqual([...run("saidBy(V).by", word)], n ? [...run("aisOf(V)", bits)] : [], word);
 });

@@ -19,18 +19,18 @@ function comingDays(today, count) {
 }
 // 사는 날 = 주는 날에서 며칠 앞. 이미 지났으면 내일
 const buyDay = (today, date, lead) => { const b = plus(date, -lead), next = plus(today, 1); return b < next ? next : b };
-const pageOf = g => new URL(hrefOf({ view: "forecast", gift: g }), location.href).href;
+const pageOf = g => new URL(g.link || hrefOf({ view: "forecast", gift: g }), location.href).href;
 function eventOf(g, day) {
   return {
     title: `${g.name} 사는 날`,
-    text: `${day.name ? `${day.name}, ` : ""}${shortDay(day.date)}에 ${day.who ? `${day.who}에게 ` : ""}줄 선물이에요.\n그사이 뻔해졌는지 보기: ${pageOf(g)}\n카카오톡 선물하기에서 찾기: ${kakao(g)}`,
+    text: `${day.name ? `${day.name}, ` : ""}${shortDay(day.date)}에 ${day.who ? `${day.who}에게 ` : ""}줄 선물이에요.\n${g.link ? "맞힌 답 다시 보기" : "그사이 뻔해졌는지 보기"}: ${pageOf(g)}\n카카오톡 선물하기에서 찾기: ${kakao(g)}`,
     start: `${compact(day.buy)}T090000`, end: `${compact(day.buy)}T093000`,
   };
 }
 // 선물 날 두 주 앞에 「그날 줄 선물 고르기」. 두 주가 안 남았으면 내일
 function remindOf(day, today) {
   const buy = compact(buyDay(today, day.date, 14));
-  return { title: `${day.name} 선물 고르기`, text: `${day.name}, ${shortDay(day.date)}\n사려던 선물이 뻔한지 흔들어 보기: ${new URL(encodeURI(ROOT), location.href).href}`, start: `${buy}T090000`, end: `${buy}T093000` };
+  return { title: `${day.name} 선물 고르기`, text: `${day.name}, ${shortDay(day.date)}\n뭐 받고 싶은지 빈 보자기로 물어보기: ${new URL(encodeURI(ROOT), location.href).href}`, start: `${buy}T090000`, end: `${buy}T093000` };
 }
 const compact = text => text.replace(/-/g, "");
 // 달력 파일(RFC 5545). 한 줄은 75바이트까지라 긴 줄은 접는다
@@ -68,11 +68,12 @@ function store(list) {
   try { localStorage.setItem(KEEP, JSON.stringify(list)); return true } catch (_) { return false }
 }
 function saveGift(g, day) {
-  const item = { q: g.q.slug, name: g.name, n: g.by.length, week: DATA.week, day: day.name, date: day.date, buy: day.buy, who: day.who || "" };
+  const item = { q: g.q.slug, name: g.name, n: g.by.length, week: DATA.week, day: day.name, date: day.date, buy: day.buy, who: day.who || "", ...(g.link ? { link: g.link } : {}) };
   return store([...saved().filter(x => !(x.q === item.q && x.name === item.name)), item].sort((a, b) => a.date < b.date ? -1 : 1));
 }
 // 저장할 때와 지금의 추천 수를 견준 한 줄
 function since(item, now) {
+  if (item.link) return "직접 말해 준 선물이에요.";
   if (!now) return "이번 주 AI 추천에선 빠졌어요.";
   if (item.week === DATA.week) return `AI ${now.by.length}곳 추천. ${shortDay(plus(DATA.week, 7))} 주에 다시 재요.`;
   const d = now.by.length - item.n;
@@ -85,7 +86,7 @@ function savedSection(today) {
   const list = saved().map((x, i) => ({ ...x, i })).filter(x => x.name && x.date), next = list.filter(x => x.date >= today), past = list.filter(x => x.date < today).reverse();
   const row = (x, head, lines) => {
     const now = GIFTS.find(g => g.q.slug === x.q && g.name === x.name), topic = topicBySlug(x.q);
-    const href = now ? hrefOf({ view: "forecast", gift: now }) : topic ? hrefOf({ view: "topic", topic }) : ROOT;
+    const href = x.link ? x.link : now ? hrefOf({ view: "forecast", gift: now }) : topic ? hrefOf({ view: "topic", topic }) : ROOT;
     return `<li><b class="dday">${head}</b><span><a href="${esc(href)}" ${now ? `data-g="${esc(now.id)}"` : ""}>${esc(x.name)}</a>${lines(now)}</span><button type="button" data-del="${x.i}" aria-label="${esc(x.name)} 지우기">지우기</button></li>`;
   };
   const left = x => between(today, x.date);
@@ -118,14 +119,14 @@ function bindComing(P, today) {
   });
 }
 
-function askDay(g) {
+function askDay(g, to = "") {
   const d = $("dlg"), today = ymd(new Date()), days = comingDays(today, 6);
   let pick = { ...days[0] }, lead = 7;
   d.setAttribute("aria-label", "선물 줄 날");
   d.innerHTML = `<div class="when"><div class="top"><h2>${esc(g.name)}, 언제 줄 거예요?</h2><button id="x" type="button">닫기</button></div>
   <div class="days" role="group" aria-label="다가오는 날">${days.map((x, i) => `<button type="button" data-day="${i}">${esc(x.name)}<small>${shortDay(x.date)}</small></button>`).join("")}</div>
   <label class="date"><span>다른 날</span><input type="date" id="day" min="${plus(today, 1)}"></label>
-  <label class="line"><span>누구에게</span><input id="who" maxlength="12" placeholder="예: 엄마" autocomplete="off"></label>
+  <label class="line"><span>누구에게</span><input id="who" maxlength="12" placeholder="예: 엄마" autocomplete="off" value="${esc(to)}"></label>
   <p class="label">언제 살까요?</p><div class="lead" role="group" aria-label="사는 날">${[[3, "3일 전"], [7, "1주 전"], [14, "2주 전"]].map(([n, t]) => `<button type="button" data-lead="${n}">${t}</button>`).join("")}</div>
   <p id="plan" role="status"></p>
   <button class="main wide" id="ics" type="button">휴대폰 달력에 넣기</button>
@@ -139,7 +140,7 @@ function askDay(g) {
     $("plan").textContent = `${late}${shortDay(day.buy)} 아침 9시 일정으로 넣어요.${busy ? ` ${josa(pick.name, "은", "는")} 카톡 선물이 많이 몰리는 날이에요.` : ""}`;
     $("gcal").href = googleOf(eventOf(g, day));
   };
-  const done = () => toast(saveGift(g, now()) ? "적어 뒀어요. 처음 화면에서 그사이 뻔해졌는지 볼 수 있어요." : "달력에 넣어 주세요. 이 브라우저에선 처음 화면에 적어 둘 수 없어요.");
+  const done = () => toast(saveGift(g, now()) ? g.link ? "적어 뒀어요. 처음 화면에서 다시 볼 수 있어요." : "적어 뒀어요. 처음 화면에서 그사이 뻔해졌는지 볼 수 있어요." : "달력에 넣어 주세요. 이 브라우저에선 처음 화면에 적어 둘 수 없어요.");
   d.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { pick = { ...days[b.dataset.day] }; $("day").value = ""; draw() });
   d.querySelectorAll("[data-lead]").forEach(b => b.onclick = () => { lead = Number(b.dataset.lead); draw() });
   $("day").onchange = () => { if ($("day").value > today) { pick = { name: "", date: $("day").value }; draw() } };

@@ -18,7 +18,7 @@ function topicList() {
     return `<li><a href="${esc(hrefOf({ view: "topic", topic: q }))}" data-t="${esc(q.slug)}"><span class="nm">${esc(q.topic)}</span><span class="ch">${esc(g.name)}</span>${bars(g)}</a><a class="origin" href="${GENRANK}/q/${esc(q.slug)}" target="_blank" rel="noopener" aria-label="GenRank.com 질문: ${esc(q.question)}">출처</a></li>`;
   }).join("")}</ul>`;
 }
-// 처음 화면 그림에 쓸, 이번 주에 가장 빨리 들키면서 바꿀 선물이 셋 이상 있는 것
+// 처음 화면에 예로 들, 이번 주에 가장 빨리 들키면서 바꿀 선물이 셋 이상 있는 것
 const example = () => {
   const list = GIFTS.map(g => ({ g, swaps: alternatives(g, new Set(reasonsOf(g))).length })).filter(x => x.swaps);
   return list.sort((x, y) => (y.swaps > 2) - (x.swaps > 2) || y.g.by.length - x.g.by.length || lastTry(x.g) - lastTry(y.g) || x.g.name.localeCompare(y.g.name, "ko"))[0].g;
@@ -33,7 +33,7 @@ function bindSearch() {
   $("f").onsubmit = e => {
     e.preventDefault();
     const w = $("q").value.trim();
-    w ? find(w) : S.view === "home" ? (quietUntil = 0, shake()) : $("q").focus();  // 빈칸이면 지금 보자기를 흔든다
+    w ? find(w) : $("q").focus();
   };
 }
 function find(w) {
@@ -50,6 +50,7 @@ function find(w) {
 function render() {
   const g = S.gift, P = $("panel");
   $("app").className = S.view;
+  if (S.view === "box") { document.title = meta(S).title; return renderBox(P) }
   $("back").hidden = ["home", "loading", "error"].includes(S.view);
   if (DATA) document.title = meta(S).title;
   if (!DATA && S.view !== "error") {
@@ -65,30 +66,35 @@ function render() {
     return;
   }
 
-  const ask = S.view === "home" || (S.view === "none" && !S.from && !voucher(S.word));
-  $("ask").innerHTML = ask ? searchForm(S.view === "none" ? S.word : "") : "";
+  const ask = S.view === "none" && !S.from && !voucher(S.word);
+  $("ask").innerHTML = ask ? searchForm(S.word) : S.view === "home" ? sendForm() : "";
   if (ask) bindSearch();
+  if (S.view === "told") return renderTold(P);
   if (S.view === "wrapped") return renderWrapped(P);
   if (S.view === "none") return renderPick(P);
   if (S.view === "similar") return renderSimilar(P);
 
   if (S.view === "home") {
     const ex = example(), own = reasonsOf(ex), today = ymd(new Date());
-    stage(ex, own, new Set(own), picture(ex));
-    title("흔들면 다 아는 선물, 그거\u00a0말고");
-    $("sentence").textContent = "사려던 선물을 넣고 흔들어 보세요. AI 6곳이 알아맞히면 뻔한 선물이에요. 좋은 점은 지키고 덜 뻔한 선물로 바꿔 드려요.";
+    const sample = exampleTold();
+    stageThree(sample, `예시. ${sample.map(x => `${x.word}, ${saidNote(x)}`).join(". ")}`);
+    title("빈 보자기를 보내 보세요");
+    $("sentence").textContent = "받는 사람이 흔들어 보고 뭐가 들었는지 맞혀요. 그중 AI가 한 번도 안 말한 걸 골라 드려요.";
     const rose = GIFTS.filter(x => x.by.length >= COMMON && x.q.answered_before.length && x.by.length > x.before.length).sort((a, b) => (b.by.length - b.before.length) - (a.by.length - a.before.length) || b.by.length - a.by.length || a.name.localeCompare(b.name, "ko")).slice(0, 5);
     const swap = alternatives(ex, new Set(own)).slice(0, 3), week = `${WEEK} 측정, 출처: <a href="${GENRANK}" target="_blank" rel="noopener">GenRank.com</a>`;
-    P.innerHTML = `<p><a href="${esc(hrefOf({ view: "forecast", gift: ex }))}" data-g="${esc(ex.id)}">${esc(ex.name)}</a>${josa(ex.name, "은", "는").slice(ex.name.length)} AI ${answeredCount(ex)}곳 중 ${ex.by.length}곳이 맞혔어요. ${howFast(ex)}</p>${how(ex.q, ex)}
+    P.innerHTML = `${toldSection()}${savedSection(today)}${exampleSection()}
+    <section><h2>사려던 선물이 있으면 넣어 보세요</h2><p>흔들면 AI 6곳이 뭐가 들었는지 맞혀 봐요. 다 맞히면 뻔한 선물이에요. <a href="${esc(hrefOf({ view: "forecast", gift: ex }))}" data-g="${esc(ex.id)}">${esc(ex.name)}</a>${josa(ex.name, "은", "는").slice(ex.name.length)} ${ex.by.length}곳이 다 맞혔어요.</p>${searchForm("")}</section>
+    ${neverSection()}
     <section><h2>${esc(ex.name)} 대신 이건 어때요?</h2><p>AI 1~2곳만 말했지만, ${esc(josa(ex.name, "을", "를"))} 고르는 이유를 하나 이상 똑같이 가진 선물이에요.</p>${altList(swap, 0)}</section>
-    ${savedSection(today)}${comingSection(today)}
+    ${comingSection(today)}
     ${orderSection()}
     <section><h2>분야마다 제일 뻔한 선물</h2><p class="src top">${week}</p>${topicList()}</section>
     ${foundSection()}
     ${rose.length ? `<section><h2>지난주보다 뻔해진 선물</h2><p class="src top">${week}</p>${weekList(rose)}</section>` : ""}${src(DATA.questions)}`;
-    bindList(P); bindSaved(P); bindComing(P, today); bindHow(); bindDo(swap[0].a, swap[0].kept);
+    bindSend(); bindSearch(); bindTold(P); bindList(P); bindSaved(P); bindComing(P, today); bindDo(swap[0].a, swap[0].kept);
     P.querySelectorAll(".alt").forEach((b, i) => b.onclick = () => go({ view: "alts", gift: ex, keep: new Set(own), pick: i }));
     P.querySelectorAll("[data-t]").forEach(b => b.onclick = e => here(e) && go({ view: "topic", topic: DATA.questions.find(q => q.slug === b.dataset.t) }));
+    P.querySelectorAll("[data-sample]").forEach(b => b.onclick = e => here(e) && go({ view: "told", told: sampleTold(), choose: null }));
     return;
   }
 
@@ -261,6 +267,8 @@ function hrefOf(s) {
     }
   }
   if (s.view === "wrapped") return wrapHref(s.wrap);
+  if (s.view === "box") return boxHref(s.box);
+  if (s.view === "told") return toldHref(s.told);
   if (s.view === "none") { p.set("s", s.word); if (s.from) p.set("fq", s.from.q.slug) }
   if (s.view === "similar") {
     p.set("s", s.word); p.set("k", [...s.keep].join(","));
@@ -274,6 +282,9 @@ function hrefOf(s) {
 }
 // 페이지마다 다른 제목과 설명 (검색 결과·공유 미리보기에 쓰인다)
 function meta(s) {
+  // 받는 사람이 카톡에서 보는 미리보기라서, 비어 있다는 걸 미리 말하지 않는다
+  if (s.view === "box") return { title: `${s.box.to ? `${s.box.to}, ` : ""}뭐 들었게요?`, description: "휴대폰을 흔들어 보고 뭐가 들었는지 맞혀 보세요." };
+  if (s.view === "told") return { title: `답이 왔어요 | ${NAME}`, description: "받는 사람이 흔들어 보고 맞힌 답이에요. 그중 AI가 한 번도 안 말한 선물을 골라 드려요." };
   const tail = `${WEEK} 측정, 출처 GenRank.com`;
   if (s.view === "topic") {
     const common = s.topic.gifts.filter(g => g.by.length >= COMMON).map(g => g.name), rare = s.topic.gifts.length - common.length;
@@ -290,7 +301,7 @@ function meta(s) {
   }
   if (s.view === "similar" || s.view === "none") return { title: `${s.word} 대신 안 뻔한 선물 | ${NAME}`, description: tail };
   if (s.view === "wrapped") return { title: `${s.wrap.to ? `${s.wrap.to}에게 온 선물` : "선물이 왔어요"} | ${NAME}`, description: tail };
-  return { title: `${NAME}: 안 뻔한데 실용적인 선물`, description: `사려던 선물을 보자기에 싸고 흔들면 AI 6곳이 알아맞혀 봅니다. 다 맞히면 뻔한 선물. 다들 그 선물을 사는 이유는 지키면서 덜 뻔한 선물로 바꿔 줍니다. AI 답 ${findings().answers}편 중 남들 선물과 겹칠 수 있다고 알려 준 답은 ${findings().overlap}편. ${tail}` };
+  return { title: `${NAME}: 안 뻔한데 실용적인 선물`, description: `빈 보자기를 보내면 받는 사람이 흔들어 보고 뭐가 들었는지 맞힙니다. 그 답에서 AI가 한 번도 안 말한 선물을 골라 줍니다. 사려던 선물이 얼마나 뻔한지도 흔들어 볼 수 있습니다. ${tail}` };
 }
 function remember(replace) {
   const h = hrefOf(S), same = h === location.pathname + location.hash;
@@ -300,13 +311,23 @@ function remember(replace) {
 function go(n) {
   S = { ...S, ...n };
   render(); remember(false); scrollTo(0, 0);
-  if (["forecast", "alts", "similar", "wrapped"].includes(S.view)) autoShake();
+  if (["forecast", "alts", "similar", "wrapped"].includes(S.view) || (S.view === "told" && WORDS)) autoShake();
 }
 function open(g) {
   const keep = new Set(reasonsOf(g));
   go({ view: "forecast", gift: g, keep, pick: 0 });
 }
+const sampleTold = () => ({ to: "엄마", said: exampleTold().map(x => x.word), demo: true });
+// 맞히는 화면(/guess/)은 데이터가 오기 전에 바로 연다
+function early() {
+  const at = decodeURIComponent(location.pathname).slice(decodeURIComponent(ROOT).length).split("/")[0], b = new URLSearchParams(location.hash.slice(1)).get("b");
+  if (!b && at !== "guess") return false;
+  S = { ...S, view: "box", box: (b && openBox(b)) || { to: "", demo: true }, tries: [], heard: false, opened: false, gift: null, topic: null };
+  render();
+  return true;
+}
 function route() {
+  if (early()) return;
   const p = new URLSearchParams(location.hash.slice(1));
   const base = { view: "home", gift: null, topic: null, pick: 0 };
   const [topicSlug, giftSlug] = decodeURIComponent(location.pathname).slice(decodeURIComponent(ROOT).length).replace(/index\.html$/, "").split("/");
@@ -316,7 +337,10 @@ function route() {
   const topicsOf = ts => new Set(ts.filter(topicBySlug));
   const wrap = p.get("w") ? unpack(p.get("w")) : null;
   const from = p.get("fq") ? GIFTS.find(x => x.q.slug === p.get("fq") && x.name === p.get("s")) || null : null;
-  if (wrap) {
+  const told = p.get("t") ? openTold(p.get("t")) : topicSlug === "told" ? sampleTold() : null;
+  if (told) {
+    S = { ...S, ...base, view: "told", told, choose: null };
+  } else if (wrap) {
     S = { ...S, ...base, view: "wrapped", wrap, opened: false };
   } else if (gift && p.get("k")) {
     const keep = new Set(p.get("k").split(",").filter(r => COLOR[r]));
@@ -337,6 +361,6 @@ function route() {
   else S = { ...S, ...base };
   render();
 }
-addEventListener("popstate", () => { if (DATA) { route(); scrollTo(0, 0) } });
-$("back").onclick = () => go({ view: "home", gift: null, topic: null });
+addEventListener("popstate", () => { if (DATA ? (route(), true) : early()) scrollTo(0, 0) });
+$("back").onclick = () => DATA ? go({ view: "home", gift: null, topic: null }) : location.assign(ROOT);
 load();

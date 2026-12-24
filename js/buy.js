@@ -11,9 +11,10 @@ function kakao(g) {
   return "https://gift.kakao.com/search/result?query=" + encodeURIComponent(word);
 }
 function doBar(g, links = "") {
-  return `<div class="do" id="do"><a class="main" id="buy" target="_blank" rel="noopener" href="${esc(kakao(g))}" aria-label="${esc(g.name)}, 카카오톡 선물하기에서 찾기">카카오톡에서 찾기</a><button class="plain" id="when" type="button">줄 날 정하기</button><button class="plain send" id="wrap" type="button">보자기에 싸서 링크로 보내기</button><p>${links}${recordLink(g)}</p></div>`;
+  return `<div class="do" id="do"><a class="main" id="buy" target="_blank" rel="noopener" href="${esc(kakao(g))}" aria-label="${esc(g.name)}, 카카오톡 선물하기에서 찾기">카카오톡에서 찾기</a><button class="plain" id="when" type="button">줄 날 정하기</button><button class="plain send" id="wrap" type="button">보자기에 싸서 링크로 보내기</button><p>${links}${g.page ? recordLink(g) : ""}</p></div>`;
 }
-function bindDo(g, kept) {
-  $("when").onclick = () => askDay(g);
-  $("wrap").onclick = () => askWrap(g, kept);
+// first: 창에 미리 채워 둘 받는 사람과 한마디
+function bindDo(g, kept, first = {}) {
+  $("when").onclick = () => askDay(g, first.to);
+  $("wrap").onclick = () => askWrap(g, kept, first);
 }

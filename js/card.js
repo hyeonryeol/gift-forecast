@@ -28,10 +28,10 @@ function wrap(x, text, maxW, maxLines) {
   return lines;
 }
 // 화면과 같은 그림: AI 여섯 칸에 저마다 댄 이름, 가운데 보자기. tries는 AI 순서대로 tryOf()가 돌려준 값
-async function drawLanes(x, left, top, w, h, { tries, reasons, on, size = 26 }) {
-  const lane = w / AIS.length;
+async function drawLanes(x, left, top, w, h, { tries, reasons, on, size = 26, names = AIS.map(a => a[1]) }) {
+  const lane = w / names.length;
   x.textAlign = "center";
-  AIS.forEach(([, name], i) => {
+  names.forEach((name, i) => {
     const a = Math.round(left + i * lane), b = Math.round(left + (i + 1) * lane), mid = (a + b) / 2, t = tries[i];
     x.fillStyle = t.hit ? "#213A5C" : t.off ? "#fff" : "#DCE9F0";
     x.fillRect(a, top, b - a, h);
@@ -88,7 +88,7 @@ async function drawCard(g, a, kept, all) {
   return c;
 }
 const fileName = (g, a) => `${NAME}-${g.name}-대신-${a.name}.png`.replace(/[\\/:*?"<>|\s]+/g, "-");
-function toast(text) { const t = $("say-toast"); if (t) { t.textContent = text; if (t.scrollIntoView) t.scrollIntoView({ block: "nearest" }) } }
+function toast(text, where = "say-toast") { const t = $(where); if (t) { t.textContent = text; if (t.scrollIntoView) t.scrollIntoView({ block: "nearest" }) } }
 
 async function card(g, a, kept, all) {
   const d = $("dlg");
@@ -136,8 +136,8 @@ async function share(g, a, kept, canvas) {
   }
 }
 // 공유도 복사도 막힌 브라우저에서는 링크를 보여 준다
-function showLink(url) {
-  const t = $("say-toast");
+function showLink(url, where = "say-toast") {
+  const t = $(where);
   if (!t) return;
   let shown = url;
   try { shown = decodeURI(url) } catch (_) {}

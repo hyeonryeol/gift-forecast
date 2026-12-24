@@ -1,4 +1,5 @@
 // 배포할 사이트(dist/)를 만든다: 처음 화면, 질문 18개, 선물마다 내용이 이미 들어 있는 HTML 한 장씩.
+// 링크로 주고받는 화면 셋(guess/ 맞히기, told/ 돌아온 답, gift/ 보자기에 싼 선물)도 만든다.
 //
 //   node scripts/build_site.mjs
 //
@@ -27,9 +28,9 @@ function element() {
   };
 }
 const els = {}, get = id => els[id] ??= element();
-let lanes = [];
+let lanes = [], three = [];
 const context = vm.createContext({
-  document: { documentElement: { dataset: { root: "/" } }, getElementById: get, querySelectorAll: q => q === ".lane" ? lanes : [], title: "" },
+  document: { documentElement: { dataset: { root: "/" } }, getElementById: get, querySelectorAll: q => q === ".lane" ? lanes : q === ".lane-guess" ? three : [], title: "" },
   location: { href: SITE, pathname: "/", hash: "" },
   history: { pushState() {}, replaceState() {} },
   addEventListener() {}, scrollTo() {}, setTimeout: () => 0, clearTimeout() {},
@@ -39,7 +40,9 @@ const context = vm.createContext({
 const run = code => vm.runInContext(code, context);
 const template = read("index.html"), SCRIPTS = [...template.matchAll(/<script src="(js\/[a-z]+\.js)">/g)].map(m => m[1]);
 SCRIPTS.forEach(f => run(read(f)));
-lanes = run("AIS.map(a => a[0])").map(ai => { const said = element(); return Object.assign(element(), { dataset: { ai }, said, querySelector: () => said }) });
+const lane = dataset => { const said = element(); return Object.assign(element(), { dataset, said, querySelector: () => said }) };
+lanes = run("AIS.map(a => a[0])").map(ai => lane({ ai }));
+three = [0, 1, 2].map(n => lane({ n: String(n) }));
 context.INPUT = read("data/gifts.json");
 run("use(JSON.parse(INPUT))");
 
@@ -48,8 +51,9 @@ function render(state) {
   run("S = { ...S, gift: null, topic: null, keep: new Set(), pick: 0, ...STATE() }; render()");
   let scene = get("scene").innerHTML;
   for (const c of lanes) scene = scene.replace(new RegExp(`class="lane" data-ai="${c.dataset.ai.replace(/[./]/g, "\\$&")}"(>.*?<p class="try">)`), (_, name) => `class="${["lane", ...c.classes].join(" ")}" data-ai="${c.dataset.ai}"${name}${c.said.innerHTML}`);
+  for (const c of three) scene = scene.replace(new RegExp(`class="lane-guess" data-n="${c.dataset.n}"(>.*?<p class="try">)`), (_, name) => `class="${["lane-guess", ...c.classes].join(" ")}" data-n="${c.dataset.n}"${name}${c.said.innerHTML}`);
   scene = scene.replace(/(<svg id="gift"[^>]*>)<\/svg>/, (_, open) => open + get("gift").innerHTML + "</svg>");
-  return { view: get("app").className, back: !get("back").hidden, ask: get("ask").innerHTML, verdict: get("verdict").textContent, sentence: get("sentence").textContent, label: get("scene").attrs["aria-label"] || "", scene, panel: get("panel").innerHTML, meta: run("meta(S)") };
+  return { view: [get("app").className, ...get("app").classes].join(" "), back: !get("back").hidden, ask: get("ask").innerHTML, verdict: get("verdict").textContent, sentence: get("sentence").textContent, label: get("scene").attrs["aria-label"] || "", scene, panel: get("panel").innerHTML, meta: run("meta(S)") };
 }
 
 /* ---- 틀에 끼워 넣기 ---- */
@@ -58,10 +62,10 @@ function put(html, from, to) {
   if (html.split(from).length !== 2) throw new Error(`index.html에서 바꿀 자리를 못 찾음: ${from}`);
   return html.replace(from, () => to);
 }
-function page(p, { url, root, image }) {
+function page(p, { url, root, image, hidden }) {
   // app.js는 사이트 맨 위를 "/"로 알고 링크를 만들었다. 이 페이지 깊이에 맞는 상대 주소로 바꾼다
   const relink = html => html.replace(/href="\/(?!\/)/g, `href="${root}`);
-  const og = `<link rel="canonical" href="${esc(url)}">
+  const og = `${hidden ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${esc(url)}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(run("NAME"))}">
 <meta property="og:locale" content="ko_KR">
@@ -96,17 +100,18 @@ function write(file, text) {
 
 /* ---- 만들기 ---- */
 fs.rmSync(OUT, { recursive: true, force: true });
-for (const f of ["app.css", ...SCRIPTS, "data/gifts.json"]) write(f, read(f));
+for (const f of ["app.css", ...SCRIPTS, "data/gifts.json", "data/words.json"]) write(f, read(f));
 if (fs.existsSync(path.join(HERE, "og"))) fs.cpSync(path.join(HERE, "og"), path.join(OUT, "og"), { recursive: true });
 const picture = (...names) => {  // 선물 그림이 없으면 그 질문 그림, 그것도 없으면 처음 화면 그림
   const file = names.find(n => fs.existsSync(path.join(HERE, "og", n + ".png"))) || "home";
   return SITE + encodeURI(`og/${file}.png`);
 };
 const questions = JSON.parse(context.INPUT).questions, urls = [];
-const add = (dir, p, image) => {
+// hidden: 링크를 받은 사람만 여는 화면. 검색에 나오지 않게 하고 주소 목록에도 넣지 않는다
+const add = (dir, p, image, hidden = false) => {
   const url = SITE + encodeURI(dir);
-  write(dir + "index.html", page(p, { url, root: "../".repeat(dir.split("/").length - 1) || "./", image }));
-  urls.push(url);
+  write(dir + "index.html", page(p, { url, root: "../".repeat(dir.split("/").length - 1) || "./", image, hidden }));
+  if (!hidden) urls.push(url);
 };
 add("", render(() => ({ view: "home" })), picture("home"));
 questions.forEach((q, qi) => {
@@ -117,6 +122,9 @@ questions.forEach((q, qi) => {
     add(`${q.slug}/${slug}/`, p, picture(`${q.slug}--${slug}`, q.slug));
   });
 });
+add("guess/", render(() => ({ view: "box", box: { to: "", demo: false }, tries: [], heard: false, opened: false })), picture("guess"), true);
+add("told/", render(() => run(`({ view: "told", told: sampleTold(), choose: null })`)), picture("told", "home"), true);
+add("gift/", render(() => ({ view: "wrapped", wrap: { q: "", n: "선물", to: "", say: "", k: [] }, opened: false })), picture("gift", "guess"), true);
 const week = JSON.parse(context.INPUT).week;
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${esc(u)}</loc><lastmod>${week}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);

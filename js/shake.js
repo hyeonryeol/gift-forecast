@@ -15,7 +15,7 @@ function bundle(reasons, on) {
   const fill = i => color(reasons[(reasons.length === 3 ? i + Math.floor(i / 3) : i) % reasons.length]);
   const k = color(reasons.find(r => on.has(r)));
   // 상자는 천에 가려 있다가 보자기를 풀면 보인다
-  return `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path fill="#fff" d="M52 116H148V181H52Z"/><path fill="${k}" d="M46 96H154V117H46Z"/></g><clipPath id="${id}"><path d="${BODY}"/></clipPath><g class="cloak"><g clip-path="url(#${id})" stroke="${SEAM}" stroke-width="2">${CELLS.map((c, i) => `<polygon class="patch" points="${c}" fill="${fill(i)}"/>`).join("")}</g></g>
+  return `<g class="inside" stroke="${INK}" stroke-width="3" stroke-linejoin="round"><path fill="#fff" d="M52 116H148V181H52Z"/><path fill="${k}" d="M46 96H154V117H46Z"/></g><clipPath id="${id}"><path d="${BODY}"/></clipPath><g class="cloak"><g clip-path="url(#${id})" stroke="${SEAM}" stroke-width="2">${CELLS.map((c, i) => `<polygon class="patch" points="${c}" fill="${fill(i)}"/>`).join("")}</g></g>
   <g class="knot" stroke="${SEAM}" stroke-width="2" stroke-linejoin="round"><path class="patch" fill="${k}" d="M94 77C66 75 38 59 27 26C61 24 92 44 100 70Z"/><path class="patch" fill="${k}" d="M106 77C132 74 158 60 173 21C139 22 108 43 100 70Z"/><path class="patch" fill="${k}" d="M85 68Q100 58 115 67Q121 84 101 89Q79 85 85 68Z"/></g>`;
 }
 
@@ -41,9 +41,9 @@ function tryOf(g, ai, round = Infinity) {
 
 /* ---- 그림 한 장: AI마다 세로 칸 하나, 가운데 보자기 ---- */
 // 카톡 칸은 카카오톡 선물하기 교환권 순위에 있는 선물(스타벅스 기프티콘)에서만 나온다
-if (!$("scene").innerHTML.trim()) $("scene").innerHTML = AIS.map(([k, n]) => `<div class="lane" data-ai="${k}"><b>${n.replace(/ (?=[^ ]+$)/, "<br>")}</b><p class="try"></p></div>`).join("") + `<div class="lane-kakao" id="kakao"><b>카톡<br>선물하기</b></div><button id="box" type="button" aria-label="보자기 흔들기"><svg id="gift" viewBox="4 14 192 176" preserveAspectRatio="xMidYMax" aria-hidden="true"></svg></button>`;
+if (!$("scene").innerHTML.trim()) $("scene").innerHTML = AIS.map(([k, n]) => `<div class="lane" data-ai="${k}"><b>${n.replace(/ (?=[^ ]+$)/, "<br>")}</b><p class="try"></p></div>`).join("") + `${["첫 번째", "두 번째", "세 번째"].map((n, i) => `<div class="lane-guess" data-n="${i}"><b>${n}</b><p class="try"></p></div>`).join("")}<div class="lane-kakao" id="kakao"><b>카톡<br>선물하기</b></div><button id="box" type="button" aria-label="보자기 흔들기"><svg id="gift" viewBox="4 14 192 176" preserveAspectRatio="xMidYMax" aria-hidden="true"></svg></button>`;
 
-let inside = null, round = 0, timer = 0, busy = false, quietUntil = 0, reveal = null;
+let inside = null, three = null, round = 0, timer = 0, busy = false, quietUntil = 0, reveal = null;
 function lanes(n) {
   document.querySelectorAll(".lane").forEach(c => {
     const t = tryOf(inside, c.dataset.ai, n);
@@ -52,11 +52,29 @@ function lanes(n) {
     c.querySelector(".try").innerHTML = `${esc(t.text)}${t.note ? `<small>${t.note}</small>` : ""}`;
   });
 }
+// 받는 사람이 맞힌 세 가지. AI도 말한 것은 어두워지고, AI가 안 말한 것만 밝게 남는다
+function lanesOf(n) {
+  document.querySelectorAll(".lane-guess").forEach(c => {
+    const i = Number(c.dataset.n), x = (three || [])[i], known = !!x && !!x.by && i < n;
+    const note = known ? saidNote(x) : x && x.note;
+    c.classList.toggle("hit", known ? x.by.length > 0 : !!x && !!x.hit);
+    c.querySelector(".try").innerHTML = x ? `${esc(x.word)}${note ? `<small>${esc(note)}</small>` : ""}` : "";
+  });
+}
+function stageThree(list, label) {
+  stopShake();
+  inside = null; three = list;
+  $("app").classList.toggle("three", true);
+  lanesOf(Infinity);
+  $("gift").innerHTML = bundle([], new Set());
+  $("scene").setAttribute("aria-label", label);
+}
 // 긴 선물 이름은 제목을 작게
 function title(text) { $("verdict").textContent = text; $("verdict").classList.toggle("long", text.length > 9) }
 function stage(g, reasons, on, label, kakao = false) {
   stopShake();
-  inside = g;
+  inside = g; three = null;
+  $("app").classList.toggle("three", false);
   lanes(Infinity);
   $("kakao").classList.toggle("hit", kakao);
   $("gift").innerHTML = bundle(reasons, on);
@@ -81,15 +99,22 @@ function shake() {
       title("흔드는 중");
       reveal = () => title(said);
     }
+    if (S.view === "told" && WORDS) {
+      const said = $("verdict").textContent;
+      title("답이 왔어요");
+      reveal = () => title(said);
+    }
+    if (S.view === "box") reveal = heard;
   }
   step();
 }
 function step() {
   clearTimeout(timer);
-  const end = inside ? shakesFor(inside) : 2;
+  const end = inside ? shakesFor(inside) : three && three.some(x => x.by) ? TRIES + 1 : 2;
   round++;
+  if (three) lanesOf(round >= end ? Infinity : round - 1);
   if (inside) lanes(round >= end ? Infinity : round);
-  if (round < end) { timer = setTimeout(step, Math.max(170, Math.min(480, 3000 / end))); return }
+  if (round < end) { timer = setTimeout(step, Math.max(170, Math.min(three ? 620 : 480, 3000 / end))); return }
   timer = setTimeout(() => { stopShake(); quietUntil = Date.now() + 900 }, 420);
 }
 const calm = () => typeof matchMedia !== "function" || matchMedia("(prefers-reduced-motion:reduce)").matches;

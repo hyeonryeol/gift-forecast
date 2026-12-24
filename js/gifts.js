@@ -5,8 +5,8 @@
 //   gifts.js     데이터 받기, 덜 뻔한 선물 고르기      search.js    넣은 말로 선물 찾기
 //   shake.js     흔들면 AI 6곳이 맞혀 보기             findings.js  데이터에서 찾은 것, 출처 링크
 //   buy.js       카카오톡에서 찾기                     calendar.js  달력, 선물 날 알림, 선물 기록
-//   wrap.js      보자기에 싸서 링크로 보내기           card.js      이미지로 보내기
-//   app.js       화면과 주소
+//   ask.js       빈 보자기 보내기, 맞히기, 돌아온 답   wrap.js      보자기에 싸서 링크로 보내기
+//   card.js      이미지로 보내기                       app.js       화면과 주소
 
 const NAME = "그거 말고", INK = "#14243A";
 const GENRANK = "https://www.genrank.com/ko-kr";
@@ -49,7 +49,7 @@ const howCommon = n => n >= 5 ? "아주 뻔함" : n >= COMMON ? "뻔함" : n ===
 const sortReasons = rs => [...rs].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
 
 let DATA = null, GIFTS = [], WEEK = "";
-let S = { view: "home", gift: null, topic: null, keep: new Set(), pick: 0, word: "", wrap: null, opened: false, topics: new Set(), from: null };
+let S = { view: "home", gift: null, topic: null, keep: new Set(), pick: 0, word: "", wrap: null, opened: false, box: null, tries: [], heard: false, told: null, choose: null, topics: new Set(), from: null };
 
 /* ---- 데이터 ---- */
 const slugOf = name => name.toLowerCase().replace(/[^0-9a-z가-힣]+/g, "-").replace(/^-|-$/g, "") || "gift";
@@ -76,20 +76,24 @@ function notice(html) {
   const old = $("notice");
   if (old) old.remove();
   // 검색 칸이 있으면 바로 그 아래에 알린다
-  if (html) ($("f") ? $("ask") : $("panel")).insertAdjacentHTML($("f") ? "beforeend" : "afterbegin", `<div id="notice" class="notice" role="status">${html}</div>`);
+  if (html) ($("f") || $("panel")).insertAdjacentHTML($("f") ? "afterend" : "afterbegin", `<div id="notice" class="notice" role="status">${html}</div>`);
+}
+async function fetchData() {
+  const res = await fetch(ROOT + "data/gifts.json", { cache: "no-cache" });
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
 }
 async function load() {
+  if (early()) return fetchData().then(use).catch(() => {});  // 맞히는 화면은 선물 데이터를 기다리지 않고 바로 연다
   if (!READY) render();
   const slow = setTimeout(() => notice("<p>이번 주 데이터를 받는 데 시간이 걸리고 있어요. 조금만 기다려 주세요.</p>"), 2500);
   try {
-    const res = await fetch(ROOT + "data/gifts.json", { cache: "no-cache" });
-    if (!res.ok) throw new Error(res.status);
-    use(await res.json());
+    use(await fetchData());
     clearTimeout(slow);
-    const early = waiting;
+    const typed = waiting;
     route();
-    if (early) find(early);
-    else if (["home", "forecast", "wrapped"].includes(S.view)) setTimeout(() => { if (!busy) autoShake() }, 500);
+    if (typed) find(typed);
+    else if (["home", "forecast", "wrapped", "told"].includes(S.view)) setTimeout(() => { if (!busy) autoShake() }, 500);
   } catch (e) {
     clearTimeout(slow);
     DATA = null;
@@ -105,6 +109,7 @@ async function load() {
 addEventListener("submit", e => {
   if (DATA || !e.target.matches(".search")) return;
   e.preventDefault();
+  if (e.target.id !== "f") return notice("<p>아직 준비 중이에요. 잠시 뒤에 다시 눌러 주세요.</p>");
   waiting = e.target.querySelector("input").value.trim();
   if (waiting) notice("<p>이번 주 데이터를 받는 중이에요. 다 받으면 바로 찾아 드릴게요.</p>");
 });

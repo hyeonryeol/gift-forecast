@@ -12,18 +12,29 @@ const WIDTHS = [320, 360, 390, 430, 768, 1280];
 const wait = `while (!DATA) await new Promise(r => setTimeout(r, 30)); await document.fonts.ready;`;
 const COMMON_GIFT = `GIFTS.filter(g => g.by.length >= COMMON && reasonsOf(g).length > 2 && alternatives(g, new Set(reasonsOf(g))).length > 2).sort((a, b) => b.by.length - a.by.length || (b.name === "록시땅") - (a.name === "록시땅"))[0]`;
 const WRAPPED = `const g = ${COMMON_GIFT}, x = alternatives(g, new Set(reasonsOf(g)))[0]; go({ view: "wrapped", opened: false, wrap: { q: x.a.q.slug, n: x.a.name, to: "엄마", say: "다들 주는 선물 말고, 따로 골라 봤어요.", k: x.kept } })`;
+const BOX = said => `go({ view: "box", box: { to: "엄마", demo: false }, tries: ${JSON.stringify(said)}, heard: ${said.length < 3}, opened: ${said.length > 2} })`;
+const TOLD = (said, demo = false) => `await loadWords(); go({ view: "told", told: { to: "엄마", said: ${JSON.stringify(said)}, demo: ${demo} }, choose: null })`;
 const SCREENS = [
-  ["흔드는 중", `open(${COMMON_GIFT}); shake(); step(); clearTimeout(timer)`],
+  ["빈 보자기 보내기", `go({ view: "home", gift: null, topic: null })`],
+  ["받는 사람이 흔들고 맞히기", BOX(["홍삼", "등산 양말"])],
+  ["세 번 맞히면 풀린다", BOX(["홍삼", "등산 양말", "손톱깎이"])],
+  ["AI가 안 말한 걸 골라 준다", TOLD(["홍삼", "등산 양말", "손톱깎이"])],
+  ["맞힌 선물을 받아서 풀면", `go({ view: "wrapped", opened: false, wrap: { q: "", n: "손톱깎이", to: "엄마", say: "맞혔어요! 말한 거 기억해 뒀어요.", k: [], said: ["홍삼", "등산 양말", "손톱깎이"] } }); $("untie").click()`],
   ["다 맞히면 아주 뻔함", `open(${COMMON_GIFT})`],
   ["이유는 지키고 덜 뻔하게", `const g = ${COMMON_GIFT}; go({ view: "alts", gift: g, keep: new Set(reasonsOf(g)), pick: 0 })`, 200],
-  ["줄 날 정하기", `const g = ${COMMON_GIFT}; go({ view: "alts", gift: g, keep: new Set(reasonsOf(g)), pick: 0 }); $("when").click(); document.querySelectorAll("[data-day]")[1].click()`],
-  ["적어 둔 선물", `const g = ${COMMON_GIFT}, a = alternatives(g, new Set(reasonsOf(g)))[0].a; const d = comingDays(ymd(new Date()), 2)[1]; saveGift(a, { ...d, buy: buyDay(ymd(new Date()), d.date, 7) }); go({ view: "home", gift: null, topic: null })`, ".mine"],
-  ["보자기에 싸서 링크로 보내기", WRAPPED],
-  ["받은 사람이 풀면", `${WRAPPED}; $("untie").click()`],
-  ["맨 위 말고 맨 끝", `go({ view: "home", gift: null, topic: null })`, ".order"],
+  ["적어 둔 선물과 돌아온 답", `storeTold([{ to: "엄마", said: ["홍삼", "등산 양말", "손톱깎이"], day: ymd(new Date()), link: "/" }]); const g = ${COMMON_GIFT}, a = alternatives(g, new Set(reasonsOf(g)))[0].a; const d = comingDays(ymd(new Date()), 2)[1]; saveGift(a, { ...d, buy: buyDay(ymd(new Date()), d.date, 7) }); go({ view: "home", gift: null, topic: null })`, ".mine"],
 ];
 const MORE = [
-  ["처음 화면", `go({ view: "home", gift: null, topic: null })`],
+  ["줄 날 정하기", `const g = ${COMMON_GIFT}; go({ view: "alts", gift: g, keep: new Set(reasonsOf(g)), pick: 0 }); $("when").click(); document.querySelectorAll("[data-day]")[1].click()`],
+  ["보자기에 싸서 링크로 보내기", WRAPPED],
+  ["받은 사람이 풀면", `${WRAPPED}; $("untie").click()`],
+  ["흔드는 중", `open(${COMMON_GIFT}); shake(); step(); clearTimeout(timer)`],
+  ["보자기를 처음 받았을 때", `go({ view: "box", box: { to: "열두 글자까지 넣은 이름", demo: false }, tries: [], heard: false, opened: false })`],
+  ["물건이 아닌 답", `${BOX(["홍삼"])}; $("word").value = "아무거나"; $("guess").requestSubmit()`],
+  ["긴 답 세 가지", BOX(["아주 길게 적은 선물 이름 스무 글자", "띄어쓰기없이스무글자를꽉채운이름이에요", "손톱깎이"])],
+  ["긴 답이 돌아오면", TOLD(["아주 길게 적은 따뜻한 겨울용 양말", "띄어쓰기없이스무글자를꽉채운등산양말", "무선 전기장판"])],
+  ["모두 AI도 말한 답", TOLD(["홍삼", "안마의자", "지갑"])],
+  ["맞힌 답을 보자기에 싸는 창", `${TOLD(["홍삼", "손톱깎이"])}; $("wrap").click()`],
   ["보자기에 싸는 창", `const g = ${COMMON_GIFT}; go({ view: "alts", gift: g, keep: new Set(reasonsOf(g)), pick: 0 }); $("wrap").click()`],
   ["준 선물", `store([{ q: "x", name: "록시땅", n: 6, week: "2026-01-04", day: "어버이날", date: "2026-05-08", buy: "2026-05-01", who: "엄마" }]); go({ view: "home", gift: null, topic: null })`],
   ["분야", `go({ view: "topic", topic: DATA.questions[0] })`],
@@ -43,6 +54,7 @@ const MEASURE = `
     if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline" && e.clientWidth) out.push("글이 칸을 넘음 " + name);
     if (e.matches("button, .main, .plain") && r.height < 43.5) out.push("낮은 단추 " + name + " " + Math.round(r.height));
   }
+  for (const e of document.querySelectorAll(".try")) if (e.clientHeight && e.scrollHeight > e.clientHeight + 1) out.push("칸 속 글이 넘침 " + e.textContent);
   const names = [...document.querySelectorAll(".scene b, .try small")].map(b => b.getBoundingClientRect().bottom), top = $("gift").getBoundingClientRect().top;
   if (Math.max(...names) > top + 1) out.push("보자기가 AI의 답을 덮음 " + Math.round(Math.max(...names) - top));
   return [...new Set(out)];`;

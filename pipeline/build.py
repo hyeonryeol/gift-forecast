@@ -1,4 +1,4 @@
-"""받아 둔 데이터로 앱이 읽을 파일(data/gifts.json)을 만든다.
+"""받아 둔 데이터로 앱이 읽을 파일(data/gifts.json, data/words.json)을 만든다.
 
     python -m pipeline.build          # cache/ 에 받아 둔 것만 쓴다 (키 필요 없음)
     python -m pipeline.build --new    # 최신 주를 API에서 다시 받는다 (GENRANK_API_KEY 필요)
@@ -16,8 +16,10 @@ from .order import guesses, places
 from .reasons import _keys
 from .reasons import extract
 from .said import said
+from .words import collect
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "gifts.json"
+WORDS = OUT.with_name("words.json")
 KAKAO = Path(__file__).with_name("kakao.json")
 MODEL_NAMES = {
     "openai/gpt-6-luna": "ChatGPT",
@@ -133,12 +135,15 @@ def order_stats(weeks, details):
 
 def build(fresh=False):
     week, now, past, details = fetch(fresh)
+    # 받는 사람이 말한 물건을 AI도 말했는지 찾아볼 낱말 (이번 주까지 여섯 주)
+    asked, words = collect([(week, now), *zip(weeks_before(week, len(past)), past)], list(MODEL_NAMES))
     data = {
         "week": week,
         "source": "GenRank.com",
         "models": MODEL_NAMES,
         "questions": [build_question(now[s], [items[s] for items in past], details) for s in now],
         "order": order_stats([(week, now), *zip(weeks_before(week, ORDER_WEEKS - 1), past)], details),
+        "asked": asked,
         # 영어로 넣은 선물 이름을 한글로 읽어 찾도록 앱에 주는 낱말 사전 (GenRank 다른 표기에서 배운 것 + 손으로 넣은 것)
         "words": english_words(),
         # 카카오톡 선물하기 공식 발표에서 손으로 옮긴 값 (출처 주소 포함)
@@ -146,6 +151,7 @@ def build(fresh=False):
     }
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    WORDS.write_text(json.dumps({"week": week, "said": words}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return data
 
 

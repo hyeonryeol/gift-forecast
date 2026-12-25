@@ -39,7 +39,6 @@
 | 흔들어서 떠올리기 (휴대폰 움직임 감지) | [질문 화면](https://hyeonryeol.github.io/gift-forecast/recall/) | [js/recall.js](js/recall.js)의 `QUESTIONS`, [js/shake.js](js/shake.js) |
 | 떠올린 것에서 AI가 안 말한 선물 고르기 | [핸드크림, 텀블러, 손톱깎이를 적었을 때](https://hyeonryeol.github.io/gift-forecast/result/) | [js/recall.js](js/recall.js)의 `saidBy`, [pipeline/words.py](pipeline/words.py) |
 | 물건마다 그 말이 나온 GenRank.com 질문 링크 | [같은 화면](https://hyeonryeol.github.io/gift-forecast/result/)의 물건 이름 아래 | [js/recall.js](js/recall.js)의 `sourceOf`, [js/findings.js](js/findings.js) |
-| 새 주가 나오면 저절로 다시 받기 | | [.github/workflows/refresh.yml](.github/workflows/refresh.yml), [pipeline/refresh.py](pipeline/refresh.py) |
 | 잘 모르는 사람에게 줄 무난한 선물 | [모르는 사람 화면](https://hyeonryeol.github.io/gift-forecast/stranger/) | [js/recall.js](js/recall.js)의 `safeGifts` |
 | 흔들면 AI 6곳이 맞혀 보기 | [록시땅](https://hyeonryeol.github.io/gift-forecast/beauty-bath-best-hand-cream/록시땅/) | [js/shake.js](js/shake.js) |
 | 이유를 지키고 덜 뻔한 선물로 바꾸기 | [처음 화면](https://hyeonryeol.github.io/gift-forecast/)의 「설화수 대신 이건 어때요?」 | [js/gifts.js](js/gifts.js)의 `alternatives` |
@@ -109,14 +108,9 @@ http://localhost:5194 를 연다. 테스트는 `python -m unittest discover -s t
 
 ## 새 주 데이터로 바꾸기
 
-GenRank.com은 일요일에 다시 잰다. [새 주 갱신](.github/workflows/refresh.yml)이 월요일부터 수요일까지 아침마다 돌면서 저절로 바꾼다.
+GenRank.com은 일요일에 다시 잰다. 월요일에 아래를 차례로 돌리고 `data/`와 `og/`를 올리면 배포된다. 키는 환경변수로만 읽는다.
 
-1. 최신 주를 한 번 받아 본다. 이미 가진 주이거나 아직 덜 잰 주면 거기서 끝난다.
-2. 새 주면 지난 다섯 주와 브랜드 정보까지 받아 `data/`의 두 파일을 다시 계산한다.
-3. `scripts/verify_api.py`가 숫자와 인용문을 답변 원문과 대조하고, 테스트가 돈다. 하나라도 틀리면 멈추고 사이트에는 지난주 데이터가 그대로 남는다.
-4. 공유 그림을 다시 그려 저장소에 올리고 배포한다. 답변 원문은 실행이 끝나면 지워진다.
-
-키는 저장소 비밀 값 `GENRANK_API_KEY`에만 있다. 손으로 할 때는 아래를 차례로 돌린다. 키는 환경변수로만 읽는다.
+`pipeline.refresh`는 최신 주를 한 번 받아 보고, 이미 가진 주이거나 아직 덜 잰 주면 거기서 끝난다. 새 주면 지난 다섯 주와 브랜드 정보까지 받아 다시 계산한다. `scripts/verify_api.py`는 측정 주, 인용문, 0편이라고 한 물건이 답변 원문과 하나라도 다르면 실패로 끝난다.
 
 ```sh
 GENRANK_API_KEY=... python -m pipeline.refresh       # 새 주가 나왔을 때만 data/의 두 파일을 다시 계산
@@ -128,7 +122,7 @@ node scripts/build_site.mjs                          # 그림을 넣어 다시 �
 node scripts/check_screens.mjs                       # 화면 재기, docs/screens.png
 ```
 
-한 번 받은 응답은 `cache/raw/`에 저장해 같은 요청을 다시 보내지 않는다. 이 README의 숫자는 적힌 주의 것이고, 화면의 숫자는 매주 바뀐다.
+한 번 받은 응답은 `cache/raw/`에 저장해 같은 요청을 다시 보내지 않는다. 이 README의 숫자는 적힌 주의 것이고, 화면의 숫자는 새 주로 바꿀 때마다 달라진다.
 
 ## 만든 방법
 

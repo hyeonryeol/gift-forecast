@@ -9,8 +9,14 @@ const at = (q, g) => `<p class="at">${WEEK} 측정, 출처: GenRank.com ${questi
 // 흔들어 맞히기가 무엇인지와 그 근거. 아이폰은 움직임을 읽어도 되는지 물어보는 단추를 둔다
 const how = (q, g) => `<p class="at">보자기를 누르거나 휴대폰을 흔들면 다시 맞혀 봐요. AI가 ${questionLink(q)}에 답하면서 선물을 말한 순서 그대로예요. ${WEEK} 측정, 출처: GenRank.com${g ? `, ${recordLink(g)}` : ""}</p>${mustAsk() ? `<button class="more" id="motion" type="button">휴대폰을 흔들어서 하기</button>` : ""}`;
 const bindHow = () => { const b = $("motion"); if (b) b.onclick = askMotion };
+// 접어 둔 질문 목록. 숫자를 센 GenRank.com 질문이 모두 들어 있다
+const questionList = (questions, label) => `<details class="src from"><summary>${label}</summary><ul>${questions.map(q => `<li>${questionLink(q)}</li>`).join("")}</ul></details>`;
+const askedList = (label = `찾아본 GenRank.com 질문 ${DATA.questions.length}개`) => questionList(DATA.questions, label);
+// 목록 한 줄 끝에 붙는 출처. 그 숫자가 나온 GenRank.com 질문이나 브랜드 기록으로 간다
+const originLink = q => `<a class="origin" href="${GENRANK}/q/${esc(q.slug)}" target="_blank" rel="noopener" aria-label="GenRank.com 질문: ${esc(q.question)}">출처</a>`;
+const originRecord = g => `<a class="origin" href="${GENRANK}/e/${encodeURIComponent(g.page)}" target="_blank" rel="noopener" aria-label="GenRank.com ${esc(g.name)} 기록">출처</a>`;
 const MEANING = `<p class="src">뻔함은 AI 추천이 한 선물에 몰린 정도예요. 판매량이나 품질 순위가 아니에요.</p>`;
-const src = questions => `<p class="src">${WEEK} 측정, 출처: <a href="${GENRANK}" target="_blank" rel="noopener">GenRank.com</a>. 매주 다시 재요.</p><details class="src from"><summary>숫자가 나온 GenRank.com 질문 ${questions.length}개</summary><ul>${questions.map(q => `<li>${questionLink(q)}</li>`).join("")}</ul></details>${MEANING}`;
+const src = questions => `<p class="src">${WEEK} 측정, 출처: <a href="${GENRANK}" target="_blank" rel="noopener">GenRank.com</a>. 매주 다시 재요.</p>${questionList(questions, `숫자가 나온 GenRank.com 질문 ${questions.length}개`)}${MEANING}`;
 const recordLink = g => `<a href="${GENRANK}/e/${encodeURIComponent(g.page)}" target="_blank" rel="noopener">${esc(g.name)} 기록</a>`;
 
 /* ---- AI가 말해 주지 않은 것: 인기 있다고는 하는데 겹칠 수 있다고는 안 한다 ---- */
@@ -79,7 +85,7 @@ function orderSection() {
   <p>AI가 맨 먼저 말한 선물은 나머지 AI 5곳 중 평균 ${one(o.place(1))}곳도 똑같이 말했어요. 맨 끝에 말한 선물은 ${one(o.place("last"))}곳만 말했고요.</p>
   ${same.length ? `<p>AI 6곳이 모두 똑같은 선물부터 말한 질문도 있어요. 이번 주엔 ${same.map(g => `${esc(giftsOf(g.q.topic))}에서 ${link(g)}`).join(", ")}${lastSay(same.at(-1).name)}.</p>` : ""}
   <ul class="places" aria-label="똑같은 선물을 말한 다른 AI 수, 5곳 중 평균">${[1, 2, 3, 4, 5].map(p => row(`${nth(p)} 말한 선물`, o.place(p))).join("")}${row("맨 끝에 말한 선물", o.place("last"))}</ul>
-  <p class="src">${shortDate(o.from)} 주부터 ${o.weeks}주, 선물 질문 ${DATA.questions.length}개에 AI 6곳이 한 답 ${o.answers}편에서 센 평균이에요.${o.always ? ` ${o.weeks}주 모두 맨 먼저 말한 선물이 더 겹쳤어요.` : ""} 출처: <a href="${GENRANK}" target="_blank" rel="noopener">GenRank.com</a></p></section>`;
+  <p class="src">${shortDate(o.from)} 주부터 ${o.weeks}주, 선물 질문 ${DATA.questions.length}개에 AI 6곳이 한 답 ${o.answers}편에서 센 평균이에요.${o.always ? ` ${o.weeks}주 모두 맨 먼저 말한 선물이 더 겹쳤어요.` : ""} 출처: <a href="${GENRANK}" target="_blank" rel="noopener">GenRank.com</a></p>${askedList(`순서를 센 GenRank.com 질문 ${DATA.questions.length}개`)}</section>`;
 }
 const lastSay = name => josa(name, "이에요", "예요").slice(name.length);
 const shortDate = text => { const [, m, d] = text.split("-").map(Number); return `${m}월 ${d}일` };

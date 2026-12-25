@@ -126,7 +126,7 @@ function askDay(g, to = "") {
   d.innerHTML = `<div class="when"><div class="top"><h2>${esc(g.name)}, 언제 줄 거예요?</h2><button id="x" type="button">닫기</button></div>
   <div class="days" role="group" aria-label="다가오는 날">${days.map((x, i) => `<button type="button" data-day="${i}">${esc(x.name)}<small>${shortDay(x.date)}</small></button>`).join("")}</div>
   <label class="date"><span>다른 날</span><input type="date" id="day" min="${plus(today, 1)}"></label>
-  <label class="line"><span>누구에게</span><input id="who" maxlength="12" placeholder="예: 엄마" autocomplete="off" value="${esc(to)}"></label>
+  <label class="line"><span>누구에게</span><input id="who" maxlength="12" placeholder="예: 김 대리" autocomplete="off" value="${esc(to)}"></label>
   <p class="label">언제 살까요?</p><div class="lead" role="group" aria-label="사는 날">${[[3, "3일 전"], [7, "1주 전"], [14, "2주 전"]].map(([n, t]) => `<button type="button" data-lead="${n}">${t}</button>`).join("")}</div>
   <p id="plan" role="status"></p>
   <button class="main wide" id="ics" type="button">휴대폰 달력에 넣기</button>

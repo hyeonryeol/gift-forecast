@@ -34,7 +34,7 @@ function renderWrapped(P) {
   }
   title(g.name);
   $("sentence").textContent = w.say ? `“${w.say}”` : "당신을 생각하며 고른 선물이에요.";
-  P.innerHTML = `${w.none ? "<p>AI 6곳한테 선물을 물어선 안 나온 선물이에요.</p>" : ""}${g.unknown ? "" : `<p>${esc(giftsOf(g.q.topic))}로 AI ${answeredCount(g)}곳 중 ${only(hits)} 말한 선물이에요.</p>`}
+  P.innerHTML = `${w.none ? `<p>AI 6곳한테 선물을 물어선 안 나온 선물이에요.</p>${askedList()}` : ""}${g.unknown ? "" : `<p>${esc(giftsOf(g.q.topic))}로 AI ${answeredCount(g)}곳 중 ${only(hits)} 말한 선물이에요.</p>`}
   ${w.k.length ? `<h2>이런 점을 보고 골랐대요</h2><div class="why plainly">${w.k.map(r => { const h = (g.reasons[r] || [])[0]; return `<label style="${dye(r)}"><span><b>${esc(r)}</b>${h ? `<small>${esc(AI_NAME[h.ai] || "")} “${esc(h.quote)}”</small>` : ""}</span></label>` }).join("")}</div>` : ""}
   <a class="main wide" id="mine" href="${esc(ROOT)}">나도 선물 찾기</a>${g.unknown ? "" : at(g.q, g)}`;
   $("mine").onclick = e => here(e) && go({ view: "home", gift: null, topic: null });
@@ -75,7 +75,7 @@ function askWrap(g, kept, first = {}) {
   d.setAttribute("aria-label", "보자기에 싸서 보내기");
   d.innerHTML = `<div class="when"><div class="top"><h2>${esc(g.name)}, 보자기에 쌀게요</h2><button id="x" type="button">닫기</button></div>
   <p class="why-wrap">받는 분이 링크를 열어 흔들고 풀어 보는 쪽지예요. 선물은 따로 준비해 주세요.</p>
-  <label class="line"><span>받는 분</span><input id="to" maxlength="12" placeholder="예: 엄마" autocomplete="off" value="${esc(first.to || "")}"></label>
+  <label class="line"><span>받는 분</span><input id="to" maxlength="12" placeholder="예: 김 대리" autocomplete="off" value="${esc(first.to || "")}"></label>
   <label class="line tall"><span>한마디</span><textarea id="say" maxlength="80" rows="3">${esc(first.say || "다들 주는 선물 말고, 따로 골라 봤어요.")}</textarea></label>
   <button class="main wide" id="post" type="button">링크 보내기</button>
   <button class="more" id="peek" type="button">받는 화면 먼저 보기</button><p id="say-toast" role="status"></p></div>`;

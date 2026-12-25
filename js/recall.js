@@ -25,12 +25,15 @@ const questionOf = id => QUESTIONS.find(q => q.id === id);
 const whoOf = to => to || "그 사람";
 const asking = (id, to) => questionOf(id).ask(whoOf(to), josa(whoOf(to), "이", "가"));
 
-/* ---- AI도 말한 물건인가: data/words.json은 낱말마다 그 말을 쓴 AI를 적어 둔 것 ---- */
+/* ---- AI도 말한 물건인가: data/words.json은 낱말마다 어느 질문에서 어느 AI가 그 말을 썼는지 적어 둔 것 ---- */
 // 물건 이름 뒤에 붙는 말. pipeline/words.py의 TAIL과 같아야 한다
 const TAIL = new Set("은 는 이 가 을 를 의 와 과 도 만 나 로 으로 에 에서 에는 처럼 보다 이나 이라 라는 이라는 등 까지 부터 랑 이랑 류 용 입니다 이에요 예요 이며 이고 세트 선물 선물세트 선물용 제품 브랜드 추천".split(" "));
 let WORDS = null;
 function useWords(data) {
-  WORDS = Object.entries(data.said).flatMap(([bits, list]) => list.split(" ").map(w => [w, Number(bits)]));
+  WORDS = Object.entries(data.said).flatMap(([key, list]) => {
+    const at = key.split(",").map(x => x.split(":").map(Number));  // [[질문 번호, AI 비트], …]
+    return list.split(" ").map(w => [w, at]);
+  });
 }
 async function loadWords() {
   if (WORDS) return;
@@ -59,24 +62,37 @@ function lastPart(word) {
   for (let i = 2; i <= word.length - 2; i++) if (said(word.slice(0, i)) && said(word.slice(i))) return word.slice(i);
   return "";
 }
-function bitsOf(word) {
-  let bits = 0;
-  for (const [token, b] of WORDS) if ((bits | b) !== bits && matches(word, token)) bits |= b;
-  return bits;
+// 그 말이 나온 곳: {질문 번호: 말한 AI 비트}
+function placesOf(word) {
+  const found = {};
+  for (const [token, at] of WORDS) if (matches(word, token)) for (const [q, b] of at) found[q] |= b;
+  return found;
 }
-// {by: 그 물건을 말한 AI, via: 통째로는 없어서 뒷말로 찾았으면 그 뒷말}
+const some = found => Object.keys(found).length > 0;
+// 말한 AI와, 그 말이 나온 GenRank.com 질문 (AI가 많이 말한 질문부터)
+const spotted = found => ({
+  by: aisOf(Object.values(found).reduce((a, b) => a | b, 0)),
+  from: Object.entries(found).map(([q, b]) => ({ q: DATA.questions[q], n: aisOf(b).length })).sort((a, b) => b.n - a.n),
+});
+// {by, from, via: 통째로는 없어서 뒷말로 찾았으면 그 뒷말}
 function saidBy(text) {
   const thing = thingOf(text), words = thing.split(" "), joined = words.join("");
-  let bits = bitsOf(joined) | ((DATA.asked.everyday.find(x => x[0] === joined) || [])[2] || 0), via = "";  // everyday는 다른 이름까지 함께 센 물건
-  const brand = new Set(GIFTS.filter(g => namesOf(g).includes(norm(thing))).flatMap(g => g.by));  // 다른 표기로 말한 브랜드
-  if (!bits && !brand.size) {
+  let found = placesOf(joined), via = "";
+  for (const [q, b] of (DATA.asked.everyday.find(x => x[0] === joined) || [])[3] || []) found[q] |= b;  // 다른 이름까지 함께 센 물건
+  for (const g of GIFTS) if (namesOf(g).includes(norm(thing))) AIS.forEach(([ai], i) => { if (g.by.includes(ai)) found[DATA.questions.indexOf(g.q)] |= 1 << i });  // 다른 표기로 말한 브랜드
+  if (!some(found)) {
     const last = words.length > 1 ? words.at(-1) : lastPart(joined);
     // 「텃밭 상자」는 AI가 상자를 말했어도 텃밭을 말한 적이 없으면 안 말한 것이다. 「따뜻한」 같은 꾸미는 말은 보지 않는다
     const about = words.slice(0, -1).filter(w => w.length > 1 && !/[한은는운의]$/.test(w));
-    if (last && about.every(bitsOf) && (bits = bitsOf(last))) via = last;
+    if (last && about.every(w => some(placesOf(w))) && some(placesOf(last))) { found = placesOf(last); via = last }
   }
-  const by = new Set([...aisOf(bits), ...brand]);
-  return { by: AIS.map(a => a[0]).filter(ai => by.has(ai)), via };
+  return { ...spotted(found), via };
+}
+// 물건마다 붙는 출처. 말한 적이 있으면 그 말이 나온 질문, 없으면 찾아본 질문 모두
+function sourceOf(x) {
+  if (!x.from.length) return askedList(`질문 ${DATA.questions.length}개를 찾아봤지만 없었어요`);
+  const rest = x.from.length - 3;
+  return `<ul class="src from">${x.from.slice(0, 3).map(f => `<li>${questionLink(f.q)} AI ${f.n}곳</li>`).join("")}${rest > 0 ? `<li>그 밖에 질문 ${rest}개</li>` : ""}</ul>`;
 }
 // 「필요 없어」, 「아무거나」처럼 물건이 아닌 답
 const NOT_GIFT = /^(아무\s?거나.*|글쎄.*|모르.*|몰라.*|.*필요\s?없.*|.*괜찮.*|됐.*|없.*|안\s?(줘도|사도|받).*|(니|네|너의)?\s?마음|사랑|건강|행복|너|비밀|.*(얼굴|목소리|손주|손자|손녀|아들|딸))$/;
@@ -107,24 +123,25 @@ async function pass({ title, text, url }, copied, where) {
 /* ---- 처음 화면 ---- */
 const newRecall = (to = "") => ({ to, turns: [], q: null, seen: [] });
 function startForm() {
-  return `<form class="search" id="start"><input id="whom" aria-label="받는 사람" placeholder="누구한테 줘요? 예: 엄마" autocomplete="off" maxlength="12"><button class="main">흔들기</button></form><a class="more" id="unknown" href="${strangerHref()}">잘 모르는 사람이에요</a>`;
+  return `<form class="search" id="start"><input id="whom" aria-label="받는 사람" placeholder="누구한테 줘요? 예: 김 대리" autocomplete="off" maxlength="12"><button class="main">흔들기</button></form><a class="more" id="unknown" href="${strangerHref()}">잘 모르는 사람이에요</a>`;
 }
 const start = () => go({ view: "recall", recall: newRecall($("whom").value.trim()) });
 function bindStart() {
   $("start").onsubmit = e => { e.preventDefault(); start() };
   $("unknown").onclick = e => here(e) && go({ view: "stranger", to: $("whom").value.trim(), pick: 0 });
 }
-// 예시. 앞의 둘은 AI가 많이 말한 선물, 끝은 한 번도 안 말한 물건
+// 예시: 금요일에 퇴사하는 김 대리. 앞의 둘은 AI가 많이 말한 선물, 끝은 한 번도 안 말한 물건
+const SAMPLE = "김 대리";
 function example3() {
-  const { known, everyday } = DATA.asked, never = everyday.filter(x => !x[1]), q = ["liked", "price", "borrow"];
-  return [...known.slice(0, never.length ? 2 : 3), ...never.slice(0, 1)].map(([word, , bits], i) => ({ word, q: q[i], by: aisOf(bits) }));
+  const { known, everyday } = DATA.asked, never = everyday.filter(x => !x[1]), q = ["low", "liked", "borrow"];
+  return [...known.slice(0, never.length ? 2 : 3), ...never.slice(0, 1)].map(([word, , , at], i) => ({ word, q: q[i], ...spotted(Object.fromEntries(at)) }));
 }
-const sampleResult = () => { const list = example3(); return { to: "엄마", said: list.map(x => x.word), q: list.map(x => x.q), demo: true } };
+const sampleResult = () => { const list = example3(); return { to: SAMPLE, said: list.map(x => x.word), q: list.map(x => x.q), demo: true } };
 const wordsSource = () => { const a = DATA.asked; return `${shortDate(a.from)} 주부터 ${a.weeks}주, 선물 질문 ${a.questions}개에 AI 6곳이 한 답 ${a.answers}편에서 찾아봤어요. 출처: <a href="${GENRANK}" target="_blank" rel="noopener">GenRank.com</a>` };
 function exampleSection() {
   const list = example3(), last = list.at(-1);
-  return `<section class="sample"><h2>이렇게 골라 드려요</h2><p>엄마가 ${list.slice(0, -1).map(x => `${questionOf(x.q).of} ${esc(x.word)}`).join(", ")}, ${questionOf(last.q).of} ${esc(josa(last.word, "을", "를"))} 적었다면 ${esc(josa(last.word, "이", "가"))} 나와요. AI한테 물어선 안 나오는 답이니까요.</p>
-  <ul class="week">${list.map(x => `<li><a href="${encodeURI(ROOT)}result/" data-sample><span class="nm">${esc(x.word)}</span><span class="ch">${saidNote(x)}</span>${bars(x)}</a></li>`).join("")}</ul><p class="src">${wordsSource()}</p></section>`;
+  return `<section class="sample"><h2>이렇게 골라 드려요</h2><p>금요일에 퇴사하는 ${SAMPLE} 선물을 맡았다고 해 볼게요. ${josa(SAMPLE, "이", "가")} ${list.slice(0, -1).map(x => `${questionOf(x.q).of} ${esc(x.word)}`).join(", ")}, ${questionOf(last.q).of} ${esc(josa(last.word, "을", "를"))} 적으면 ${esc(josa(last.word, "이", "가"))} 나와요. AI한테 물어선 안 나오는 답이니까요.</p>
+  <ul class="week sourced">${list.map(x => `<li><a href="${encodeURI(ROOT)}result/" data-sample><span class="nm">${esc(x.word)}</span><span class="ch">${saidNote(x)}</span>${bars(x)}</a>${x.from.length ? originLink(x.from[0].q) : `<button class="origin" type="button" data-asked aria-label="찾아본 GenRank.com 질문 보기">출처</button>`}</li>`).join("")}</ul><p class="src">${wordsSource()}</p>${askedList()}</section>`;
 }
 const saidNote = x => x.by.length ? `${x.via ? `${josa(x.via, "은", "는")} ` : ""}AI ${x.by.length}곳이 말함` : "AI는 말 안 함";
 // 집에서 흔히 쓰는 물건 20가지를 AI가 말했는지
@@ -133,7 +150,7 @@ function neverSection() {
   if (!never.length) return "";
   return `<section class="never"><h2>${esc(josa(never[0][0], "을", "를"))} 말한 AI는 없었어요</h2>
   <p>선물을 물은 AI 답 ${answers}편 중 ${known[0][1]}편에 ${esc(josa(known[0][0], "이", "가"))} 나와요. 집에서 흔히 쓰는 물건 ${everyday.length}가지도 찾아봤더니, ${never.length}가지는 한 번도 안 나왔어요.</p>
-  <ul>${everyday.map(([word, n]) => `<li${n ? ' class="on"' : ""}><b>${esc(word)}</b>${n}편</li>`).join("")}</ul><p class="src">${wordsSource()}</p></section>`;
+  <ul class="things">${everyday.map(([word, n, , at]) => n ? `<li class="on"><a href="${GENRANK}/q/${esc(DATA.questions[at[0][0]].slug)}" target="_blank" rel="noopener" aria-label="${esc(word)} ${n}편, GenRank.com 질문: ${esc(DATA.questions[at[0][0]].question)}"><b>${esc(word)}</b>${n}편</a></li>` : `<li><b>${esc(word)}</b>0편</li>`).join("")}</ul><p class="src">${wordsSource()} 물건을 누르면 그 말이 가장 많이 나온 질문이 열려요.</p>${askedList()}</section>`;
 }
 
 /* ---- 1. 흔들어서 떠올리기 ---- */
@@ -216,7 +233,7 @@ function renderResult(P) {
   const rows = list.map((x, i) => ({ x, i })).sort((a, b) => a.x.by.length - b.x.by.length);  // 덜 말한 것부터
   const kept = !t.demo && keepRecalled(t), common = one.by.length >= COMMON && search(one.word);
   P.innerHTML = `<p class="at">${wordsSource()}</p>
-  <ul class="alts">${rows.map(({ x, i }) => `<li${i === pick ? ' class="on"' : ""}><button type="button" class="alt" aria-pressed="${i === pick}"><span class="nm">${esc(x.word)}</span>${bars(x)}<span class="kept">${x.q ? `<span>${x.q.of} 것</span>` : ""}<span>${saidNote(x)}</span></span></button>${i === pick ? doBar(g, common ? `<button class="more" id="less" type="button">덜 뻔한 걸로 바꾸기</button>` : "") : ""}</li>`).join("")}</ul>
+  <ul class="alts">${rows.map(({ x, i }) => `<li${i === pick ? ' class="on"' : ""}><button type="button" class="alt" aria-pressed="${i === pick}"><span class="nm">${esc(x.word)}</span>${bars(x)}<span class="kept">${x.q ? `<span>${x.q.of} 것</span>` : ""}<span>${saidNote(x)}</span></span></button>${sourceOf(x)}${i === pick ? doBar(g, common ? `<button class="more" id="less" type="button">덜 뻔한 걸로 바꾸기</button>` : "") : ""}</li>`).join("")}</ul>
   ${kept ? `<p class="src">적은 것은 처음 화면에 남겨 뒀어요. 다음 선물 때 다시 볼 수 있어요.</p>` : ""}
   <button class="more" id="redo" type="button">${t.demo ? "내 선물 찾기" : "처음부터 다시 떠올리기"}</button>`;
   bindDo(g, [], { to: t.to, say: one.q && one.q.say, own: true, none: !one.by.length });

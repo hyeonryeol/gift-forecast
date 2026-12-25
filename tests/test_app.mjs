@@ -16,7 +16,7 @@ const question = (slug, topic, gifts) => ({
 });
 const DATA = {
   week: "2026-12-20", words: {},
-  asked: { weeks: 6, from: "2026-11-15", answers: 648, questions: 18, known: [["홍삼", 73, 63], ["안마의자", 21, 31], ["지갑", 22, 47]], everyday: [["슬리퍼", 3, 34], ["돋보기", 0, 0], ["장화", 0, 0]] },
+  asked: { weeks: 6, from: "2026-11-15", answers: 648, questions: 18, known: [["핸드크림", 42, 63, [[0, 63], [1, 6]]], ["텀블러", 6, 15, [[6, 7], [5, 8]]], ["만년필", 27, 63, [[11, 63]]]], everyday: [["손톱깎이", 0, 0, []], ["슬리퍼", 3, 34, [[8, 2], [1, 32]]], ["돋보기", 0, 0, []]] },
   questions: [
     question("beauty-bath-best-hand-cream", "핸드크림", [gift("록시땅", 6), gift("조말론", 4)]),
     question("beauty-best-general-4", "부모님 화장품", [gift("로시땅", 1, ["록시땅"])]),
@@ -257,7 +257,8 @@ test("선물 날 알림은 두 주 앞이고, 두 주가 안 남았으면 내일
 });
 
 /* ---- AI는 모르는 선물: 흔들어서 떠올리고, 그중에서 고르고, 모르는 사람이면 무난한 것 ---- */
-const SAID = { said: { 63: "홍삼 홍삼을 세트", 5: "양말 양말과", 2: "장갑이 가죽 가방 아가방은 모자장수", 1: "차 차세트 차이 의자에" } };
+// 「질문 번호:AI 비트」마다 그 말들. 0은 핸드크림, 8은 부모님 건강, 12는 부모님 선물 질문
+const SAID = { said: { "0:1,1:1,8:63,12:7": "홍삼 홍삼을 세트", "2:4,12:1": "양말 양말과", "12:2": "장갑이 가죽 가방 아가방은 모자장수", "6:1": "차 차세트 차이 의자에" } };
 const knowing = (o = {}) => { const a = app(o); a.run("useWords(V)", SAID); return a };
 const hashOf = link => link.slice(link.indexOf("#"));
 const submit = (els, form, word) => { els.word.value = word; els[form].onsubmit({ preventDefault() {} }) };
@@ -347,6 +348,29 @@ test("떠올린 것 중에서 AI가 한 번도 안 말한 것을 고른다", () 
   assert.equal(run("recalled().length"), 1);
   assert.match(run("recalledSection()"), /엄마[^]*홍삼, 양말, 돋보기/);
 });
+test("적은 물건마다 그 말이 나온 GenRank.com 질문이 붙는다", () => {
+  const { run, els } = knowing({ hash: hashOf(run0("resultHref(V)", { to: "", said: ["홍삼", "양말", "손톱깎이"], q: [] })) });
+  run("route()");
+  const rows = els.panel.innerHTML.split("<li").join("\n<li").split(/(?=<li(?: class="on")?><button)/).slice(1), links = row => [...row.matchAll(/ko-kr\/q\/([^"]+)"[^>]*>[^<]+<\/a>( AI \d곳)?/g)].map(m => m[1] + (m[2] || ""));
+  assert.equal(rows.length, 3);
+  assert.equal(links(rows[0]).length, DATA.questions.length);  // 한 번도 안 나온 물건은 찾아본 질문 모두
+  assert.match(rows[0], /질문 13개를 찾아봤지만 없었어요/);
+  assert.deepEqual(links(rows[1]), ["chocolates-gifting-ko AI 1곳", "products-best-general-2 AI 1곳"]);
+  assert.deepEqual(links(rows[2]), ["health-best-general-4 AI 6곳", "products-best-general-2 AI 3곳", "beauty-bath-best-hand-cream AI 1곳"]);  // 많이 말한 질문부터 셋
+  assert.match(rows[2], /그 밖에 질문 1개/);
+  // 다른 표기로 말한 브랜드는 그 선물이 나온 질문으로 간다
+  assert.deepEqual(JSON.parse(run("JSON.stringify(saidBy('디올').from.map(f => [f.q.topic, f.n]))")), [["실크 스카프", 4], ["주얼리", 1], ["부모님 선물", 1]]);
+});
+test("목록의 줄마다 출처가 붙는다", () => {
+  const { run, els } = knowing();
+  run("route()");
+  const list = html => [...html.matchAll(/<ul class="week sourced">([^]*?)<\/ul>/g)].flatMap(m => m[1].split("<li>").slice(1));
+  assert.ok(list(els.panel.innerHTML).length > 10);
+  for (const row of list(els.panel.innerHTML)) assert.match(row, /class="origin"/);
+  run("go({ view: 'topic', topic: DATA.questions[0] })");
+  assert.equal(list(els.panel.innerHTML).length, 2);
+  for (const row of list(els.panel.innerHTML)) assert.match(row, /class="origin" href="https:\/\/www\.genrank\.com\/ko-kr\/e\/x"/);
+});
 test("모두 AI도 말한 것이면 가장 적게 말한 것을 고르고 그렇게 적는다", () => {
   const { run, els } = knowing({ hash: hashOf(run0("resultHref(V)", { to: "", said: ["홍삼", "장갑", "양말"], q: [] })) });
   run("route()");
@@ -396,8 +420,9 @@ test("떠올려서 고른 선물을 싸서 보내면 받는 사람이 맞힌다"
 test("처음 화면의 예시와 집에서 쓰는 물건은 데이터의 답 수 그대로", () => {
   const { run, els } = knowing();
   run("route()");
-  assert.match(els.panel.innerHTML, /엄마가 보고 좋다고 한 홍삼, 비싸다고 내려놓은 안마의자, 자꾸 빌려 쓰는 돋보기를 적었다면 돋보기가 나와요/);
-  assert.match(els.panel.innerHTML, /돋보기를 말한 AI는 없었어요[^]*답 648편 중 73편에 홍삼이 나와요[^]*물건 3가지도 찾아봤더니, 2가지는 한 번도/);
+  assert.match(els.panel.innerHTML, /김 대리가 거의 다 써 가는 핸드크림, 보고 좋다고 한 텀블러, 자꾸 빌려 쓰는 손톱깎이를 적으면 손톱깎이가 나와요/);
+  assert.match(els.panel.innerHTML, /손톱깎이를 말한 AI는 없었어요[^]*답 648편 중 42편에 핸드크림이 나와요[^]*물건 3가지도 찾아봤더니, 2가지는 한 번도/);
+  assert.match(els.panel.innerHTML, /href="[^"]*\/q\/health-best-general-4"[^>]*><b>슬리퍼<\/b>3편/);  // 가장 많이 나온 질문으로 간다
   run("$(V)", "whom").value = " 엄마 ";
   els.start.onsubmit({ preventDefault() {} });
   assert.equal(run("S.view + S.recall.to"), "recall엄마");
@@ -417,5 +442,9 @@ test("화면과 데이터가 같은 규칙으로 낱말을 찾는다", () => {
   assert.equal(JSON.parse(read("data/words.json")).week, run("DATA.week"));
   run("useWords(V)", JSON.parse(read("data/words.json")));
   // AI가 말한 물건은 미리 센 값과 어긋나지 않고, 한 번도 안 나온 물건은 낱말에서도 안 나온다
-  for (const [word, n, bits] of [...run("DATA.asked.known"), ...run("DATA.asked.everyday")]) assert.deepEqual([...run("saidBy(V).by", word)], n ? [...run("aisOf(V)", bits)] : [], word);
+  for (const [word, n, bits, at] of [...run("DATA.asked.known"), ...run("DATA.asked.everyday")]) {
+    assert.deepEqual([...run("saidBy(V).by", word)], n ? [...run("aisOf(V)", bits)] : [], word);
+    const from = run("saidBy(V).from.map(f => f.q.slug)", word);  // 출처로 걸리는 질문도 미리 센 것을 모두 담는다
+    for (const [q] of at) assert.ok(from.includes(run("DATA.questions[V].slug", q)), word);
+  }
 });

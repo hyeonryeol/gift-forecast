@@ -6,8 +6,9 @@ function here(e) {
   e.preventDefault();
   return true;
 }
-function weekList(list) {
-  return `<ul class="week">${list.map(x => `<li><a href="${esc(hrefOf({ view: "forecast", gift: x }))}" data-g="${esc(x.id)}"><span class="nm">${esc(x.name)}</span><span class="ch">${moved(x)}</span>${bars(x)}</a></li>`).join("")}</ul>`;
+// origin: 줄마다 붙일 출처. 질문이 섞인 목록이면 질문, 한 질문 안의 목록이면 그 선물의 GenRank.com 기록
+function weekList(list, origin = originRecord) {
+  return `<ul class="week sourced">${list.map(x => `<li><a href="${esc(hrefOf({ view: "forecast", gift: x }))}" data-g="${esc(x.id)}"><span class="nm">${esc(x.name)}</span><span class="ch">${moved(x)}</span>${bars(x)}</a>${origin(x)}</li>`).join("")}</ul>`;
 }
 // 지난주와 달라졌을 때만 적는다
 const moved = g => g.q.answered_before.length && g.by.length !== g.before.length ? !g.before.length ? "새로 나옴" : `${g.before.length}곳에서 ${g.by.length}곳` : "";
@@ -15,7 +16,7 @@ const moved = g => g.q.answered_before.length && g.by.length !== g.before.length
 function topicList() {
   return `<ul class="week sourced">${DATA.questions.map(q => {
     const g = GIFTS.filter(x => x.q === q).sort((a, b) => b.by.length - a.by.length)[0];
-    return `<li><a href="${esc(hrefOf({ view: "topic", topic: q }))}" data-t="${esc(q.slug)}"><span class="nm">${esc(q.topic)}</span><span class="ch">${esc(g.name)}</span>${bars(g)}</a><a class="origin" href="${GENRANK}/q/${esc(q.slug)}" target="_blank" rel="noopener" aria-label="GenRank.com 질문: ${esc(q.question)}">출처</a></li>`;
+    return `<li><a href="${esc(hrefOf({ view: "topic", topic: q }))}" data-t="${esc(q.slug)}"><span class="nm">${esc(q.topic)}</span><span class="ch">${esc(g.name)}</span>${bars(g)}</a>${originLink(q)}</li>`;
   }).join("")}</ul>`;
 }
 // 처음 화면에 예로 들, 이번 주에 가장 빨리 들키면서 바꿀 선물이 셋 이상 있는 것
@@ -89,14 +90,15 @@ function render() {
     P.innerHTML = `${recalledSection()}${savedSection(today)}${exampleSection()}
     <section><h2>사려던 선물이 있으면 넣어 보세요</h2><p>흔들면 AI 6곳이 뭐가 들었는지 맞혀 봐요. 다 맞히면 뻔한 선물이에요. <a href="${esc(hrefOf({ view: "forecast", gift: ex }))}" data-g="${esc(ex.id)}">${esc(ex.name)}</a>${josa(ex.name, "은", "는").slice(ex.name.length)} ${ex.by.length}곳이 다 맞혔어요.</p>${searchForm("")}</section>
     ${neverSection()}
-    <section><h2>${esc(ex.name)} 대신 이건 어때요?</h2><p>AI 1~2곳만 말했지만, ${esc(josa(ex.name, "을", "를"))} 고르는 이유를 하나 이상 똑같이 가진 선물이에요.</p>${altList(swap, 0)}</section>
+    <section><h2>${esc(ex.name)} 대신 이건 어때요?</h2><p>AI 1~2곳만 말했지만, ${esc(josa(ex.name, "을", "를"))} 고르는 이유를 하나 이상 똑같이 가진 선물이에요.</p>${altList(swap, 0)}${at(ex.q, ex)}</section>
     ${comingSection(today)}
     ${orderSection()}
     <section><h2>분야마다 제일 뻔한 선물</h2><p class="src top">${week}</p>${topicList()}</section>
     ${foundSection()}
-    ${rose.length ? `<section><h2>지난주보다 뻔해진 선물</h2><p class="src top">${week}</p>${weekList(rose)}</section>` : ""}${src(DATA.questions)}`;
+    ${rose.length ? `<section><h2>지난주보다 뻔해진 선물</h2><p class="src top">${week}</p>${weekList(rose, x => originLink(x.q))}</section>` : ""}${src(DATA.questions)}`;
     bindStart(); bindSearch(); bindRecalled(P); bindTopics(P); bindList(P); bindSaved(P); bindComing(P, today); bindDo(swap[0].a, swap[0].kept);
     P.querySelectorAll(".alt").forEach((b, i) => b.onclick = () => go({ view: "alts", gift: ex, keep: new Set(own), pick: i }));
+    P.querySelectorAll("[data-asked]").forEach(b => b.onclick = () => { const d = P.querySelector(".sample details"); d.open = !d.open });
     P.querySelectorAll("[data-sample]").forEach(b => b.onclick = e => here(e) && go({ view: "result", result: sampleResult(), choose: null }));
     return;
   }
@@ -190,7 +192,7 @@ function render() {
 
 // 안 뻔한 선물 목록. 고른 줄만 펼쳐서 근거 문장과 할 일을 보여 준다
 const IMAGE = `<button class="more" id="cardb" type="button">이미지로 보내기</button>`;
-const proof = ({ a, kept }) => { const h = a.reasons[kept[0]][0], n = placeOf(a, h.ai); return `<p class="q">${esc(AI_NAME[h.ai] || "")}${n ? `, ${nth(n)} 말한 선물.` : ""} “${esc(h.quote)}”</p>` };
+const proof = ({ a, kept }) => { const h = a.reasons[kept[0]][0], n = placeOf(a, h.ai); return `<p class="q">${esc(AI_NAME[h.ai] || "")}${n ? `, ${nth(n)} 말한 선물.` : ""} “${esc(h.quote)}” <a href="${GENRANK}/q/${esc(a.q.slug)}" target="_blank" rel="noopener" aria-label="GenRank.com 질문: ${esc(a.q.question)}">출처</a></p>` };
 function altList(list, pick, { topic, links = "" } = {}) {
   return `<ul class="alts">${list.map((x, i) => `<li${i === pick ? ' class="on"' : ""}><button type="button" class="alt"${pick === null ? "" : ` aria-pressed="${i === pick}"`}><span class="nm">${esc(x.a.name)}${topic ? `<small>${esc(x.a.q.topic)}${x.top ? `, ${esc(x.top.name)} 말고` : ""}</small>` : ""}</span>${bars(x.a)}${swatches(x.kept)}</button>${proof(x)}${i === pick ? doBar(x.a, links) : ""}</li>`).join("")}</ul>`;
 }

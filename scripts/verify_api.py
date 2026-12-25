@@ -8,6 +8,10 @@
 3. 인용문이 그 AI의 실제 답변에 그대로 있는지
 4. 지난주 숫자도 지난주 답변 글과 맞는지
 5. 「인기 있다」「겹치는지 보라」고 말한 문장이 그 AI의 실제 답변에 그대로 있는지
+6. 물건마다 적은 답 수와 출처 질문이 여섯 주 답변 글과 맞는지
+
+숫자나 인용이 틀린 것(FATAL)이 하나라도 있으면 실패로 끝난다. 나머지는 GenRank가 놓친 이름처럼 사람이 읽고 판단할 것이다.
+--show=0 을 붙이면 답변 글을 화면에 적지 않는다 (누구나 볼 수 있는 자동 갱신 기록에서 쓴다).
 """
 import json
 import re
@@ -167,10 +171,26 @@ for q in DATA["questions"]:
             if flat(h["quote"].strip("…")) not in raw.get(h["ai"], ""):
                 problems.append(f"[말한 문장이 답변에 없음] {q['topic']} / {kind} / {h['ai']}: {h['quote'][:50]}")
 
+# 6. 계산 코드(낱말로 나눠 찾기)와 따로, 링크만 지운 글에서 그 이름을 그대로 찾는다
+LINK = re.compile(r"\]\([^)]*\)|https?://\S+")
+bits = {m: 1 << i for i, m in enumerate(DATA["models"])}
+six = [now, *(genrank.question_results(slugs, week=w) for w in weeks_before(DATA["week"], DATA["asked"]["weeks"] - 1))]
+things = 0
+for word, count, _, at in DATA["asked"]["known"] + DATA["asked"]["everyday"]:
+    things += 1
+    hits = [(DATA["questions"][n]["slug"], r["model_id"]) for items in six for n, q in enumerate(DATA["questions"])
+            for r in items[q["slug"]]["responses"] if r.get("status") == "ok" and r["model_id"] in bits and word in LINK.sub(" ", r.get("response_text") or "")]
+    linked = {(DATA["questions"][n]["slug"], m) for n, b in at for m in bits if b & bits[m]}
+    if not count and hits:
+        problems.append(f"[0편이라고 했는데 글에 있음] {word}: {sorted(set(hits))}")
+    if set(hits) - linked:
+        problems.append(f"[출처 질문에서 빠짐] {word}: {sorted(set(hits) - linked)}")
+
 print(f"2. 선물 {checked}개의 이번 주 추천 AI를 답변 글과 대조")
 print(f"3. 인용 {quotes}개를 답변 원문과 대조")
 print(f"4. 선물 {before_checked}개의 지난주 추천 AI를 지난주 답변 글과 대조")
 print(f"5. 인기·겹침을 말한 문장 {said}개를 답변 원문과 대조")
+print(f"6. 물건 {things}개의 답 수와 출처 질문을 여섯 주 답변 글과 대조")
 kinds = {}
 for p in problems:
     kinds.setdefault(p.split("]")[0] + "]", []).append(p)
@@ -179,3 +199,7 @@ for kind, items in kinds.items():
     print(f"\n{kind} {len(items)}건")
     for p in items[:int(next((a.split("=")[1] for a in sys.argv if a.startswith("--show=")), 40))]:
         print("  " + p.split("] ", 1)[1])
+FATAL = ("[주 다름]", "[답변 다름]", "[지난주 주 다름]", "[답한 AI 다름]", "[인용이 답변에 없음]", "[말한 문장이 답변에 없음]", "[0편이라고 했는데 글에 있음]")
+bad = [k for k in kinds if k in FATAL]
+if bad:
+    sys.exit(f"\n틀린 것이 있어요: {', '.join(bad)}")

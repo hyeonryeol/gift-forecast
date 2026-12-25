@@ -16,7 +16,7 @@ i{font-style:normal}
 .bar{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 20px;font-weight:600}
 .back{min-height:44px;color:var(--ink-2);font-weight:400}
 .say{padding:10px 20px 18px}
-.say h1{margin:0 0 8px;font-size:clamp(46px,14vw,64px);font-weight:700;line-height:1.08;letter-spacing:-.045em;overflow-wrap:anywhere}
+.say h1{margin:0 0 8px;font-size:clamp(46px,14vw,64px);font-weight:700;line-height:1.08;letter-spacing:-.045em;overflow-wrap:anywhere;text-wrap:balance}
 .home .say h1,.say h1.long{font-size:clamp(32px,9.4vw,44px);line-height:1.18}
 .say p{margin:0;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
 
@@ -104,7 +104,7 @@ summary{min-height:44px;padding:10px 0;cursor:pointer}
 
 /* 줄 끝의 출처: 그 숫자가 나온 GenRank.com 질문 */
 .sourced li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px}
-.week a.origin{display:grid;grid-template-columns:auto;padding:0 0 0 12px;font-size:13px;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
+.week .origin{display:grid;grid-template-columns:auto;align-items:center;min-height:50px;padding:0 0 0 12px;font-size:13px;color:var(--ink-2);text-decoration:underline;text-underline-offset:4px}
 .src.top{margin:0 0 10px}
 
 /* 말한 자리마다 똑같이 말한 다른 AI 수. 칸 다섯이 나머지 AI 다섯 곳 */
@@ -170,16 +170,23 @@ summary{min-height:44px;padding:10px 0;cursor:pointer}
 .real li{padding:9px 0;border-top:1px solid var(--line)}
 .real a{font-weight:600}
 .real small{display:block;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.alts .from{margin:0 0 10px}
+.alts .from li{border:0}
+.panel>p+.from{margin-top:-6px}
 .from li{padding:5px 0}
 .from ul ul{padding-left:14px}
 .from p{margin:10px 0 4px}
 
 /* 집에서 흔히 쓰는 물건을 AI가 말한 답 수 */
-.never ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));column-gap:24px;margin:14px 0 12px}
-.never li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-weight:600}
-.never li.on{color:var(--ink-2);font-weight:400}
-.never b{font-weight:inherit}
+.things{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));column-gap:24px;margin:14px 0 12px}
+.things li{border-top:1px solid var(--line);font-weight:600}
+.things li:not(.on),.things a{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.things .on{color:var(--ink-2);font-weight:400}
+.things a{text-decoration:none}
+.things a b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.things b{font-weight:inherit}
 .never .src,.sample .src{margin:10px 0 0}
+.never .from,.sample .from{margin-top:0}
 
 /* 적어 둔 선물, 준 선물, 다가오는 선물 날 */
 .who{font-weight:600;overflow-wrap:anywhere}

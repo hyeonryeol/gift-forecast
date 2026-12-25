@@ -1,12 +1,12 @@
 # 그거 말고
 
-**엄마 선물을 사야 하는데 뭘 좋아하는지 몰라서 AI한테 물어보던 사람이, 엄마를 떠올려서 AI가 한 번도 안 말한 선물을 고르는 웹앱.**
+**금요일에 퇴사하는 김 대리 선물을 맡았는데 뭘 살지 몰라 AI한테 물어보려던 사람이, 김 대리를 떠올려서 AI가 한 번도 안 말한 선물을 고르는 웹앱.**
 
-**써 보기: https://hyeonryeol.github.io/gift-forecast/** (「엄마」라고 넣고 흔들기를 누르면 된다. 혼자서 끝까지 할 수 있다)
+**써 보기: https://hyeonryeol.github.io/gift-forecast/** (「김 대리」라고 넣고 흔들기를 누르면 된다. 혼자서 끝까지 할 수 있다)
 
-휴대폰을 흔들면 보자기에서 질문이 나온다. 「엄마가 비싸다고 내려놓은 건?」, 「엄마가 거의 다 써 가는 건?」 떠오르는 물건을 세 번 적으면 GenRank.com의 AI 답 648편과 견줘서, AI한테 물어선 안 나올 선물을 골라 준다. 잘 모르는 사람이라 떠오르는 게 없으면, 무난하면서 남들과 덜 겹치는 선물을 보여 준다.
+휴대폰을 흔들면 보자기에서 질문이 나온다. 「김 대리가 자꾸 빌려 쓰는 건?」, 「김 대리가 거의 다 써 가는 건?」 떠오르는 물건을 세 번 적으면 GenRank.com의 AI 답 648편과 견줘서, AI한테 물어선 안 나올 선물을 골라 준다. 핸드크림은 AI 6곳이 모두 말했지만, 김 대리가 늘 빌려 가던 손톱깎이는 한 번도 나오지 않는다. 잘 모르는 사람이라 떠오르는 게 없으면, 무난하면서 남들과 덜 겹치는 선물을 보여 준다.
 
-![홍삼은 AI 6곳이 말했고 안마의자는 5곳이 말했고 돋보기는 한 곳도 말하지 않았다](og/home.png)
+![핸드크림은 AI 6곳이 말했고 텀블러는 4곳이 말했고 손톱깎이는 한 곳도 말하지 않았다](og/home.png)
 
 [GenRank.com](https://www.genrank.com/ko-kr) 개발·영상 공모전 2027 개발 트랙 출품작. 데이터 출처: GenRank.com
 
@@ -17,7 +17,7 @@
 1. 받는 사람을 넣고 휴대폰을 흔든다(보자기나 단추를 눌러도 된다). 질문이 하나 나온다. 다시 흔들면 다른 질문이 나온다. 받는 사람에게는 아무것도 가지 않는다.
 2. 떠오르는 물건을 적는다. 질문은 취향이나 성격을 묻지 않는다. 낡은 것, 다 써 가는 것, 비싸다고 내려놓은 것처럼 물건 하나가 떠오르고, 그 답을 그대로 선물해도 말이 되는 것만 묻는다. 「아무거나」라고 적으면 물건 이름으로 다시 묻는다.
 3. 「모르겠어요」를 누르면 그다음부터 「책상이나 가방에서 본 건?」, 「볼 때마다 마시는 건?」처럼 한두 번만 봤어도 답할 수 있는 질문이 나온다.
-4. 세 번 적으면 물건마다 AI 6곳 중 몇 곳이 말한 선물인지 나온다. AI가 한 번도 안 말한 것을 먼저 권한다. 카카오톡 선물하기에서 바로 찾거나, 사는 날을 휴대폰 달력에 넣는다.
+4. 세 번 적으면 물건마다 AI 6곳 중 몇 곳이 말한 선물인지, 어느 GenRank.com 질문에서 나온 말인지 링크와 함께 나온다. AI가 한 번도 안 말한 것을 먼저 권한다. 카카오톡 선물하기에서 바로 찾거나, 사는 날을 휴대폰 달력에 넣는다.
 5. 정한 선물을 보자기에 싸서 링크로 보내면, 받는 사람이 흔들어 보고 뭐가 들었는지 맞힌다. 이미 정한 선물이라 틀려도 바뀌지 않는다. 다른 후보로 적었던 물건은 링크에 들어가지 않는다.
 
 **잘 모르는 사람한테 줄 때**
@@ -37,14 +37,16 @@
 | 기능 | 화면 | 코드 |
 |---|---|---|
 | 흔들어서 떠올리기 (휴대폰 움직임 감지) | [질문 화면](https://hyeonryeol.github.io/gift-forecast/recall/) | [js/recall.js](js/recall.js)의 `QUESTIONS`, [js/shake.js](js/shake.js) |
-| 떠올린 것에서 AI가 안 말한 선물 고르기 | [홍삼, 안마의자, 돋보기를 적었을 때](https://hyeonryeol.github.io/gift-forecast/result/) | [js/recall.js](js/recall.js)의 `saidBy`, [pipeline/words.py](pipeline/words.py) |
+| 떠올린 것에서 AI가 안 말한 선물 고르기 | [핸드크림, 텀블러, 손톱깎이를 적었을 때](https://hyeonryeol.github.io/gift-forecast/result/) | [js/recall.js](js/recall.js)의 `saidBy`, [pipeline/words.py](pipeline/words.py) |
+| 물건마다 그 말이 나온 GenRank.com 질문 링크 | [같은 화면](https://hyeonryeol.github.io/gift-forecast/result/)의 물건 이름 아래 | [js/recall.js](js/recall.js)의 `sourceOf`, [js/findings.js](js/findings.js) |
+| 새 주가 나오면 저절로 다시 받기 | | [.github/workflows/refresh.yml](.github/workflows/refresh.yml), [pipeline/refresh.py](pipeline/refresh.py) |
 | 잘 모르는 사람에게 줄 무난한 선물 | [모르는 사람 화면](https://hyeonryeol.github.io/gift-forecast/stranger/) | [js/recall.js](js/recall.js)의 `safeGifts` |
 | 흔들면 AI 6곳이 맞혀 보기 | [록시땅](https://hyeonryeol.github.io/gift-forecast/beauty-bath-best-hand-cream/록시땅/) | [js/shake.js](js/shake.js) |
 | 이유를 지키고 덜 뻔한 선물로 바꾸기 | [처음 화면](https://hyeonryeol.github.io/gift-forecast/)의 「설화수 대신 이건 어때요?」 | [js/gifts.js](js/gifts.js)의 `alternatives` |
 | 카카오톡 선물하기에서 찾기 | 덜 뻔한 선물마다 있는 단추 | [js/buy.js](js/buy.js) |
 | 사는 날과 선물 날 알림을 달력에 넣기 | [처음 화면](https://hyeonryeol.github.io/gift-forecast/)의 「다가오는 선물 날」 | [js/calendar.js](js/calendar.js) |
 | 적어 둔 선물과 준 선물 | 「줄 날 정하기」를 하면 처음 화면에 생김 | [js/calendar.js](js/calendar.js)의 `savedSection` |
-| 보자기에 싸서 보내고, 받는 사람이 흔들어서 맞히기 | [받는 사람 화면 보기](https://hyeonryeol.github.io/gift-forecast/gift/#w=eyJxIjoiIiwibiI6IuuPi-uztOq4sCIsInRvIjoi7JeE66eIIiwic2F5Ijoi7J6Q6r64IOu5jOugpCDsk7DripQg6rKDIOqwmeyVhOyEnCDqs6jrnpDslrTsmpQuIiwiayI6W10sIm8iOjEsIngiOjF9) | [js/wrap.js](js/wrap.js) |
+| 보자기에 싸서 보내고, 받는 사람이 흔들어서 맞히기 | [받는 사람 화면 보기](https://hyeonryeol.github.io/gift-forecast/gift/#w=eyJxIjoiIiwibiI6IuyGkO2Gseq5juydtCIsInRvIjoi6rmAIOuMgOumrCIsInNheSI6IuydtOygnCDslYgg67mM66CkIOqwgOuPhCDrj7zsmpQuIOq3uOuPmeyViCDqs6Drp4jsm6DslrTsmpQuIiwiayI6W10sIm8iOjEsIngiOjF9) | [js/wrap.js](js/wrap.js) |
 | 맨 먼저 말한 선물과 맨 끝에 말한 선물 | [처음 화면](https://hyeonryeol.github.io/gift-forecast/)의 막대 여섯 줄 | [js/findings.js](js/findings.js), [pipeline/order.py](pipeline/order.py) |
 | 이미지로 보내기 | 덜 뻔한 선물을 고른 화면 | [js/card.js](js/card.js) |
 | 분야마다 따로 열리는 페이지 | [핸드크림](https://hyeonryeol.github.io/gift-forecast/beauty-bath-best-hand-cream/), [위스키](https://hyeonryeol.github.io/gift-forecast/food-spirits-best-gift/), [부모님 선물](https://hyeonryeol.github.io/gift-forecast/products-best-general-2/) | [scripts/build_site.mjs](scripts/build_site.mjs) |
@@ -73,7 +75,7 @@ http://localhost:5194 를 연다. 테스트는 `python -m unittest discover -s t
 | `GET /api/v2/questions/{slug}/results?week=…` | 지난 다섯 주 답변. 이번 주와 합친 648편에서 떠올린 물건을 찾는다. 「지난주보다 2곳 늘었어요」, 「최근 6주 내내 AI 5곳 이상이 말한 선물이에요」, 말한 순서 4주 치 |
 | `GET /api/v2/entities/{id}` | 브랜드의 다른 표기. 「로시땅」과 「록시땅」을 하나로 묶는다 |
 
-화면의 숫자 옆에는 그 숫자가 나온 GenRank.com 질문 페이지와 브랜드 페이지 링크, 측정 주가 붙는다.
+화면에 숫자가 나오는 곳마다 그 숫자가 나온 GenRank.com 페이지 링크와 측정 주가 붙는다. 떠올린 물건에는 그 말이 나온 질문을 AI 수와 함께 적고, 한 번도 안 나온 물건에는 찾아본 질문 18개를 모두 붙인다. 선물 목록은 줄마다 「출처」를 눌러 그 질문이나 브랜드 페이지로 간다.
 
 ## 휴대폰 화면
 
@@ -92,7 +94,7 @@ http://localhost:5194 를 연다. 테스트는 `python -m unittest discover -s t
 
 ## 이번 주 데이터에서 찾은 것 (2026년 12월 20일 주)
 
-**선물을 물었을 때 돋보기를 말한 AI는 없었다.** 11월 15일 주부터 6주, 선물 질문 18개에 AI 6곳이 한 답 648편 중 73편에 홍삼이 나온다. 집에서 흔히 쓰는 물건 20가지도 찾아봤더니 돋보기, 손톱깎이, 보온병, 양산, 장화, 냄비, 프라이팬, 효자손 8가지는 한 번도 나오지 않았다. 양말은 3편, 장갑은 1편이다. 집에서 매일 쓰는 물건은 AI한테 물어선 잘 안 나온다. 스무 가지는 직접 고른 목록이고, 앞치마는 「에이프런」, 전기장판은 「온열매트」처럼 다른 이름도 함께 셌다.
+**선물을 물었을 때 손톱깎이를 말한 AI는 없었다.** 11월 15일 주부터 6주, 선물 질문 18개에 AI 6곳이 한 답 648편 중 42편에 핸드크림이 나온다. 집에서 흔히 쓰는 물건 20가지도 찾아봤더니 손톱깎이, 돋보기, 보온병, 양산, 장화, 냄비, 프라이팬, 효자손 8가지는 한 번도 나오지 않았다. 양말은 3편, 장갑은 1편이다. 집에서 매일 쓰는 물건은 AI한테 물어선 잘 안 나온다. 스무 가지는 직접 고른 목록이고, 앞치마는 「에이프런」, 전기장판은 「온열매트」처럼 다른 이름도 함께 셌다.
 
 **AI한테 선물을 물어봤다면 맨 위 말고 맨 끝을 보는 게 낫다.** AI가 맨 먼저 말한 선물은 나머지 AI 5곳 중 평균 2.4곳도 똑같이 말했고, 맨 끝에 말한 선물은 0.9곳만 말했다. 11월 29일 주부터 4주, 선물 질문 18개에 AI 6곳이 한 답 432편에서 센 값이고, 네 주 모두 맨 먼저 말한 선물이 더 겹쳤다. 이번 주 부모님 선물 질문에서는 AI 6곳이 모두 정관장부터, 부모님 화장품 질문에서는 모두 설화수부터 말했다. 맨 끝은 선물을 셋 이상 말한 답 388편에서만 셌다.
 
@@ -107,10 +109,17 @@ http://localhost:5194 를 연다. 테스트는 `python -m unittest discover -s t
 
 ## 새 주 데이터로 바꾸기
 
-GenRank.com은 일주일에 한 번 다시 잰다. 새 주가 나오면 아래를 차례로 돌린다. 키는 환경변수로만 읽는다.
+GenRank.com은 일요일에 다시 잰다. [새 주 갱신](.github/workflows/refresh.yml)이 월요일부터 수요일까지 아침마다 돌면서 저절로 바꾼다.
+
+1. 최신 주를 한 번 받아 본다. 이미 가진 주이거나 아직 덜 잰 주면 거기서 끝난다.
+2. 새 주면 지난 다섯 주와 브랜드 정보까지 받아 `data/`의 두 파일을 다시 계산한다.
+3. `scripts/verify_api.py`가 숫자와 인용문을 답변 원문과 대조하고, 테스트가 돈다. 하나라도 틀리면 멈추고 사이트에는 지난주 데이터가 그대로 남는다.
+4. 공유 그림을 다시 그려 저장소에 올리고 배포한다. 답변 원문은 실행이 끝나면 지워진다.
+
+키는 저장소 비밀 값 `GENRANK_API_KEY`에만 있다. 손으로 할 때는 아래를 차례로 돌린다. 키는 환경변수로만 읽는다.
 
 ```sh
-GENRANK_API_KEY=... python -m pipeline.build --new   # 최신 주를 받아 data/의 두 파일 계산
+GENRANK_API_KEY=... python -m pipeline.refresh       # 새 주가 나왔을 때만 data/의 두 파일을 다시 계산
 python scripts/verify_api.py --cached                # 숫자와 인용문을 답변 원문과 대조
 node scripts/build_site.mjs
 python -m pipeline.said                              # 겹침을 말했을 만한 문장을 모두 뽑아 직접 읽기
@@ -119,7 +128,7 @@ node scripts/build_site.mjs                          # 그림을 넣어 다시 �
 node scripts/check_screens.mjs                       # 화면 재기, docs/screens.png
 ```
 
-한 번 받은 응답은 `cache/raw/`에 저장해 같은 요청을 다시 보내지 않는다. `--new`를 붙이면 최신 주만 새로 받는다.
+한 번 받은 응답은 `cache/raw/`에 저장해 같은 요청을 다시 보내지 않는다. 이 README의 숫자는 적힌 주의 것이고, 화면의 숫자는 매주 바뀐다.
 
 ## 만든 방법
 
@@ -129,15 +138,16 @@ pipeline/group.py    표기가 다른 같은 물건을 묶는다
 pipeline/mention.py  답변 글에서 선물 이름을 다시 찾아 빠진 추천을 채운다
 pipeline/reasons.py  답변 문장에서 추천한 이유 10가지를 규칙으로 뽑는다
 pipeline/order.py    답에서 선물을 말한 순서를 뽑고, 자리마다 얼마나 겹치는지 센다
-pipeline/words.py    답에 나온 낱말마다 그 말을 쓴 AI를 적는다 (data/words.json)
+pipeline/words.py    답에 나온 낱말마다 어느 질문에서 어느 AI가 썼는지 적는다 (data/words.json)
 pipeline/said.py     인기 있다고 한 답, 겹칠 수 있다고 알려 준 답을 센다
 pipeline/kakao.json  카카오톡 선물하기 공식 발표에서 옮긴 값과 출처
 pipeline/build.py    위 결과를 data/gifts.json과 data/words.json으로 만든다
+pipeline/refresh.py  새 주가 다 나왔는지 보고, 나왔으면 위를 모두 다시 돌린다
 js/                  화면. data/의 두 파일만 읽는다 (파일마다 하는 일은 js/gifts.js 첫머리에)
 scripts/build_site.mjs  js/를 그대로 돌려 질문·선물마다 HTML을 미리 만든다
 ```
 
-- **떠올린 물건 찾기:** `data/words.json`은 답 648편에 나온 낱말마다 그 말을 쓴 AI를 적은 것이다. 「따뜻한 양말 두 켤레요」에서 「양말」을 뽑아 낱말의 앞머리와 끝(조사, 「세트」)을 맞춰 본다. 글자만 찾으면 「장화」가 「가장 화려한」에, 「이불」이 「무릎이 불편하신」에 걸린다. 「등산 양말」처럼 통째로는 없으면 「양말은 AI 2곳이 말함」이라고 어느 말로 찾았는지 적는다.
+- **떠올린 물건 찾기:** `data/words.json`은 답 648편에 나온 낱말마다 어느 질문에서 어느 AI가 썼는지 적은 것이다. 「따뜻한 양말 두 켤레요」에서 「양말」을 뽑아 낱말의 앞머리와 끝(조사, 「세트」)을 맞춰 본다. 글자만 찾으면 「장화」가 「가장 화려한」에, 「이불」이 「무릎이 불편하신」에, 「라면」이 「어른이라면」에 걸린다. 「등산 양말」처럼 통째로는 없으면 「양말은 AI 2곳이 말함」이라고 어느 말로 찾았는지 적는다.
 - **무난하면서 덜 겹치는 선물 고르기:** 분야 일곱 개(핸드크림, 초콜릿, 수건, 차, 와인, 전통주, 위스키)는 잘 모르는 사이에는 남는 물건보다 없어지는 것이 부담이 적다고 보고 사람이 골랐다. 분야마다 AI 1~2곳만 말했고 「무난함」 이유가 붙은 선물 하나를 뽑는데, 「무난하다」, 「호불호가 없다」고 바로 말한 것을 먼저 쓴다. 이번 주 차 선물세트에는 그런 선물이 없어서 여섯 개만 나온다.
 - **이름 묶기:** 묶지 않으면 AI 6곳이 추천한 록시땅이 1~2곳짜리로 보인다. 답변을 직접 읽고 센 다섯 선물과 맞는지 `scripts/check_counts.py`로 확인한다.
 - **이유 뽑기:** 어느 선물의 이유인지 헷갈리는 문장은 버린다. 틀린 이유를 붙이는 것보다 빠뜨리는 편이 낫다. 그래서 479개 중 이유가 붙은 선물은 172개다.

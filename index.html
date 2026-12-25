@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>그거 말고: 안 뻔한데 실용적인 선물</title>
-<meta name="description" content="빈 보자기를 보내면 받는 사람이 흔들어 보고 뭐가 들었는지 맞힙니다. 그 답에서 AI가 한 번도 안 말한 선물을 골라 줍니다.">
+<title>그거 말고: AI는 모르는 선물</title>
+<meta name="description" content="휴대폰을 흔들면 받는 사람에 대한 질문이 나옵니다. 세 번 답하면 그중 AI가 한 번도 안 말한 선물을 골라 줍니다. 잘 모르는 사람이면 무난하면서 덜 겹치는 선물을 보여 줍니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 <div id="app" class="home">
   <header class="sky">
     <div class="bar"><span>그거 말고</span><button class="back" id="back" type="button" hidden>처음으로</button></div>
-    <div class="say" aria-live="polite"><h1 id="verdict">빈 보자기를 보내 보세요</h1><p id="sentence">받는 사람이 흔들어 보고 뭐가 들었는지 맞혀요. 그중 AI가 한 번도 안 말한 걸 골라 드려요.</p></div>
+    <div class="say" aria-live="polite"><h1 id="verdict">AI는 모르는 선물</h1><p id="sentence">흔들면 받는 사람에 대한 질문이 나와요. 세 번 답하면, 그중 AI가 한 번도 안 말한 선물을 골라 드려요.</p></div>
     <div class="ask" id="ask"></div>
     <div class="scene" id="scene" role="group"></div>
   </header>
@@ -28,7 +28,7 @@
 <script src="js/buy.js"></script>
 <script src="js/calendar.js"></script>
 <script src="js/wrap.js"></script>
-<script src="js/ask.js"></script>
+<script src="js/recall.js"></script>
 <script src="js/card.js"></script>
 <script src="js/app.js"></script>
 </body>

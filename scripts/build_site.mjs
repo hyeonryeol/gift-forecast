@@ -1,5 +1,5 @@
 // 배포할 사이트(dist/)를 만든다: 처음 화면, 질문 18개, 선물마다 내용이 이미 들어 있는 HTML 한 장씩.
-// 링크로 주고받는 화면 셋(guess/ 맞히기, told/ 돌아온 답, gift/ 보자기에 싼 선물)도 만든다.
+// 잘 모르는 사람에게 줄 선물(stranger/), 그리고 검색에는 내놓지 않을 화면 셋(recall/ 떠올리기, result/ 고른 결과의 예시, gift/ 보자기에 싼 선물)도 만든다.
 //
 //   node scripts/build_site.mjs
 //
@@ -35,7 +35,7 @@ const context = vm.createContext({
   history: { pushState() {}, replaceState() {} },
   addEventListener() {}, scrollTo() {}, setTimeout: () => 0, clearTimeout() {},
   fetch: () => new Promise(() => {}),  // 데이터는 아래에서 직접 넣는다
-  URL, URLSearchParams, console,
+  URL, URLSearchParams, console, btoa, atob, TextEncoder, TextDecoder,
 });
 const run = code => vm.runInContext(code, context);
 const template = read("index.html"), SCRIPTS = [...template.matchAll(/<script src="(js\/[a-z]+\.js)">/g)].map(m => m[1]);
@@ -44,7 +44,8 @@ const lane = dataset => { const said = element(); return Object.assign(element()
 lanes = run("AIS.map(a => a[0])").map(ai => lane({ ai }));
 three = [0, 1, 2].map(n => lane({ n: String(n) }));
 context.INPUT = read("data/gifts.json");
-run("use(JSON.parse(INPUT))");
+context.INPUT_WORDS = read("data/words.json");
+run("use(JSON.parse(INPUT)); useWords(JSON.parse(INPUT_WORDS))");
 
 function render(state) {
   context.STATE = state;
@@ -107,7 +108,7 @@ const picture = (...names) => {  // 선물 그림이 없으면 그 질문 그림
   return SITE + encodeURI(`og/${file}.png`);
 };
 const questions = JSON.parse(context.INPUT).questions, urls = [];
-// hidden: 링크를 받은 사람만 여는 화면. 검색에 나오지 않게 하고 주소 목록에도 넣지 않는다
+// hidden: 앱 안에서만 여는 화면. 검색에 나오지 않게 하고 주소 목록에도 넣지 않는다
 const add = (dir, p, image, hidden = false) => {
   const url = SITE + encodeURI(dir);
   write(dir + "index.html", page(p, { url, root: "../".repeat(dir.split("/").length - 1) || "./", image, hidden }));
@@ -122,9 +123,10 @@ questions.forEach((q, qi) => {
     add(`${q.slug}/${slug}/`, p, picture(`${q.slug}--${slug}`, q.slug));
   });
 });
-add("guess/", render(() => ({ view: "box", box: { to: "", demo: false }, tries: [], heard: false, opened: false })), picture("guess"), true);
-add("told/", render(() => run(`({ view: "told", told: sampleTold(), choose: null })`)), picture("told", "home"), true);
-add("gift/", render(() => ({ view: "wrapped", wrap: { q: "", n: "선물", to: "", say: "", k: [] }, opened: false })), picture("gift", "guess"), true);
+add("stranger/", render(() => ({ view: "stranger", to: "" })), picture("stranger", "home"));
+add("recall/", render(() => run(`({ view: "recall", recall: newRecall() })`)), picture("home"), true);
+add("result/", render(() => run(`({ view: "result", result: sampleResult(), choose: null })`)), picture("home"), true);
+add("gift/", render(() => ({ view: "wrapped", wrap: { q: "", n: "선물", to: "", say: "", k: [], own: true }, opened: false, tries: [], heard: false })), picture("gift"), true);
 const week = JSON.parse(context.INPUT).week;
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${esc(u)}</loc><lastmod>${week}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);

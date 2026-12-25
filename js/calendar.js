@@ -23,14 +23,14 @@ const pageOf = g => new URL(g.link || hrefOf({ view: "forecast", gift: g }), loc
 function eventOf(g, day) {
   return {
     title: `${g.name} 사는 날`,
-    text: `${day.name ? `${day.name}, ` : ""}${shortDay(day.date)}에 ${day.who ? `${day.who}에게 ` : ""}줄 선물이에요.\n${g.link ? "맞힌 답 다시 보기" : "그사이 뻔해졌는지 보기"}: ${pageOf(g)}\n카카오톡 선물하기에서 찾기: ${kakao(g)}`,
+    text: `${day.name ? `${day.name}, ` : ""}${shortDay(day.date)}에 ${day.who ? `${day.who}에게 ` : ""}줄 선물이에요.\n${g.link ? "떠올린 것 다시 보기" : "그사이 뻔해졌는지 보기"}: ${pageOf(g)}\n카카오톡 선물하기에서 찾기: ${kakao(g)}`,
     start: `${compact(day.buy)}T090000`, end: `${compact(day.buy)}T093000`,
   };
 }
 // 선물 날 두 주 앞에 「그날 줄 선물 고르기」. 두 주가 안 남았으면 내일
 function remindOf(day, today) {
   const buy = compact(buyDay(today, day.date, 14));
-  return { title: `${day.name} 선물 고르기`, text: `${day.name}, ${shortDay(day.date)}\n뭐 받고 싶은지 빈 보자기로 물어보기: ${new URL(encodeURI(ROOT), location.href).href}`, start: `${buy}T090000`, end: `${buy}T093000` };
+  return { title: `${day.name} 선물 고르기`, text: `${day.name}, ${shortDay(day.date)}\n흔들어서 선물 떠올리기: ${new URL(encodeURI(ROOT), location.href).href}`, start: `${buy}T090000`, end: `${buy}T093000` };
 }
 const compact = text => text.replace(/-/g, "");
 // 달력 파일(RFC 5545). 한 줄은 75바이트까지라 긴 줄은 접는다
@@ -73,7 +73,7 @@ function saveGift(g, day) {
 }
 // 저장할 때와 지금의 추천 수를 견준 한 줄
 function since(item, now) {
-  if (item.link) return "직접 말해 준 선물이에요.";
+  if (item.link) return "떠올려서 고른 선물이에요.";
   if (!now) return "이번 주 AI 추천에선 빠졌어요.";
   if (item.week === DATA.week) return `AI ${now.by.length}곳 추천. ${shortDay(plus(DATA.week, 7))} 주에 다시 재요.`;
   const d = now.by.length - item.n;

@@ -52,7 +52,7 @@ function lanes(n) {
     c.querySelector(".try").innerHTML = `${esc(t.text)}${t.note ? `<small>${t.note}</small>` : ""}`;
   });
 }
-// 받는 사람이 맞힌 세 가지. AI도 말한 것은 어두워지고, AI가 안 말한 것만 밝게 남는다
+// 주는 사람이 떠올린 세 가지, 또는 받는 사람이 맞힌 세 가지. AI도 말한 것은 어두워지고, AI가 안 말한 것만 밝게 남는다
 function lanesOf(n) {
   document.querySelectorAll(".lane-guess").forEach(c => {
     const i = Number(c.dataset.n), x = (three || [])[i], known = !!x && !!x.by && i < n;
@@ -99,12 +99,13 @@ function shake() {
       title("흔드는 중");
       reveal = () => title(said);
     }
-    if (S.view === "told" && WORDS) {
+    if (S.view === "result" && WORDS) {
       const said = $("verdict").textContent;
-      title("답이 왔어요");
+      title("견주는 중");
       reveal = () => title(said);
     }
-    if (S.view === "box") reveal = heard;
+    if (S.view === "recall") reveal = draw;
+    if (S.view === "wrapped" && S.wrap.own) reveal = heard;
   }
   step();
 }
@@ -119,7 +120,14 @@ function step() {
 }
 const calm = () => typeof matchMedia !== "function" || matchMedia("(prefers-reduced-motion:reduce)").matches;
 // 화면이 바뀌면 한 번은 저절로 흔든다 (움직임을 줄인 기기에서는 결과만 보여 준다)
-function autoShake() { if (!calm()) { quietUntil = 0; shake() } }
+function autoShake() { if (!calm()) { quietUntil = 0; shake() } else if (S.view === "recall") draw() }
+// 저절로 흔들 화면인가. 받는 사람이 맞히는 화면은 직접 흔들 때까지 기다린다
+function greets() {
+  if (S.view === "wrapped") return !S.wrap.own;
+  if (S.view === "result") return !!WORDS;
+  if (S.view === "recall") return !S.recall.turns.length && !S.recall.q;
+  return ["forecast", "alts", "similar", "stranger"].includes(S.view);
+}
 
 /* ---- 휴대폰을 흔들면 보자기도 흔들린다 ---- */
 let lastJolt = 0, felt = false;  // felt: 움직임 값이 실제로 들어오는 기기인가
@@ -130,7 +138,7 @@ function onMotion(e) {
   if (force < 13 || Date.now() - lastJolt < 240 || $("dlg").open) return;
   lastJolt = Date.now();
   if (navigator.vibrate) navigator.vibrate(25);
-  shake();
+  S.view === "home" && DATA ? start() : shake();
 }
 addEventListener("devicemotion", onMotion);
 // 아이폰은 움직임을 읽어도 되는지 한 번 물어봐야 해서 단추를 따로 둔다
@@ -142,4 +150,4 @@ async function askMotion() {
   const b = $("motion");
   if (b) b.outerHTML = "<span>지금은 휴대폰 움직임을 쓸 수 없어요. 보자기를 눌러 주세요.</span>";
 }
-$("box").onclick = () => { quietUntil = 0; shake() };
+$("box").onclick = () => { if (S.view === "home" && DATA) return start(); quietUntil = 0; shake() };

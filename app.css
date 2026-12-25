@@ -31,7 +31,7 @@ i{font-style:normal}
 .hit .try{font-weight:700}
 .hit .try small{font-weight:400;color:#DCE6F0}
 .scene>.off{background:#fff;color:var(--ink-2)}
-/* 빈 보자기 화면에서는 AI 여섯 칸 대신 받는 사람이 맞힌 세 칸 */
+/* 떠올린 것과 맞힌 것은 AI 여섯 칸 대신 세 칸 */
 .scene>.lane-guess,.three .scene>:is(.lane,.lane-kakao){display:none}
 .three .scene>.lane-guess{display:block}
 .scene>.lane-guess+.lane-guess{border-left:1px solid #fff}
@@ -46,7 +46,7 @@ i{font-style:normal}
 #box:hover #gift{transform:rotate(-1.5deg)}
 .shaking #gift{animation:jolt .24s linear infinite}
 /* 다 흔들 때까지는 몇 곳이 맞혔는지 숨긴다 */
-.shaking:is(.forecast,.alts,.similar,.told) #sentence,.told.shaking .panel,.wrapped.shaking .panel>p:first-child{visibility:hidden}
+.shaking:is(.forecast,.alts,.similar,.result) #sentence,.result.shaking .panel,.wrapped.shaking .panel>p:first-child{visibility:hidden}
 .patch{transition:fill .5s}
 @keyframes jolt{0%{transform:rotate(0)}25%{transform:translateX(-7px) rotate(-7deg)}50%{transform:translateY(-5px) rotate(0)}75%{transform:translateX(7px) rotate(7deg)}100%{transform:rotate(0)}}
 /* 보자기 풀기: 매듭이 풀려 올라가고 천이 내려앉으면 상자가 보인다 */
@@ -54,7 +54,6 @@ i{font-style:normal}
 .cloak{transform-origin:100px 184px}
 .opened .knot{transform:translateY(-46px) scale(1.5,.4);opacity:0;animation:loosen .6s cubic-bezier(.4,0,.6,1)}
 .opened .cloak{transform:scale(1.45,.14);animation:settle .8s .35s cubic-bezier(.5,0,.2,1) backwards}
-.box.opened .inside{display:none}  /* 풀어 보면 비어 있다 */
 @keyframes loosen{from{transform:none;opacity:1}}
 @keyframes settle{from{transform:none}}
 
@@ -82,7 +81,9 @@ summary{min-height:44px;padding:10px 0;cursor:pointer}
 .plain:disabled{opacity:.45;cursor:not-allowed}
 .search .main{min-height:0}
 .panel .search{margin-top:14px}
-.box .panel .more{display:block}
+.recall .panel .more{display:block}
+.recall .say h1{font-size:clamp(29px,8.4vw,40px);line-height:1.22}
+.ask .wide{margin-top:0}
 .sent{font-size:15px}
 .sent:not(:empty){margin-top:10px}
 .ask>.more{padding-bottom:0;margin-bottom:-10px}

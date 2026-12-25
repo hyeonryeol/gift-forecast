@@ -135,7 +135,7 @@ def order_stats(weeks, details):
 
 def build(fresh=False):
     week, now, past, details = fetch(fresh)
-    # 받는 사람이 말한 물건을 AI도 말했는지 찾아볼 낱말 (이번 주까지 여섯 주)
+    # 주는 사람이 떠올린 물건을 AI도 말했는지 찾아볼 낱말 (이번 주까지 여섯 주)
     asked, words = collect([(week, now), *zip(weeks_before(week, len(past)), past)], list(MODEL_NAMES))
     data = {
         "week": week,

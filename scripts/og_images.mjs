@@ -1,4 +1,4 @@
-// 공유 그림(og/*.png)을 만든다: 처음 화면, 빈 보자기와 보자기에 싼 선물(카톡 미리보기), 질문 18개, 뻔한 선물마다 한 장. 새 주 데이터를 받으면 다시 돌린다.
+// 공유 그림(og/*.png)을 만든다: 처음 화면, 보자기에 싼 선물(카톡 미리보기), 질문 18개, 뻔한 선물마다 한 장. 새 주 데이터를 받으면 다시 돌린다.
 //
 //   node scripts/build_site.mjs && node scripts/og_images.mjs && node scripts/build_site.mjs
 //
@@ -44,11 +44,10 @@ try {
   const page = pages[0];
   const jobs = await page.run(`
     const triesOf = g => AIS.map(([ai]) => tryOf(g, ai)), names = ["첫\u00a0번째", "두\u00a0번째", "세\u00a0번째"], none = [], blank = n => Array(n).fill({ text: "?", note: "" });
-    const said = exampleTold().map(x => ({ text: x.word, note: saidNote(x), hit: x.by.length > 0 }));
+    const said = example3().map(x => ({ text: x.word, note: saidNote(x), hit: x.by.length > 0 }));
     const out = [
-      { file: "home", title: NAME, big: "빈 보자기를 보내 보세요", sub: "받는 사람이 흔들어 보고 맞힌 답에서, AI가 한 번도 안 말한 선물을 골라 드려요", reasons: none, on: none, tries: said, names },
-      { file: "guess", title: "보자기가 왔어요", big: "뭐 들었게요?", sub: "휴대폰을 흔들어 보고 세 번 안에 맞혀 보세요", reasons: none, on: none, tries: blank(3), names, plain: true },
-      { file: "gift", title: "보자기가 왔어요", big: "풀기 전에 흔들어 보세요", sub: "선물이 들어 있어요", reasons: ["무난함", "실용적", "정성"].filter(r => COLOR[r]), on: ORDER, tries: blank(6), plain: true },
+      { file: "home", title: NAME, big: "AI는 모르는 선물", sub: "흔들면 질문이 나와요. 떠오른 물건 중에서 AI가 한 번도 안 말한 걸 골라 드려요", reasons: none, on: none, tries: said, names },
+      { file: "gift", title: "보자기가 왔어요", big: "풀기 전에 흔들어 보세요", sub: "선물이 들어 있어요", reasons: ["무난함", "실용적", "정성"].filter(r => COLOR[r]), on: ORDER, tries: blank(3), names, plain: true },
     ];
     for (const q of DATA.questions) {
       const common = q.gifts.filter(g => g.by.length >= COMMON), rs = sortReasons(new Set(q.gifts.flatMap(g => Object.keys(g.reasons))));

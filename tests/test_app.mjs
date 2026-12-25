@@ -327,18 +327,21 @@ test("물건이 아닌 답과 벌써 적은 답은 받지 않는다", () => {
   for (const word of ["사과", "비밀번호 자물쇠", "너구리 라면", "마음에 드는 가방"]) assert.equal(run("notGift(V)", word), false, word);
 });
 test("뒤로 가기나 새로고침 뒤에도 적던 것이 남는다", () => {
-  const recall = { to: "엄마", turns: [{ q: "old", word: "냄비" }, { q: "lost", word: "" }], q: null, seen: [] }, { run, els } = app({ path: "/recall/", state: { keep: [], topics: [], recall } });
+  const recall = { to: "엄마", turns: [{ q: "old", word: "냄비" }, { q: "low", word: "" }], q: null, seen: [] }, { run, els } = app({ path: "/recall/", state: { keep: [], topics: [], recall } });
   run("route()");
   assert.match(els.sentence.textContent, /더 쉬운 걸로/);
   els.end.onclick();
   assert.deepEqual(JSON.parse(run("JSON.stringify(S.result)")), { to: "엄마", said: ["냄비"], q: ["old"] });
+  const gone = app({ path: "/recall/", state: { recall: { ...recall, q: "없어진 질문" } } });  // 앱이 바뀌기 전에 열어 둔 화면
+  gone.run("route()");
+  assert.equal(gone.els.verdict.textContent, "흔들면 질문이 나와요");
 });
 test("떠올린 것 중에서 AI가 한 번도 안 말한 것을 고른다", () => {
-  const link = run0("resultHref(V)", { to: "엄마", said: ["홍삼", "양말", "돋보기"], q: ["liked", "old", "lost"] }), { run, els } = knowing({ path: "/result/", hash: hashOf(link), storage: memory() });
+  const link = run0("resultHref(V)", { to: "엄마", said: ["홍삼", "양말", "돋보기"], q: ["liked", "old", "borrow"] }), { run, els } = knowing({ path: "/result/", hash: hashOf(link), storage: memory() });
   run("route()");
   assert.equal(els.verdict.textContent, "돋보기");
   assert.match(els.sentence.textContent, /AI 6곳은 한 번도 안 말한 선물이에요. 엄마를 아는/);
-  assert.match(els.panel.innerHTML, /돋보기[^]*맨날 찾는 것[^]*AI는 말 안 함[^]*양말[^]*AI 2곳이 말함[^]*홍삼[^]*AI 6곳이 말함/);
+  assert.match(els.panel.innerHTML, /돋보기[^]*자꾸 빌려 쓰는 것[^]*AI는 말 안 함[^]*양말[^]*AI 2곳이 말함[^]*홍삼[^]*AI 6곳이 말함/);
   assert.match(els.panel.innerHTML, /gift\.kakao\.com[^"]*%EB%8F%8B%EB%B3%B4%EA%B8%B0/);
   run("render()");
   assert.equal(run("recalled().length"), 1);
@@ -371,7 +374,7 @@ test("망가진 링크와 태그가 든 링크에도 멈추지 않고, 이름과
   assert.doesNotMatch(other.els.panel.innerHTML + other.els.ask.innerHTML, /<i>/);
 });
 test("떠올려서 고른 선물을 싸서 보내면 받는 사람이 맞힌다", () => {
-  const w = { q: "", n: "털 슬리퍼", to: "엄마", say: "맨날 찾길래", k: [], own: true, none: true }, link = run0("wrapHref(V)", w);
+  const w = { q: "", n: "털 슬리퍼", to: "엄마", say: "자꾸 빌려 쓰길래", k: [], own: true, none: true }, link = run0("wrapHref(V)", w);
   assert.deepEqual(JSON.parse(run0("JSON.stringify(unpack(V))", link.split("#w=")[1])), w);
   const open = () => { const a = app({ path: "/gift/", hash: hashOf(link) }); a.run("route()"); return a };
   const seen = els => [els.verdict, els.sentence, els.panel, els.ask].map(e => e.textContent + e.innerHTML).join(" ");
@@ -393,7 +396,7 @@ test("떠올려서 고른 선물을 싸서 보내면 받는 사람이 맞힌다"
 test("처음 화면의 예시와 집에서 쓰는 물건은 데이터의 답 수 그대로", () => {
   const { run, els } = knowing();
   run("route()");
-  assert.match(els.panel.innerHTML, /엄마가 보고 좋다고 한 홍삼, 비싸다고 내려놓은 안마의자, 맨날 찾는 돋보기를 적었다면 돋보기가 나와요/);
+  assert.match(els.panel.innerHTML, /엄마가 보고 좋다고 한 홍삼, 비싸다고 내려놓은 안마의자, 자꾸 빌려 쓰는 돋보기를 적었다면 돋보기가 나와요/);
   assert.match(els.panel.innerHTML, /돋보기를 말한 AI는 없었어요[^]*답 648편 중 73편에 홍삼이 나와요[^]*물건 3가지도 찾아봤더니, 2가지는 한 번도/);
   run("$(V)", "whom").value = " 엄마 ";
   els.start.onsubmit({ preventDefault() {} });

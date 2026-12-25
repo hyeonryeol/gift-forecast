@@ -6,21 +6,20 @@
    받는 사람에게는 묻지 않는다. 적은 말은 이 브라우저와 링크의 # 뒤에만 있어서 어떤 서버에도 가지 않는다. */
 const TRIES = 3;
 
-/* ---- 질문: 느낌이 아니라 물건 하나가 떠오르는 것만. easy는 한두 번 본 사이에도 답할 수 있는 질문 ----
+/* ---- 질문: 느낌이 아니라 물건 하나가 떠오르고, 그 답을 그대로 선물해도 말이 되는 것만. easy는 한두 번 본 사이에도 답할 수 있는 질문 ----
    ask의 w는 이름, i는 「엄마가」처럼 조사가 붙은 이름. of는 목록에 적을 말, say는 보자기에 쌀 때 미리 채워 둘 한마디 */
 const QUESTIONS = [
   { id: "old", ask: (w, i) => `${i} 쓰는 것 중 제일 낡은 건?`, of: "제일 낡은", say: "쓰던 게 많이 낡은 것 같아서 골랐어요." },
-  { id: "lost", ask: (w, i) => `${i} 맨날 어디 뒀는지 찾는 건?`, of: "맨날 찾는", say: "맨날 어디 뒀는지 찾길래 골랐어요." },
+  { id: "low", ask: (w, i) => `${i} 거의 다 써 가는 건?`, of: "거의 다 써 가는", say: "거의 다 써 가는 것 같아서 골랐어요." },
   { id: "price", ask: (w, i) => `${i} 비싸다고 내려놓은 건?`, of: "비싸다고 내려놓은", say: "비싸다고 내려놓은 게 생각나서 골랐어요." },
-  { id: "fix", ask: (w, i) => `${i} 고쳐 가며 쓰는 건?`, of: "고쳐 가며 쓰는", say: "고쳐 가며 쓰는 걸 보고 골랐어요." },
+  { id: "envy", ask: (w, i) => `${i} 남의 집에서 보고 부러워한 건?`, of: "남의 집에서 보고 부러워한", say: "부러워하던 게 생각나서 골랐어요." },
   { id: "borrow", ask: (w, i) => `${i} 자꾸 빌려 쓰는 건?`, of: "자꾸 빌려 쓰는", say: "자꾸 빌려 쓰는 것 같아서 골랐어요." },
   { id: "liked", ask: (w, i) => `${i} 보고 좋다고 한 건?`, of: "보고 좋다고 한", say: "좋다고 한 거, 기억해 뒀어요." },
-  { id: "rest", ask: (w, i) => `${i} 쉬는 날 꼭 꺼내는 건?`, of: "쉬는 날 꺼내는", say: "쉬는 날마다 꺼내길래 골랐어요." },
+  { id: "into", ask: (w, i) => `${i} 요즘 빠진 일에 쓰는 건?`, of: "요즘 빠진 일에 쓰는", say: "요즘 푹 빠져 있길래 골랐어요." },
   { id: "desk", easy: true, ask: w => `${w} 책상이나 가방에서 본 건?`, of: "책상이나 가방에서 본", say: "쓰는 걸 본 적이 있어서 골랐어요." },
   { id: "drink", easy: true, ask: (w, i) => `${i} 볼 때마다 마시는 건?`, of: "볼 때마다 마시는", say: "볼 때마다 마시길래 골랐어요." },
   { id: "cold", easy: true, ask: (w, i) => `추운 날 ${i} 꼭 하고 오는 건?`, of: "추운 날 하고 오는", say: "추운 날마다 하고 오길래 골랐어요." },
   { id: "shared", easy: true, ask: (w, i) => `${i} 나눠 준 적 있는 건?`, of: "나눠 준 적 있는", say: "그때 나눠 준 게 생각나서 골랐어요." },
-  { id: "carry", easy: true, ask: (w, i) => `${i} 늘 들고 다니는 건?`, of: "늘 들고 다니는", say: "늘 들고 다니길래 골랐어요." },
 ];
 const questionOf = id => QUESTIONS.find(q => q.id === id);
 const whoOf = to => to || "그 사람";
@@ -117,7 +116,7 @@ function bindStart() {
 }
 // 예시. 앞의 둘은 AI가 많이 말한 선물, 끝은 한 번도 안 말한 물건
 function example3() {
-  const { known, everyday } = DATA.asked, never = everyday.filter(x => !x[1]), q = ["liked", "price", "lost"];
+  const { known, everyday } = DATA.asked, never = everyday.filter(x => !x[1]), q = ["liked", "price", "borrow"];
   return [...known.slice(0, never.length ? 2 : 3), ...never.slice(0, 1)].map(([word, , bits], i) => ({ word, q: q[i], by: aisOf(bits) }));
 }
 const sampleResult = () => { const list = example3(); return { to: "엄마", said: list.map(x => x.word), q: list.map(x => x.q), demo: true } };

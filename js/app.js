@@ -335,7 +335,8 @@ function route() {
   if (result) {
     S = { ...S, ...base, view: "result", result, choose: null };
   } else if (topicSlug === "recall") {
-    S = { ...S, ...base, view: "recall", recall: (history.state && history.state.recall) || newRecall(to) };
+    const left = history.state && history.state.recall;  // 새로고침 전에 적던 것. 그사이 질문이 바뀌었으면 처음부터 한다
+    S = { ...S, ...base, view: "recall", recall: left && (!left.q || questionOf(left.q)) ? left : newRecall(to) };
   } else if (topicSlug === "stranger") {
     S = { ...S, ...base, view: "stranger", to };
   } else if (wrap) {

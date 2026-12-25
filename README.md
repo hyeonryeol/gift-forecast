@@ -4,7 +4,7 @@
 
 **써 보기: https://hyeonryeol.github.io/gift-forecast/** (「엄마」라고 넣고 흔들기를 누르면 된다. 혼자서 끝까지 할 수 있다)
 
-휴대폰을 흔들면 보자기에서 질문이 나온다. 「엄마가 맨날 어디 뒀는지 찾는 건?」, 「엄마가 비싸다고 내려놓은 건?」 떠오르는 물건을 세 번 적으면 GenRank.com의 AI 답 648편과 견줘서, AI한테 물어선 안 나올 선물을 골라 준다. 잘 모르는 사람이라 떠오르는 게 없으면, 무난하면서 남들과 덜 겹치는 선물을 보여 준다.
+휴대폰을 흔들면 보자기에서 질문이 나온다. 「엄마가 비싸다고 내려놓은 건?」, 「엄마가 거의 다 써 가는 건?」 떠오르는 물건을 세 번 적으면 GenRank.com의 AI 답 648편과 견줘서, AI한테 물어선 안 나올 선물을 골라 준다. 잘 모르는 사람이라 떠오르는 게 없으면, 무난하면서 남들과 덜 겹치는 선물을 보여 준다.
 
 ![홍삼은 AI 6곳이 말했고 안마의자는 5곳이 말했고 돋보기는 한 곳도 말하지 않았다](og/home.png)
 
@@ -15,7 +15,7 @@
 **아는 사람한테 줄 때**
 
 1. 받는 사람을 넣고 휴대폰을 흔든다(보자기나 단추를 눌러도 된다). 질문이 하나 나온다. 다시 흔들면 다른 질문이 나온다. 받는 사람에게는 아무것도 가지 않는다.
-2. 떠오르는 물건을 적는다. 질문은 취향이나 성격을 묻지 않는다. 낡은 것, 자꾸 찾는 것, 비싸다고 내려놓은 것처럼 물건 하나가 떠오르는 것만 묻는다. 「아무거나」라고 적으면 물건 이름으로 다시 묻는다.
+2. 떠오르는 물건을 적는다. 질문은 취향이나 성격을 묻지 않는다. 낡은 것, 다 써 가는 것, 비싸다고 내려놓은 것처럼 물건 하나가 떠오르고, 그 답을 그대로 선물해도 말이 되는 것만 묻는다. 「아무거나」라고 적으면 물건 이름으로 다시 묻는다.
 3. 「모르겠어요」를 누르면 그다음부터 「책상이나 가방에서 본 건?」, 「볼 때마다 마시는 건?」처럼 한두 번만 봤어도 답할 수 있는 질문이 나온다.
 4. 세 번 적으면 물건마다 AI 6곳 중 몇 곳이 말한 선물인지 나온다. AI가 한 번도 안 말한 것을 먼저 권한다. 카카오톡 선물하기에서 바로 찾거나, 사는 날을 휴대폰 달력에 넣는다.
 5. 정한 선물을 보자기에 싸서 링크로 보내면, 받는 사람이 흔들어 보고 뭐가 들었는지 맞힌다. 이미 정한 선물이라 틀려도 바뀌지 않는다. 다른 후보로 적었던 물건은 링크에 들어가지 않는다.
@@ -44,7 +44,7 @@
 | 카카오톡 선물하기에서 찾기 | 덜 뻔한 선물마다 있는 단추 | [js/buy.js](js/buy.js) |
 | 사는 날과 선물 날 알림을 달력에 넣기 | [처음 화면](https://hyeonryeol.github.io/gift-forecast/)의 「다가오는 선물 날」 | [js/calendar.js](js/calendar.js) |
 | 적어 둔 선물과 준 선물 | 「줄 날 정하기」를 하면 처음 화면에 생김 | [js/calendar.js](js/calendar.js)의 `savedSection` |
-| 보자기에 싸서 보내고, 받는 사람이 흔들어서 맞히기 | [받는 사람 화면 보기](https://hyeonryeol.github.io/gift-forecast/gift/#w=eyJxIjoiIiwibiI6IuuPi-uztOq4sCIsInRvIjoi7JeE66eIIiwic2F5Ijoi66eo64KgIOyWtOuUlCDrkoDripTsp4Ag7LC-6ri4656YIOqzqOuekOyWtOyalC4iLCJrIjpbXSwibyI6MSwieCI6MX0) | [js/wrap.js](js/wrap.js) |
+| 보자기에 싸서 보내고, 받는 사람이 흔들어서 맞히기 | [받는 사람 화면 보기](https://hyeonryeol.github.io/gift-forecast/gift/#w=eyJxIjoiIiwibiI6IuuPi-uztOq4sCIsInRvIjoi7JeE66eIIiwic2F5Ijoi7J6Q6r64IOu5jOugpCDsk7DripQg6rKDIOqwmeyVhOyEnCDqs6jrnpDslrTsmpQuIiwiayI6W10sIm8iOjEsIngiOjF9) | [js/wrap.js](js/wrap.js) |
 | 맨 먼저 말한 선물과 맨 끝에 말한 선물 | [처음 화면](https://hyeonryeol.github.io/gift-forecast/)의 막대 여섯 줄 | [js/findings.js](js/findings.js), [pipeline/order.py](pipeline/order.py) |
 | 이미지로 보내기 | 덜 뻔한 선물을 고른 화면 | [js/card.js](js/card.js) |
 | 분야마다 따로 열리는 페이지 | [핸드크림](https://hyeonryeol.github.io/gift-forecast/beauty-bath-best-hand-cream/), [위스키](https://hyeonryeol.github.io/gift-forecast/food-spirits-best-gift/), [부모님 선물](https://hyeonryeol.github.io/gift-forecast/products-best-general-2/) | [scripts/build_site.mjs](scripts/build_site.mjs) |
@@ -79,7 +79,7 @@ http://localhost:5194 를 연다. 테스트는 `python -m unittest discover -s t
 
 ![흔들면 질문이 나온다, 떠오르는 물건을 적는다, AI가 안 말한 걸 골라 준다, 받은 사람이 맞히면 풀린다, 모르는 사람이면 무난한 것, 다 맞히면 아주 뻔함, 이유는 지키고 덜 뻔하게, 적어 둔 선물과 떠올린 것](docs/screens.png)
 
-휴대폰에서는 위가 그림, 아래가 고르는 칸이고, 폭 900px부터는 그림이 왼쪽에 붙어 둘로 나뉜다. `node scripts/check_screens.mjs`가 화면 29개를 여섯 폭에서 하나씩 열어 아래를 잰다. 위 그림도 이때 새로 찍는다.
+휴대폰에서는 위가 그림, 아래가 고르는 칸이고, 폭 900px부터는 그림이 왼쪽에 붙어 둘로 나뉜다. `node scripts/check_screens.mjs`가 화면 30개를 여섯 폭에서 하나씩 열어 아래를 잰다. 위 그림도 이때 새로 찍는다.
 
 | 잰 것 (2026-12-25) | 320 | 360 | 390 | 430 | 768 | 1280px |
 |---|---|---|---|---|---|---|
